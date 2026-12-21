@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>לשון – מבחנים בסגנון המורה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c25;--line:#252a36;--line2:#323848;--text:#eceef3;--muted:#8a92a6;--dim:#5d6578;--acc:#8b7cff;--acc2:#b4a9ff;--ok:#3ddc97;--bad:#ff6b6b;--warm:#f5c451;--sky:#6fc3ff;--pink:#ff8fb1;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+#app{max-width:640px;margin:0 auto;padding:0 18px 120px}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num,.cnt,.kpi b,.score,.pts{font-family:Inter,Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,13,18,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -18px 18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800}
+.brand small{color:var(--muted);font-weight:500;margin-inline-start:6px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{color:var(--muted);font-size:13px;white-space:nowrap}
+.hero{padding:22px 0 8px}
+.eyebrow{color:var(--acc2);font-size:13px;font-weight:700}
+.hero h1{font-size:29px;line-height:1.2;margin:6px 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700}
+.kpi span{color:var(--muted);font-size:13px}
+.sec{color:var(--muted);font-size:13px;font-weight:700;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.tcard:hover{border-color:var(--line2);background:var(--s2)}
+.tcard h3{margin:0;font-size:17px;font-weight:700}
+.tcard small{color:var(--muted);font-size:13px}
+.tcard.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;border-color:rgba(139,124,255,.45)}
+.tcard.wide .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--acc2);flex:none}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);font-family:Inter,Heebo,sans-serif}
+.badge.g{color:var(--ok);border-color:rgba(61,220,151,.45)}.badge.m{color:var(--acc2);border-color:rgba(139,124,255,.45)}.badge.l{color:var(--warm);border-color:rgba(245,196,81,.45)}.badge.b{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;animation:in .25s ease}
+@keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:21px;font-weight:800;text-wrap:balance}
+.card p{margin:8px 0}
+.kicker{color:var(--acc2);font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}
+.kicker .pts{color:var(--dim)}
+.q{font-size:17.5px;font-weight:600;line-height:1.55}
+.sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:right;transition:.12s;font-size:16px;line-height:1.45}
+.opts.two .opt,.chips .opt{text-align:center}
+.opt:hover:not([disabled]){border-color:var(--line2)}
+.opt.sel{border-color:var(--acc);background:rgba(139,124,255,.14)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt.miss{border-color:var(--warm);border-style:dashed}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;display:none;padding:12px 14px;font-size:15.5px;border:1px solid}
+.fb.on{display:block;animation:in .2s}
+.fb.good{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.4)}
+.fb.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.4)}
+.fb .h{font-weight:700}
+.fb.good .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,18,0),var(--bg) 35%);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:640px;width:100%;display:flex;gap:10px}
+.btn{background:var(--acc);color:#0d0b1f;border-radius:12px;padding:14px 18px;font-weight:700;flex:1;transition:.15s}
+.btn:hover{background:var(--acc2)}
+.btn[disabled]{background:var(--s2);color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:var(--s1);color:var(--text);border:1px solid var(--line);flex:0 0 auto}
+.btn.small{padding:10px 14px;flex:0 0 auto;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.sentence{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 10px 10px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 5px;align-items:flex-start}
+.sentence.block{flex-direction:column;align-items:stretch}
+.chunk{display:inline-flex;flex-direction:column;align-items:center;gap:5px;font-size:19px;padding:5px 7px 3px;border-radius:9px;border:1px solid transparent;line-height:1.3}
+.chunk.t{border-color:var(--line2);background:var(--s2)}
+.sentence.block .chunk{flex-direction:row;justify-content:space-between;font-size:17px;padding:9px 12px}
+.chunk.cur{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,124,255,.25)}
+.chunk.wrong{border-color:var(--bad)}
+.chunk small{font-size:12px;font-weight:700;min-height:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips .opt{padding:10px 15px}
+.plog{list-style:none;padding:0;margin:12px 0 0;font-size:14.5px}
+.plog li{padding:7px 10px;border-radius:9px;margin:4px 0;background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.3)}
+.plog li b{color:var(--bad)}
+.tok{display:inline-block;background:var(--s2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;margin:4px 2px;font-size:18px}
+.tok.sel{border-color:var(--acc);background:rgba(139,124,255,.16)}
+.tok.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.tok.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.tok.miss{border-color:var(--warm);border-style:dashed}
+input.fill{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:13px 14px;font-size:18px;font-family:Heebo,sans-serif;margin-top:14px}
+input.fill:focus{outline:none;border-color:var(--acc)}
+.big{font-size:24px;font-weight:800;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.score{font-size:64px;font-weight:700;text-align:center;line-height:1;margin:10px 0 4px}
+.grade{text-align:center;font-size:20px;font-weight:800}
+.tb{display:grid;gap:8px;margin:18px 0}
+.tb .r{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:14.5px}
+.tb .r .t{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.tb .r .t i{display:block;height:100%}
+.tb .r span:last-child{text-align:left;color:var(--muted);font-family:Inter,sans-serif}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist .qq{font-weight:600}
+.mist .ww{color:var(--muted);font-size:14.5px;margin-top:3px}
+.mist .ww b{color:var(--text)}
+.k{color:var(--warm);font-weight:700}.kc{color:var(--acc2);font-weight:600}
+.rN{color:var(--warm);font-weight:700}.rP{color:var(--acc2);font-weight:700}.rO{color:var(--pink);font-weight:700}.rMP{color:var(--ok);font-weight:700}.rMS{color:var(--sky);font-weight:700}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:16px}
+.formula .l{display:block;padding:2px 0}
+.iron{border:1px solid rgba(245,196,81,.5);background:rgba(245,196,81,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:right}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+table.t tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.ex{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;border:1px solid var(--line)}
+.ex small{color:var(--muted);display:block}
+ul.clean,ol.steps{padding-inline-start:20px;margin:8px 0}
+ul.clean li,ol.steps li{margin:7px 0}
+ol.steps li::marker{color:var(--acc2);font-weight:700}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="in"><button class="btn ghost" id="prevBtn" style="visibility:hidden">→</button><button class="btn" id="nextBtn">הבא</button></div></div>
+
+<script>
+/* לשון – סיכום + 6 מבחנים בסגנון חומר ההכנה של המורה */
+const $=s=>document.querySelector(s);
+const KEY='lashonBagrut';
+let S={sound:true,ex:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',vol:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 10 4 4M21 10l-4 4"/></svg>',book:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>'};
+let AC=null;
+function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const RC={"נושא":"var(--warm)","נשוא":"var(--acc2)","אוגד":"var(--pink)","מ.פ":"var(--ok)","מ.ש":"var(--sky)"};
+const POS5=["פועל","ש״ע","ש״ת","שם פועל","שם פעולה"];
+const BIN3=["פועל","ש״ע","ש״ת"];
+const SY=["נשוא","נושא","מ.פ","מ.ש"];
+const SYO=["נשוא","נושא","אוגד","מ.פ","מ.ש"];
+const SMI=["סמיכות","שם ותוארו"];
+const SHM=["משפט שמני","משפט פועלי"];
+
+/* ================= SUMMARY ================= */
+const SUM=[
+{k:"1 · חלקי הדיבור",title:"שלוש משפחות + שתי ״קרובות״",html:`<div class="tw"><table class="t"><tr><th>חלק דיבר</th><th>איך מזהים</th><th>דוגמה</th></tr>
+<tr><td><b>שם עצם</b></td><td>אפשר להוסיף <b>ה׳ הידיעה</b> או <b>שלי/שלך</b>. גם שמות פרטיים ומדינות.</td><td>חתול, ירושלים</td></tr>
+<tr><td><b>שם תואר</b></td><td>בא <b>אחרי שם עצם</b> ומתאר אותו. אפשר להוסיף <b>״מאוד״</b>.</td><td>חתול שמן</td></tr>
+<tr><td><b>פועל</b></td><td>יש בו <b>גוף וזמן</b> (וגם שורש ובניין).</td><td>החתול קפץ</td></tr>
+<tr><td><b>שם פועל</b></td><td><b>ל + שורש</b>, בלי גוף ובלי זמן. מבחן: ״אני רוצה ל...״</td><td>לרוץ, לשבת</td></tr>
+<tr><td><b>שם פעולה</b></td><td>שם עצם שמציין פעולה. מבחן: ״הוא עשה פעולה של...״</td><td>ריצה, כתיבה, סירוק</td></tr></table></div>
+<div class="formula"><span class="l"><b>כתב</b> – פועל (יש גוף וזמן)</span><span class="l"><b>לכתוב</b> – שם פועל (ל + פועל, אין גוף וזמן)</span><span class="l"><b>כתיבה</b> – שם פעולה (״עשה פעולה של כתיבה״) = שם עצם</span></div>
+<p><b>טיפ זיכרון:</b> שם פעולה הוא ״התוצאה״ של הפועל – כמו ש<span class="kc">ריצה</span> היא מה שיוצא כשמישהו <span class="kc">רץ</span>.</p>`},
+{k:"2 · צורת הבינוני",title:"פועל, שם עצם או שם תואר – לפי ההקשר",html:`<p>בינוני = פועל בזמן הווה. הוא ״באמצע״ בין פועל לשם, ולכן <b>רק ההקשר במשפט קובע</b>:</p>
+<div class="ex">החולצה <b>מקופלת</b> בארון. <small>מקופלת = ש״ת (מתארת את החולצה)</small></div>
+<div class="ex">החולצה <b>המקופלת</b> נקנתה אתמול. <small>ש״ת (איזו חולצה?)</small></div>
+<div class="ex"><b>המאמן</b> הורה למתאמנים לרוץ. / המדריך <b>מאמן</b> את התלמידים. <small>ש״ע / פועל</small></div>
+<div class="iron"><b>שתי שאלות (כמו המורה):</b><br>1. מה הפועל במשפט? אם הבינוני הוא הפעולה – <b>פועל</b>.<br>2. מה שנשאר: מתקשר לשם עצם ומתאר אותו? – <b>ש״ת</b>. עומד לבד כשם של מישהו (מי ש...)? – <b>ש״ע</b>.</div>
+<p><b>מלכודת ה-ת׳:</b> מילים כמו <span class="kc">תדפיס, תבליט, תרשים</span> הן גם שם עצם וגם פועל בעתיד (״אתה תדפיס״). אבל <span class="kc">תחליט</span> היא רק פועל. בודקים: האם יש לה משמעות של ״דבר״ וגם של ״אתה תעשה״?</p>`},
+{k:"3 · צירופים",title:"סמיכות או שם ותוארו?",html:`<div class="tw"><table class="t"><tr><th></th><th>סמיכות</th><th>שם ותוארו</th></tr>
+<tr><td>מה מחובר</td><td>שם עצם + שם עצם</td><td>שם עצם + שם תואר</td></tr>
+<tr><td><b>מבחן ה-ה׳</b></td><td>ה׳ רק לפני המילה ה-2:<br><span class="kc">חדר המורים</span></td><td>ה׳ לפני שתי המילים:<br><span class="kc">האור הגדול</span></td></tr>
+<tr><td>דוגמאות</td><td>בית ספר, עורך דין, מאכלי בשר</td><td>זיכרון נעים, שטח חקלאי</td></tr></table></div>
+<div class="iron"><b>הגייה תקנית:</b><br>• <b>יידוע:</b> ה׳ על המילה השנייה – <span class="kc">עורך הדין, בית הכנסת</span> (ולא ״העורך דין״).<br>• <b>ריבוי:</b> מרבים את המילה הראשונה – <span class="kc">בתי עסק, עורכי דין</span>.</div>
+<p><b>המרות:</b> שם תואר בסיומת <span class="k">־י / ־ית / ־יים</span> הופך לשם עצם בסמיכות, ולהפך:</p>
+<div class="formula"><span class="l">רופא משפחתי ⇄ רופא משפחה</span><span class="l">קטעים ספרותיים ⇄ קטעי ספרות</span><span class="l">מרק בשר ⇄ מרק בשרי</span></div>
+<p><b>מלכודת:</b> יש סמיכות שמתחילה בשם תואר: <span class="kc">נמוך קומה, יפת עיניים</span> – בודקים עם ה׳: ״נמוך <u>ה</u>קומה״ = סמיכות.</p>`},
+{k:"4 · תחביר",title:"ניתוח משפט – מילה אחר מילה",html:`<ol class="steps"><li><b>מחפשים את הפועל</b> – מכריזים עליו כ<span class="rP">נשוא</span>.</li>
+<li><b>שואלים ״מי + הנשוא?״</b> – זה ה<span class="rN">נושא</span>. הנושא והנשוא מתאימים במין ובמספר.</li>
+<li><b>כל שאר המילים – לפי הסדר</b>, ובודקים <u>איזו מילה הן משלימות</u>:<br>משלימות את הפועל → <span class="rMP">מ.פ</span> · משלימות מילה אחרת → <span class="rMS">מ.ש</span></li></ol>
+<div class="iron"><b>שני כללי ברזל:</b><br>1. בין הנושא לנשוא יש <b>רק מ.ש</b>.<br>2. המילה הראשונה במשפט – אם היא לא נושא ולא נשוא – היא <b>מ.פ</b>.</div>
+<div class="ex"><span class="rMP">בעקבות</span> <span class="rMS">העלייה</span> <span class="rMS">במחירי</span> <span class="rMS">הדלק</span> <span class="rN">אחזקת</span> <span class="rMS">הרכב</span> <span class="rP">מתייקרת</span><small>מתייקרת = נשוא. מי מתייקרת? אחזקת = נושא. ״בעקבות״ משלימה את הפועל (מ.פ), והשאר משלימות מילים אחרות (מ.ש).</small></div>
+<p><b>נושא נסתר:</b> לפעמים הנושא ״מסתתר״ בתוך הפועל: <span class="kc">שמרתי על הילדים</span> (אני), <span class="kc">רשמנו את הילד</span> (אנחנו). אז אין במשפט מילה שהיא נושא.</p>
+<p><b>הנושא לא תמיד בהתחלה:</b> <span class="kc">ברגעיי הקשים תמכו בי <u>חבריי</u></span>.</p>`},
+{k:"5 · משפט שמני ואוגד",title:"משפט בלי פועל",html:`<p><b>משפט שמני</b> (מהמילה ״שם״) = משפט <b>שאין בו פועל</b>. <b>משפט פועלי</b> = יש בו פועל.</p>
+<div class="ex">צפינו בסרט המצויר. <small>פועלי</small></div><div class="ex">הסרט בשחור לבן. / הוריי רואי חשבון. / התרגיל פשוט. <small>שמני</small></div>
+<div class="iron"><b>אוגד</b> = <span class="rO">הוא, היא, הם, הן</span> – מקשר בין הנושא לנשוא במשפט השמני.<br>• המילה <b>לפני</b> האוגד = <span class="rN">נושא</span><br>• המילה <b>אחרי</b> האוגד = <span class="rP">נשוא</span><br>• שאר המילים = <span class="rMS">מ.ש</span></div>
+<div class="ex"><span class="rN">אילת</span> <span class="rO">היא</span> <span class="rP">עיר</span> <span class="rMS">נופש</span> <span class="rMS">תוססת</span></div>
+<div class="iron"><b>האוגד מתאים במין ובמספר לנושא!</b> (שאלה נפוצה: ״תקנו את השיבוש״)<br>❌ האפשרות לשינוי <b>הוא</b> המפתח ← ✅ <b>היא</b> (האפשרות – נקבה)<br>⚠️ ״עברה של אומה <b>הוא</b> הבסיס״ – נכון! הנושא הוא <u>עבר</u> (זכר), לא ״אומה״.</div>
+<p><b>טריק:</b> מחפשים את הנושא האמיתי – המילה הראשונה בצירוף – ולא את המילה הקרובה לאוגד.</p>`}
+];
+
+/* ================= EXAMS ================= */
+/* tag parts: [word, role|null, why] ; why = string, or number = index of the word it completes (syntax) */
+const EX=[
+/* ---------- מבחן 1 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["המאמן","ש״ע","בינוני שמשמש כשם: מי הורה? המאמן."],["הורה","פועל","יש גוף וזמן (הוא, עבר)."],["למתאמנים","ש״ע","בינוני כשם – האנשים שמתאמנים."],["לרוץ","שם פועל","ל + פועל, בלי גוף וזמן."],["אחרי",null],["ההתעמלות","שם פעולה","״הם עשו פעולה של התעמלות״."],["המפרכת","ש״ת","מתארת את ההתעמלות שלפניה."]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["המורים","המנוסים","מסבירים","לתלמידים","המתקשים","את","החומר"],forms:{0:["ש״ע","״מורה״ היא בינוני (מ-הורה). כאן: מי מסבירים? המורים – שם."],1:["ש״ת","מתאר את המורים (איזה מורים?)."],2:["פועל","זה הפועל של המשפט – הפעולה."],4:["ש״ת","מתאר את התלמידים שלפניו."]},extra:"״תלמידים״ ו״החומר״ הם שמות עצם רגילים, לא בינוני."},
+{t:"mcq",topic:"בינוני",pts:2,q:"איזו מן המילים <b>אינה</b> יכולה לשמש גם בתפקיד פועל וגם בתפקיד שם?",opts:["תדריך","תשקיף","תכתיב","תמליץ"],a:"תמליץ",why:"תדריך (תדריך לפני משימה / אתה תדריך), תשקיף, תכתיב – גם שם וגם פועל. ״תמליץ״ היא רק פועל (אתה תמליץ)."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["עוגת הבית","סמיכות","שם + שם, ה׳ רק לפני המילה השנייה."],["סיפורים עממיים","שם ותוארו","עממיים = שם תואר. ״הסיפורים העממיים״ – שתי ה׳."],["תושבי המקום","סמיכות","תושבים ← תושבי, ה׳ רק על השנייה."],["מפגשים חברתיים","שם ותוארו","חברתיים = שם תואר."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"רופא משפחתי",accept:["רופא משפחה"],model:"רופא משפחה",why:"משפחתי (ש״ת) ← משפחה (ש״ע)."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"מרק בשר",accept:["מרק בשרי"],model:"מרק בשרי",why:"בשר (ש״ע) ← בשרי (ש״ת)."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי הצורה המיודעת התקנית של <b>עורך דין</b>?",opts:["העורך דין","עורך הדין","העורך הדין","עורכי הדין"],a:"עורך הדין",why:"ביידוע סמיכות – ה׳ רק על המילה השנייה."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["בעקבות","מ.פ",6],["העלייה","מ.ש",0],["במחירי","מ.ש",1],["הדלק","מ.ש",2],["אחזקת","נושא"],["הרכב","מ.ש",4],["מתייקרת","נשוא"]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["בחופשת","מ.פ",4],["הקיץ","מ.ש",0],["הילדים","נושא"],["הצעירים","מ.ש",2],["משתתפים","נשוא"],["בקייטנות","מ.פ",4]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["הסרט בשחור לבן.","משפט שמני","אין פועל."],["צפינו בסרט המצויר.","משפט פועלי","צפינו – פועל."],["הוריי רואי חשבון.","משפט שמני","אין פועל: ״רואי חשבון״ הוא מקצוע (סמיכות)."],["קנו לליאת מחשב חדש.","משפט פועלי","קנו – פועל (נושא סתמי)."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["אילת","נושא"],["היא","אוגד"],["עיר","נשוא"],["נופש","מ.ש",2],["תוססת","מ.ש",2]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"האפשרות לשינוי הוא המפתח להתחלה חדשה",a:2,fix:"היא",why:"הנושא ״האפשרות״ – נקבה, ולכן האוגד צריך להיות ״היא״."}
+],
+/* ---------- מבחן 2 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["הכתיבה","שם פעולה","״עשה פעולה של כתיבה״."],["היומיומית","ש״ת","מתארת את הכתיבה."],["עוזרת","פועל","בינוני – הפעולה של המשפט (אפשר: עזרה)."],["לתלמידים","ש״ע","שם עצם (אפשר: התלמידים שלי)."],["לנסח","שם פועל","ל + פועל, בלי גוף וזמן."],["רעיונות","ש״ע","שם עצם."],["בבהירות",null]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["הנוסעים","הממתינים","לרכבת","מתלוננים","על","העיכובים","החוזרים"],forms:{0:["ש״ע","מי מתלוננים? הנוסעים – שם."],1:["ש״ת","מתאר את הנוסעים (איזה נוסעים?)."],3:["פועל","הפעולה של המשפט."],6:["ש״ת","מתאר את העיכובים."]},extra:"״עיכובים״ הוא שם פעולה, לא בינוני."},
+{t:"mcq",topic:"בינוני",pts:2,q:"איזו מן המילים <b>אינה</b> יכולה לשמש גם בתפקיד פועל וגם בתפקיד שם עצם?",opts:["תדפיס","תבליט","תרשים","תחליט"],a:"תחליט",why:"תדפיס, תבליט, תרשים – גם ״דבר״ וגם ״אתה תעשה״. ״תחליט״ – רק פועל."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["נמוך קומה","סמיכות","מלכודת! מתחיל בשם תואר, אבל ה׳ רק על השנייה: ״נמוך הקומה״."],["משפחה מלכותית","שם ותוארו","מלכותית = ש״ת."],["חלקי חילוף","סמיכות","חלקים ← חלקי."],["שפה מדוברת","שם ותוארו","מדוברת = ש״ת (בינוני)."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"קטעים ספרותיים",accept:["קטעי ספרות"],model:"קטעי ספרות",why:"קטעים ← קטעי (נסמך), ספרותיים ← ספרות."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"חוג כלכלה",accept:["חוג כלכלי"],model:"חוג כלכלי",why:"כלכלה ← כלכלי."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי צורת הרבים התקנית של <b>בית עסק</b>?",opts:["בתי עסק","בית עסקים","בתים עסקים","בתי עסקים"],a:"בתי עסק",why:"בריבוי סמיכות מרבים את המילה הראשונה בלבד."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["ברגעים","מ.פ",4],["הקשים","מ.ש",0],["ביותר","מ.ש",1],["חבריי","נושא"],["תמכו","נשוא"],["בי","מ.פ",4]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",note:"אין נושא במשפט – הוא נסתר בתוך הפועל ״אכלנו״ (אנחנו).",roles:SY,parts:[["אכלנו","נשוא"],["אתמול","מ.פ",0],["ארוחת","מ.פ",0],["בוקר","מ.ש",2],["במלון","מ.פ",0]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["התרגיל פשוט.","משפט שמני","אין פועל."],["פתרתי את התרגיל.","משפט פועלי","פתרתי – פועל."],["לליאת מחשב חדש.","משפט שמני","אין פועל."],["נערכה הופעה בפארק.","משפט פועלי","נערכה – פועל."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["ישיבות","נושא"],["מדריכים","מ.ש",0],["הן","אוגד"],["המפתח","נשוא"],["להצלחת","מ.ש",3],["הפעילויות","מ.ש",4]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"התוצאות של המבחן הוא הוכחה להשקעה",a:3,fix:"הן",why:"הנושא ״התוצאות״ – נקבה ברבים, ולכן ״הן״."}
+],
+/* ---------- מבחן 3 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["הנסיעה","שם פעולה","״עשו פעולה של נסיעה״."],["ללונדון","ש״ע","שם של עיר – שם עצם."],["הייתה","פועל","יש גוף וזמן."],["חלום","ש״ע","אפשר: החלום שלי."],["ישן","ש״ת","מתאר את החלום."],["של",null],["התאומות","ש״ע","שם עצם."]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["נתונים","מטעים","שמוצגים","בכתבה","מבלבלים","את","הקוראים"],forms:{0:["ש״ע","״נתונים״ – בינוני פעול (נתן) שמשמש כשם: מה מבלבלים? נתונים."],1:["ש״ת","מתאר את הנתונים."],2:["פועל","שמוצגים = ״ש + מוצגים״ – פעולה (אפשר: שהוצגו)."],4:["פועל","הפעולה של המשפט."],6:["ש״ע","מי? הקוראים – אנשים שקוראים."]},extra:"״כתבה״ הוא שם עצם רגיל."},
+{t:"mcq",topic:"בינוני",pts:2,q:"איזו מן המילים <b>אינה</b> יכולה לשמש גם בתפקיד פועל וגם בתפקיד שם?",opts:["תכשיט","נביא","תקדים","תקיף"],a:"תכשיט",why:"נביא (הנביא / אנחנו נביא), תקדים (תקדים משפטי / אתה תקדים), תקיף (ש״ת / אתה תקיף). ״תכשיט״ – רק שם."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["זיכרון נעים","שם ותוארו","נעים = ש״ת."],["מאכלי בשר","סמיכות","מאכלים ← מאכלי."],["שטח חקלאי","שם ותוארו","חקלאי = ש״ת."],["שפת עולם","סמיכות","שפה ← שפת."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"צריכה חשמלית",accept:["צריכת חשמל"],model:"צריכת חשמל",why:"צריכה ← צריכת, חשמלית ← חשמל."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"גיבור תרבות",accept:["גיבור תרבותי"],model:"גיבור תרבותי",why:"תרבות ← תרבותי."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי הצורה המיודעת התקנית של <b>בית כנסת</b>?",opts:["הבית כנסת","בית הכנסת","הבית הכנסת","בתי כנסת"],a:"בית הכנסת",why:"ה׳ הידיעה רק על המילה השנייה."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["מיליוני","נושא"],["תיירים","מ.ש",0],["מכל","מ.ש",1],["רחבי","מ.ש",2],["העולם","מ.ש",3],["מבקרים","נשוא"],["בלונדון","מ.פ",5],["בכל","מ.פ",5],["שנה","מ.ש",7]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",note:"אין נושא – הוא נסתר בפועל ״רצנו״ (אנחנו).",roles:SY,parts:[["לפני","מ.פ",2],["הארוחה","מ.ש",0],["רצנו","נשוא"],["יחדיו","מ.פ",2],["לאורך","מ.פ",2],["החוף","מ.ש",4],["המרהיב","מ.ש",5]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["לונדון היא עיר ענקית.","משפט שמני","אין פועל; ״היא״ = אוגד."],["התאומות טסו ללונדון.","משפט פועלי","טסו – פועל."],["בלונדון מוזיאונים רבים.","משפט שמני","אין פועל."],["האם הגעתם בזמן?","משפט פועלי","הגעתם – פועל."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["תצלומי","נושא"],["סלפי","מ.ש",0],["הם","אוגד"],["תופעה","נשוא"],["נפוצה","מ.ש",3]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"הצלחת התאומות הן תוצאה של עבודה קשה",a:2,fix:"היא",why:"מלכודת! הנושא הוא ״הצלחת״ (נקבה, יחיד) – לא ״התאומות״. לכן ״היא״."}
+],
+/* ---------- מבחן 4 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["בזמן",null],["הטיסה","שם פעולה","״עשו פעולה של טיסה״."],["ניסינו","פועל","גוף (אנחנו) וזמן (עבר)."],["לישון","שם פועל","״אני רוצה לישון״."],["אבל",null],["הרעש","ש״ע","אפשר: הרעש הזה, הרעש שלהם."],["החזק","ש״ת","מתאר את הרעש."],["הפריע","פועל","גוף וזמן."]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["המארגנים","המודאגים","מבקשים","מהמשתתפים","להגיע","בזמן"],forms:{0:["ש״ע","מי מבקשים? המארגנים."],1:["ש״ת","מתאר את המארגנים."],2:["פועל","הפעולה במשפט."],3:["ש״ע","מ + המשתתפים – אנשים שמשתתפים."]},extra:"״להגיע״ הוא שם פועל, לא בינוני."},
+{t:"mcq",topic:"בינוני",pts:2,q:"איזו מן המילים <b>אינה</b> צורת בינוני?",opts:["מנהל","מטפל","מנגן","מכתב"],a:"מכתב",why:"מנהל, מטפל, מנגן – בינוני של בניין פיעל. ״מכתב״ – שם עצם רגיל (משקל מִקְטָל)."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["כרטיס טיסה","סמיכות","שם + שם: כרטיס הטיסה."],["טיסה ארוכה","שם ותוארו","ארוכה = ש״ת."],["חדר המלון","סמיכות","ה׳ רק על השנייה."],["מלון יוקרתי","שם ותוארו","יוקרתי = ש״ת."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"משחקים ילדותיים",accept:["משחקי ילדים","משחקי ילדות"],model:"משחקי ילדים",why:"משחקים ← משחקי, ילדותיים ← ילדים / ילדות."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"מגע קטיפה",accept:["מגע קטיפתי"],model:"מגע קטיפתי",why:"קטיפה ← קטיפתי."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי צורת הרבים התקנית של <b>עורך דין</b>?",opts:["עורך דינים","עורכי דין","עורכים דין","עורכי דינים"],a:"עורכי דין",why:"מרבים רק את המילה הראשונה."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["התאומות","נושא"],["המתרגשות","מ.ש",0],["קנו","נשוא"],["כרטיסים","מ.פ",2],["להופעה","מ.ש",3],["של","מ.ש",4],["סיאנה","מ.ש",5]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["בגליל","מ.פ",2],["העליון","מ.ש",0],["מתקיימות","נשוא"],["פעילויות","נושא"],["מגוונות","מ.ש",3],["בקיץ","מ.פ",2]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["המבחן מחר בבוקר.","משפט שמני","אין פועל."],["המבחן נדחה למחר.","משפט פועלי","נדחה – פועל."],["השיר של סיאנה עצוב.","משפט שמני","אין פועל."],["סיאנה כתבה שיר עצוב.","משפט פועלי","כתבה – פועל."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["הטבעונים","נושא"],["הם","אוגד"],["אנשים","נשוא"],["מודעים","מ.ש",2]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"ספרי הספרייה הזאת היא אוצר אמיתי",a:3,fix:"הם",why:"הנושא ״ספרי״ – זכר רבים (לא ״הספרייה״!), ולכן ״הם״."}
+],
+/* ---------- מבחן 5 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["השחייה","שם פעולה","״עשו פעולה של שחייה״."],["בים",null],["הסוער","ש״ת","מתאר את הים."],["מסוכנת","ש״ת","מתארת את השחייה (מצב, לא פעולה)."],["ולכן",null],["המציל","ש״ע","מי ביקש? המציל – תפקיד."],["ביקש","פועל","גוף וזמן."],["מאיתנו",null],["לצאת","שם פועל","ל + פועל."]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["השחקנים","המצטיינים","מקבלים","מלגה","מהעירייה","המתגאה","בהם"],forms:{1:["ש״ת","מתאר את השחקנים."],2:["פועל","הפעולה של המשפט."],5:["ש״ת","מתאר את העירייה (איזו עירייה?)."]},extra:"״שחקנים״ הוא שם עצם רגיל (משקל קַטְלָן), לא בינוני."},
+{t:"mcq",topic:"בינוני",pts:2,q:"באיזה משפט המילה <b>מבוגר</b> היא שם עצם?",opts:["המבוגר עזר לילד לחצות.","הוא ילד מבוגר לגילו.","אחי מבוגר ממני בשנתיים.","יש לי אח מבוגר."],a:"המבוגר עזר לילד לחצות.",why:"מי עזר? המבוגר – עומד לבד כשם. בשאר המשפטים הוא מתאר מישהו (ש״ת)."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["יפת עיניים","סמיכות","מלכודת! ״יפת העיניים״ – ה׳ רק על השנייה."],["שירי אהבה","סמיכות","שירים ← שירי."],["שיר עצוב","שם ותוארו","עצוב = ש״ת."],["מורה ותיקה","שם ותוארו","ותיקה = ש״ת."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"לשון מקראית",accept:["לשון המקרא","לשון מקרא"],model:"לשון המקרא",why:"מקראית ← מקרא."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"ארמונות מלכות",accept:["ארמונות מלכותיים"],model:"ארמונות מלכותיים",why:"מלכות ← מלכותיים (מתאים לארמונות: זכר רבים)."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי הצורה המיודעת התקנית של <b>חדר אוכל</b>?",opts:["החדר אוכל","חדר האוכל","החדר האוכל","חדרי האוכל"],a:"חדר האוכל",why:"ה׳ על המילה השנייה."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["משרד","נושא"],["הבריאות","מ.ש",0],["הודיע","נשוא"],["אתמול","מ.פ",2],["על","מ.פ",2],["זיהום","מ.ש",4],["המים","מ.ש",5],["החמור","מ.ש",5]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",note:"אין נושא – הוא נסתר בפועל ״טיילנו״ (אנחנו).",roles:SY,parts:[["בסוף","מ.פ",2],["השבוע","מ.ש",0],["טיילנו","נשוא"],["ברגל","מ.פ",2],["בשמורת","מ.פ",2],["הטבע","מ.ש",4]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["הטבעונים אינם אוכלים בשר.","משפט פועלי","מלכודת! ״אוכלים״ כאן פועל (הם לא אוכלים)."],["הטבעונים אינם רעבים.","משפט שמני","אין פועל: ״רעבים״ = ש״ת."],["בפיצה הזאת אין רוטב.","משפט שמני","אין פועל."],["הוספנו רוטב לפיצה.","משפט פועלי","הוספנו – פועל."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["גיל","נושא"],["שנתיים","מ.ש",0],["הוא","אוגד"],["גיל","נשוא"],["ההתבגרות","מ.ש",3],["הראשון","מ.ש",3]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"שמירה על הסביבה הם חובה של כולנו",a:3,fix:"היא",why:"הנושא ״שמירה״ – נקבה יחיד, ולכן ״היא״."}
+],
+/* ---------- מבחן 6 ---------- */
+[
+{t:"tag",topic:"חלקי דיבור",pts:1,q:"כתבו את חלק הדיבר של כל מילה מסומנת",roles:POS5,parts:[["הקריאה","שם פעולה","״עשה פעולה של קריאה״."],["בספרים",null],["מעשירה","פועל","הפעולה במשפט (אפשר: העשירה)."],["את",null],["אוצר","ש״ע","שם עצם (נסמך)."],["המילים",null],["של",null],["הקוראים","ש״ע","בינוני כשם – אנשים שקוראים."],["הצעירים","ש״ת","מתאר את הקוראים."]]},
+{t:"binall",topic:"בינוני",q:"הקיפו את כל צורות הבינוני במשפט, וכתבו מעל כל אחת את חלק הדיבר שלה",toks:["המבקרים","בתערוכה","המרשימה","מצלמים","את","הציורים","המוצגים"],forms:{0:["ש״ע","מי מצלמים? המבקרים."],2:["ש״ת","מתארת את התערוכה."],3:["פועל","הפעולה במשפט."],6:["ש״ת","מתאר את הציורים (איזה ציורים?)."]},extra:"״תערוכה״ ו״ציורים״ – שמות עצם רגילים."},
+{t:"mcq",topic:"בינוני",pts:2,q:"באיזה משפט המילה <b>שומרים</b> היא פועל?",opts:["השומרים נעמדו בשער.","הם שומרים על השקט בספרייה.","הכלבים השומרים נבחו.","שומרים חדשים גויסו לבסיס."],a:"הם שומרים על השקט בספרייה.",why:"מה הם עושים? שומרים – הפעולה (אפשר: שמרו). בשאר: ש״ע או ש״ת."},
+{t:"tag",topic:"צירופים",pts:1,block:true,q:"קבעו לגבי כל צירוף: סמיכות או שם ותוארו?",roles:SMI,parts:[["רחב לב","סמיכות","מלכודת! ״רחב הלב״ – ה׳ רק על השנייה."],["ארוחת ערב","סמיכות","ארוחה ← ארוחת."],["ערב קסום","שם ותוארו","קסום = ש״ת."],["ספר היסטורי","שם ותוארו","היסטורי = ש״ת."]]},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף השם ותוארו לצירוף סמיכות:",w:"אווירה חגיגית",accept:["אווירת חג","אוירת חג"],model:"אווירת חג",why:"אווירה ← אווירת, חגיגית ← חג."},
+{t:"fill",topic:"צירופים",pts:2,q:"המירו את צירוף הסמיכות לשם ותוארו:",w:"פעילות מוזיקה",accept:["פעילות מוזיקלית","פעילות מוסיקלית"],model:"פעילות מוזיקלית",why:"מוזיקה ← מוזיקלית (מתאים לפעילות: נקבה)."},
+{t:"mcq",topic:"צירופים",pts:2,q:"מהי צורת הרבים התקנית של <b>כרטיס טיסה</b>?",opts:["כרטיס טיסות","כרטיסי טיסה","כרטיסים טיסה","כרטיסי טיסות"],a:"כרטיסי טיסה",why:"מרבים את המילה הראשונה בלבד."},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["נהרות","נושא"],["רבים","מ.ש",0],["מצפון","מ.ש",0],["לים","מ.ש",2],["התיכון","מ.ש",3],["מובילים","נשוא"],["אליו","מ.פ",5],["מי","מ.פ",5],["גשמים","מ.ש",7]]},
+{t:"tag",topic:"תחביר",pts:1,q:"נתחו את המשפט – מילה אחר מילה",roles:SY,parts:[["בתום","מ.פ",3],["ההופעה","מ.ש",0],["המרגשת","מ.ש",1],["חתמה","נשוא"],["הזמרת","נושא"],["על","מ.פ",3],["עשרות","מ.ש",5],["אלבומים","מ.ש",6]]},
+{t:"tag",topic:"משפט שמני",pts:1,block:true,q:"קבעו לגבי כל משפט: שמני או פועלי?",roles:SHM,parts:[["החדר מסודר.","משפט שמני","״מסודר״ מתאר מצב – ש״ת."],["החדר מסודר כל בוקר על ידי עובד.","משפט פועלי","מלכודת! כאן ״מסודר״ = פעולה (מישהו מסדר אותו) – פועל."],["גיל ההתבגרות הוא גיל מבלבל.","משפט שמני","אין פועל; ״הוא״ = אוגד."],["ההתבגרות מבלבלת את בני הנוער.","משפט פועלי","״מבלבלת את...״ – פועל."]]},
+{t:"tag",topic:"משפט שמני",pts:1,q:"נתחו את המשפט השמני",roles:SYO,parts:[["ההצעה","נושא"],["של","מ.ש",0],["המדריכים","מ.ש",1],["היא","אוגד"],["הצעה","נשוא"],["מעניינת","מ.ש",4]]},
+{t:"pick",topic:"משפט שמני",pts:2,q:"במשפט יש שיבוש באוגד. געו במילה השגויה:",s:"עברה של האומה היא הבסיס לקיומה",a:3,fix:"הוא",why:"מלכודת! הנושא הוא ״עבר״ (העבר שלה) – זכר. לכן ״הוא״, ולא ״היא״ בגלל ״אומה״."}
+]];
+
+/* ================= ENGINE ================= */
+const app=$('#app');let cur=null;
+function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
+function maxPts(q){if(q.t==='tag')return q.parts.filter(p=>p[1]).length*(q.pts||1);if(q.t==='binall')return Object.keys(q.forms).length*2;return q.pts||2}
+function home(){
+  cur=null;$('#nav').style.display='none';
+  const T=S.ex,done=Object.keys(T);const avg=done.length?Math.round(done.reduce((a,k)=>a+T[k].last,0)/done.length):0;const best=done.length?Math.max(...done.map(k=>T[k].best)):0;
+  let h=`<div class="top"><span class="brand">לשון<small>בסגנון חומר ההכנה של המורה</small></span><button class="iconbtn" style="margin-inline-start:auto" title="צליל" onclick="S.sound=!S.sound;save();home()">${S.sound?IC.vol:IC.mute}</button></div>
+  <div class="hero"><div class="eyebrow">היי, בואו נתחיל</div><h1>סיכום + 6 מבחנים מלאים</h1><p>כל מבחן בנוי כמו מבחן אמיתי: חלקי דיבור, בינוני, צירופים, ניתוח תחבירי ומשפט שמני. על כל טעות תקבלו הסבר בדיוק איפה טעיתן, ובסוף – ציון.</p>
+  <div class="kpis"><div class="kpi"><b>${done.length}/${EX.length}</b><span>מבחנים שנעשו</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div><div class="kpi"><b>${done.length?best:'–'}</b><span>הציון הכי גבוה</span></div></div></div>
+  <div class="sec">לפני התרגול</div>
+  <div class="grid"><button class="tcard wide" onclick="openSum(0)"><span class="ic">${IC.book}</span><span style="flex:1"><h3>סיכום החומר</h3><small>5 כרטיסים קצרים: הסבר, טיפים לזיכרון וכללי ברזל</small></span></button></div>
+  <div class="sec">המבחנים</div><div class="grid">`;
+  EX.forEach((e,n)=>{const r=T[n];const tot=e.reduce((a,q)=>a+maxPts(q),0);const g=r?gradeOf(r.best)[1]:'';
+    h+=`<button class="tcard" onclick="startEx(${n})"><h3>מבחן ${n+1}</h3><small>${e.length} שאלות · ${tot} נקודות${r?` · ניסיונות: ${r.count}`:''}</small><span class="badge ${g}">${r?'שיא '+r.best:'עוד לא נעשה'}</span></button>`});
+  h+=`</div><p class="foot">בהצלחה במבחן</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+/* ---- summary ---- */
+function openSum(i){cur={sum:true,i};
+  const s=SUM[i];
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${(i+1)/SUM.length*100}%"></i></div><span class="cnt">סיכום · ${i+1}/${SUM.length}</span></div><div class="card"><div class="kicker">${s.k}</div><h2>${s.title}</h2>${s.html}</div>`;
+  $('#nav').style.display='flex';const pb=$('#prevBtn'),nb=$('#nextBtn');pb.style.visibility=i>0?'visible':'hidden';pb.onclick=()=>openSum(i-1);nb.disabled=false;
+  nb.textContent=i<SUM.length-1?'הבא':'למבחנים';nb.onclick=()=>{sfx.tap();i<SUM.length-1?openSum(i+1):home()};window.scrollTo(0,0)}
+/* ---- exam ---- */
+function startEx(n){cur={n,qs:EX[n],i:0,pts:0,max:0,mist:[],byT:{}};render()}
+function render(){
+  const q=cur.qs[cur.i];
+  app.innerHTML=`<div class="top"><button class="iconbtn" title="יציאה" onclick="tryExit()">${IC.x}</button><div class="bar"><i style="width:${cur.i/cur.qs.length*100}%"></i></div><span class="cnt">מבחן ${cur.n+1} · ${cur.i+1}/${cur.qs.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';$('#prevBtn').style.visibility='hidden';const nb=$('#nextBtn');nb.disabled=true;
+  const last=cur.i===cur.qs.length-1;nb.textContent=last?'לציון':'הבא';nb.onclick=()=>{sfx.tap();if(last)results();else{cur.i++;render()}};
+  R[q.t](q,$('#box'));window.scrollTo(0,0);
+}
+let exitArm=0;function tryExit(){if(cur.i===0&&!cur.max)return home();const now=Date.now();if(now-exitArm<2500)return home();exitArm=now;const d=document.createElement('div');d.className='fb on bad';d.innerHTML='<span class="h">לחצי שוב על ✕ כדי לצאת. המבחן לא יישמר.</span>';$('#box').appendChild(d);setTimeout(()=>d.remove(),2500)}
+function head(q){return `<div class="kicker"><span>${q.topic}</span><span class="pts">${maxPts(q)} נק׳</span></div><div class="q">${q.q}</div>`}
+function add(q,earned,max,mistakes){cur.pts+=earned;cur.max+=max;const t=cur.byT[q.topic]=cur.byT[q.topic]||[0,0];t[0]+=earned;t[1]+=max;(mistakes||[]).forEach(m=>cur.mist.push(m));$('#nextBtn').disabled=false}
+function fb(ok,html){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html}
+/* why text for a tagged part */
+function whyOf(q,k){
+  const p=q.parts[k];if(typeof p[2]==='string')return p[2];
+  const words=q.parts.map(x=>x[0]);const role=p[1];const iN=q.parts.findIndex(x=>x[1]==='נשוא'),iS=q.parts.findIndex(x=>x[1]==='נושא'),hasO=q.parts.some(x=>x[1]==='אוגד');
+  if(role==='נשוא')return hasO?`במשפט שמני – המילה שאחרי האוגד היא הנשוא.`:`זה הפועל של המשפט – מתחילים ממנו ומכריזים עליו כנשוא.`;
+  if(role==='נושא')return hasO?`במשפט שמני – המילה שלפני האוגד (והצירוף שלה) היא הנושא.`:`שואלים: מי/מה ״${words[iN]}״? – ״${p[0]}״. הנושא והנשוא מתאימים במין ובמספר.`;
+  if(role==='אוגד')return `הוא/היא/הם/הן – מקשר בין הנושא לנשוא במשפט השמני.`;
+  const h=words[p[2]];
+  if(role==='מ.פ')return `משלימה את הפועל ״${h}״${k===0?' (כלל ברזל 2: מילה ראשונה שאינה נושא או נשוא = מ.פ)':''}.`;
+  const between=iS>=0&&iN>=0&&k>Math.min(iS,iN)&&k<Math.max(iS,iN);
+  return `משלימה את ״${h}״ – לא את הפועל, ולכן מ.ש${between?' (כלל ברזל 1: בין נושא לנשוא יש רק מ.ש)':''}.`;
+}
+const R={};
+R.tag=(q,b)=>{
+  const tagged=q.parts.map((p,k)=>p[1]?k:-1).filter(k=>k>=0);let pos=0;const res={};const log=[];
+  const draw=()=>{const fin=pos>=tagged.length,i=tagged[pos];
+    b.innerHTML=head(q)+`<div class="sentence ${q.block?'block':''}">${q.parts.map((p,k)=>{const d=res[k]!==undefined;return `<span class="chunk ${p[1]?'t':''} ${!fin&&k===i?'cur':''} ${d&&!res[k]?'wrong':''}">${p[0]}<small style="color:${d?(res[k]?(RC[p[1]]||'var(--ok)'):'var(--bad)'):'inherit'}">${d?p[1]:''}</small></span>`}).join('')}</div>`+
+    (fin?'':`<div class="sub" style="margin-top:12px">${q.block?'מה הסוג של':'מה התפקיד של'} <b style="color:var(--text)">${q.parts[i][0]}</b>?</div><div class="chips">${q.roles.map(r=>`<button class="opt" data-r="${r}">${r}</button>`).join('')}</div>`)+
+    (log.length?`<ul class="plog">${log.join('')}</ul>`:'')+`<div class="fb" id="fb"></div>`;
+    b.querySelectorAll('.chips .opt').forEach(o=>o.onclick=()=>{const k=i,ok=o.dataset.r===q.parts[k][1];res[k]=ok;
+      if(ok)sfx.tap();else{sfx.bad();log.push(`<li><b>״${q.parts[k][0]}״</b> – בחרת ${o.dataset.r}, התשובה: <b style="color:var(--ok)">${q.parts[k][1]}</b>. ${whyOf(q,k)}</li>`)}
+      pos++;draw();
+      if(pos>=tagged.length){const right=tagged.filter(k=>res[k]).length,max=maxPts(q),earned=right*(q.pts||1);
+        const mist=tagged.filter(k=>!res[k]).map(k=>({t:q.block?q.parts[k][0]:q.parts.map(p=>p[0]).join(' '),w:`<b>״${q.parts[k][0]}״ = ${q.parts[k][1]}</b> – ${whyOf(q,k)}`}));
+        add(q,earned,max,mist);right===tagged.length?sfx.ok():0;
+        fb(right===tagged.length,`<span class="h">${right===tagged.length?'מושלם – כל החלקים נכונים':`${right} מתוך ${tagged.length} נכונים`}</span>${q.note?`<div style="margin-top:4px">${q.note}</div>`:''}`)}})};
+  draw()};
+R.binall=(q,b)=>{
+  const F=Object.keys(q.forms).map(Number);const sel=new Set();let phase=1,tpos=0;const tres={};const log=[];
+  const draw=()=>{
+    let html=head(q)+`<div class="sub">${phase===1?'שלב 1: געו בכל המילים שהן צורת בינוני, ולחצו ״בדיקה״':'שלב 2: מה חלק הדיבר של כל צורת בינוני?'}</div><div style="margin-top:12px">`;
+    html+=q.toks.map((w,k)=>{let c='';if(phase===1)c=sel.has(k)?'sel':'';else{const isF=F.includes(k);c=isF?(sel.has(k)?'good':'miss'):(sel.has(k)?'bad':'');}
+      const lab=phase===2&&F.includes(k)&&tres[k]!==undefined?`<small style="display:block;font-size:12px;font-weight:700;color:${tres[k]?'var(--ok)':'var(--bad)'}">${q.forms[k][0]}</small>`:'';
+      return `<button class="tok ${c} ${phase===2&&F[tpos]===k?'sel':''}" data-k="${k}">${w}${lab}</button>`}).join(' ')+`</div>`;
+    if(phase===1)html+=`<div class="row"><button class="btn" id="chk" ${sel.size?'':'disabled'}>בדיקה</button></div>`;
+    else if(tpos<F.length)html+=`<div class="sub" style="margin-top:12px">מה חלק הדיבר של <b style="color:var(--text)">${q.toks[F[tpos]]}</b>?</div><div class="chips">${BIN3.map(r=>`<button class="opt" data-r="${r}">${r}</button>`).join('')}</div>`;
+    if(log.length)html+=`<ul class="plog">${log.join('')}</ul>`;
+    b.innerHTML=html+`<div class="fb" id="fb"></div>`;
+    if(phase===1){b.querySelectorAll('.tok').forEach(t=>t.onclick=()=>{const k=+t.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);sfx.tap();draw()});
+      b.querySelector('#chk').onclick=()=>{phase=2;F.forEach(k=>{if(!sel.has(k))log.push(`<li><b>״${q.toks[k]}״</b> – פספסת: זו צורת בינוני.</li>`)});[...sel].forEach(k=>{if(!F.includes(k))log.push(`<li><b>״${q.toks[k]}״</b> – זו לא צורת בינוני. ${q.extra||''}</li>`)});draw()}}
+    else b.querySelectorAll('.chips .opt').forEach(o=>o.onclick=()=>{const k=F[tpos],ok=o.dataset.r===q.forms[k][0];tres[k]=ok;if(ok)sfx.tap();else{sfx.bad();log.push(`<li><b>״${q.toks[k]}״</b> – בחרת ${o.dataset.r}, התשובה: <b style="color:var(--ok)">${q.forms[k][0]}</b>. ${q.forms[k][1]}</li>`)}
+      tpos++;draw();
+      if(tpos>=F.length){const found=F.filter(k=>sel.has(k)).length,extras=[...sel].filter(k=>!F.includes(k)).length,tagged=F.filter(k=>tres[k]).length;
+        const earned=Math.max(0,found-extras)+tagged,max=maxPts(q);
+        const mist=[];F.forEach(k=>{if(!sel.has(k))mist.push({t:q.toks.join(' '),w:`<b>פספסת את ״${q.toks[k]}״</b> – זו צורת בינוני (${q.forms[k][0]}). ${q.forms[k][1]}`});if(!tres[k])mist.push({t:q.toks.join(' '),w:`<b>״${q.toks[k]}״ = ${q.forms[k][0]}</b> – ${q.forms[k][1]}`})});
+        [...sel].forEach(k=>{if(!F.includes(k))mist.push({t:q.toks.join(' '),w:`<b>״${q.toks[k]}״ אינה בינוני.</b> ${q.extra||''}`})});
+        add(q,earned,max,mist);const perfect=earned===max;perfect&&sfx.ok();
+        fb(perfect,`<span class="h">${perfect?'מושלם':`${earned} מתוך ${max} נקודות`}</span><div style="margin-top:4px">צורות הבינוני: ${F.map(k=>`${q.toks[k]} (${q.forms[k][0]})`).join(' · ')}</div>`)}})};
+  draw()};
+R.mcq=(q,b)=>{
+  b.innerHTML=head(q)+`<div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const os=b.querySelectorAll('.opt');os.forEach(o=>o.onclick=()=>{const ok=q.opts[+o.dataset.k]===q.a;os.forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.k]===q.a)x.classList.add('good')});if(!ok)o.classList.add('bad');ok?sfx.ok():sfx.bad();
+    add(q,ok?maxPts(q):0,maxPts(q),ok?[]:[{t:q.q.replace(/<[^>]+>/g,''),w:`בחרת ״${o.textContent}״. <b>התשובה: ${q.a}</b> – ${q.why}`}]);
+    fb(ok,`<span class="h">${ok?'נכון':'לא נכון – התשובה: '+q.a}</span><div style="margin-top:4px">${q.why}</div>`)})};
+function norm(t){return t.replace(/[֑-ׇ]/g,'').replace(/[^א-ת ]/g,' ').replace(/\s+/g,' ').trim()}
+R.fill=(q,b)=>{
+  b.innerHTML=head(q)+`<div class="big">${q.w}</div><input class="fill" id="inp" autocomplete="off" spellcheck="false" placeholder="כתבי את הצירוף החדש"><div class="row"><button class="btn" id="chk">בדיקה</button></div><div class="fb" id="fb"></div>`;
+  const inp=b.querySelector('#inp'),chk=b.querySelector('#chk');
+  const go=()=>{const v=norm(inp.value);if(!v)return;chk.disabled=true;inp.disabled=true;const ok=q.accept.some(a=>norm(a)===v);inp.style.borderColor=ok?'var(--ok)':'var(--bad)';ok?sfx.ok():sfx.bad();
+    add(q,ok?maxPts(q):0,maxPts(q),ok?[]:[{t:`${q.q} ${q.w}`,w:`כתבת ״${inp.value}״. <b>התשובה: ${q.model}</b> – ${q.why}`}]);
+    fb(ok,`<span class="h">${ok?'נכון':'לא מדויק – התשובה: '+q.model}</span><div style="margin-top:4px">${q.why}</div>`)};
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'&&!chk.disabled)go()}};
+R.pick=(q,b)=>{
+  const toks=q.s.split(' ');
+  b.innerHTML=head(q)+`<div style="margin-top:14px">${toks.map((w,k)=>`<button class="tok" data-k="${k}">${w}</button>`).join(' ')}</div><div class="fb" id="fb"></div>`;
+  const ts=b.querySelectorAll('.tok');ts.forEach(t=>t.onclick=()=>{if(b.dataset.done)return;b.dataset.done=1;const k=+t.dataset.k,ok=k===q.a;
+    ts[q.a].classList.add('good');ts[q.a].innerHTML=`<s style="color:var(--bad)">${toks[q.a]}</s> ${q.fix}`;if(!ok)t.classList.add('bad');ok?sfx.ok():sfx.bad();
+    add(q,ok?maxPts(q):0,maxPts(q),ok?[]:[{t:q.s,w:`סימנת ״${toks[k]}״. <b>השגיאה: ״${toks[q.a]}״ ← ״${q.fix}״</b> – ${q.why}`}]);
+    fb(ok,`<span class="h">${ok?'נכון':'לא נכון'}</span><div style="margin-top:4px">${q.why}</div>`)})};
+function results(){
+  $('#nav').style.display='none';sfx.win();
+  const sc=Math.round(cur.pts/cur.max*100),[gw,gc]=gradeOf(sc);
+  const prev=S.ex[cur.n];S.ex[cur.n]={best:Math.max(sc,prev?prev.best:0),last:sc,count:(prev?prev.count:0)+1};save();
+  const col={g:'var(--ok)',m:'var(--acc)',l:'var(--warm)',b:'var(--bad)'};
+  const nx=cur.n<EX.length-1?`<button class="btn small" onclick="startEx(${cur.n+1})">למבחן ${cur.n+2}</button>`:'';
+  const weak=Object.entries(cur.byT).filter(([t,[a,c]])=>a/c<.75).map(([t])=>t);
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">מבחן ${cur.n+1}<small>תוצאות</small></span></div>
+  <div class="card"><div class="score" style="color:${col[gc]}">${sc}</div><div class="grade">${gw}</div><p class="center" style="color:var(--muted);margin:6px 0 0">${cur.pts} מתוך ${cur.max} נקודות${prev&&sc>prev.best?' · שיא חדש':''}</p>
+  <div class="tb">${Object.entries(cur.byT).map(([t,[a,c]])=>`<div class="r"><span>${t}</span><span class="t"><i style="width:${a/c*100}%;background:${a===c?'var(--ok)':a/c>=.6?'var(--warm)':'var(--bad)'}"></i></span><span>${a}/${c}</span></div>`).join('')}</div>
+  ${weak.length?`<p style="margin:0 0 6px"><b>כדאי לחזור על:</b> ${weak.join(', ')} – <a href="#" onclick="event.preventDefault();openSum(${Math.max(0,['חלקי דיבור','בינוני','צירופים','תחביר','משפט שמני'].indexOf(weak[0]))})" style="color:var(--acc2)">לכרטיס הסיכום</a></p>`:''}
+  <div class="row" style="justify-content:center">${nx}<button class="btn ghost small" onclick="startEx(${cur.n})">לנסות שוב</button><button class="btn ghost small" onclick="home()">לכל המבחנים</button></div></div>
+  ${cur.mist.length?`<div class="card"><h2>איפה טעית – ולמה</h2>${cur.mist.map(m=>`<div class="mist"><div class="qq">${m.t}</div><div class="ww">${m.w}</div></div>`).join('')}</div>`:`<div class="card center"><h2>בלי טעויות</h2><p style="color:var(--muted)">מבחן נקי – אפשר לעבור למבחן הבא.</p></div>`}`;
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>

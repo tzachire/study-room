@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>קדם אנליזה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c25;--line:#252a36;--line2:#323848;--text:#eceef3;--muted:#8a92a6;--dim:#5d6578;--acc:#8b7cff;--acc2:#b4a9ff;--ok:#3ddc97;--bad:#ff6b6b;--warm:#f5c451;--sky:#6fc3ff;--pink:#ff8fb1;--grid:#1a1e28;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+#app{max-width:640px;margin:0 auto;padding:0 18px 120px}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Inter,Heebo,sans-serif;font-weight:600;white-space:nowrap}
+.m sup{font-size:.7em}
+.num,.cnt,.kpi b,.score{font-family:Inter,Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,13,18,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -18px 18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800}.brand small{color:var(--muted);font-weight:500;margin-inline-start:6px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{color:var(--muted);font-size:13px;white-space:nowrap}
+.hero{padding:22px 0 8px}
+.eyebrow{color:var(--acc2);font-size:13px;font-weight:700}
+.hero h1{font-size:29px;line-height:1.2;margin:6px 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700}.kpi span{color:var(--muted);font-size:13px}
+.sec{color:var(--muted);font-size:13px;font-weight:700;margin:26px 0 10px}
+.mcard{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;transition:.15s}
+.mcard:hover{border-color:var(--line2);background:var(--s2)}
+.mcard .num{font-size:13px;color:var(--dim);font-weight:600;width:22px;flex:none}
+.mcard .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--s2);border:1px solid var(--line);color:var(--acc2);overflow:hidden}
+.mcard .ic svg.mini{width:46px;height:46px}
+.mcard h3{margin:0;font-size:16.5px;font-weight:700}
+.mcard small{color:var(--muted);display:block;line-height:1.4;font-size:14px}
+.mcard .pb{height:3px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
+.mcard .pb i{display:block;height:100%;background:var(--acc)}
+.mcard.done .pb i{background:var(--ok)}
+.mcard .st{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mcard.done .st{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.tcard:hover{border-color:var(--line2);background:var(--s2)}
+.tcard h3{margin:0;font-size:17px;font-weight:700}.tcard small{color:var(--muted);font-size:13px}
+.tcard.wide{grid-column:1/-1}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);font-family:Inter,Heebo,sans-serif}
+.badge.g{color:var(--ok);border-color:rgba(61,220,151,.45)}.badge.m{color:var(--acc2);border-color:rgba(139,124,255,.45)}.badge.l{color:var(--warm);border-color:rgba(245,196,81,.45)}.badge.b{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;animation:in .25s ease}
+@keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:21px;font-weight:800;text-wrap:balance}
+.card p{margin:8px 0}
+.kicker{color:var(--acc2);font-size:12.5px;font-weight:700;margin-bottom:6px}
+.q{font-size:17.5px;font-weight:600;line-height:1.6}
+.hint{color:var(--muted);font-size:14.5px;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:right;transition:.12s;font-size:16px;line-height:1.45}
+.opts.two .opt{text-align:center}
+.opt:hover:not([disabled]){border-color:var(--line2)}
+.opt.sel{border-color:var(--acc);background:rgba(139,124,255,.14)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt.gopt{padding:6px}
+.opt.gopt svg{width:100%;height:auto;display:block}
+.opt.gopt .gl{display:block;text-align:center;font-weight:700;color:var(--muted);font-size:13px;font-family:Inter,sans-serif}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;display:none;padding:12px 14px;font-size:15.5px;border:1px solid}
+.fb.on{display:block;animation:in .2s}
+.fb.good{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.4)}
+.fb.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.4)}
+.fb .h{font-weight:700}.fb.good .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,18,0),var(--bg) 35%);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:640px;width:100%;display:flex;gap:10px}
+.btn{background:var(--acc);color:#0d0b1f;border-radius:12px;padding:14px 18px;font-weight:700;flex:1;transition:.15s}
+.btn:hover{background:var(--acc2)}
+.btn[disabled]{background:var(--s2);color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:var(--s1);color:var(--text);border:1px solid var(--line);flex:0 0 auto}
+.btn.small{padding:10px 14px;flex:0 0 auto;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+input.fill{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:13px 14px;font-size:18px;font-family:Inter,sans-serif;margin-top:14px;direction:ltr;text-align:center}
+input.fill:focus{outline:none;border-color:var(--acc)}
+.plot{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.plots figure{margin:0}.plots figcaption{text-align:center;font-size:14px;color:var(--muted)}
+.plots .plot{margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:-4px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:16px}
+.formula .l{display:block;padding:3px 0}
+.iron{border:1px solid rgba(245,196,81,.5);background:rgba(245,196,81,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+.k{color:var(--warm);font-weight:700}.kc{color:var(--acc2);font-weight:600}.kp{color:var(--pink);font-weight:700}.kg{color:var(--ok);font-weight:700}
+table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle;text-align:right}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+table.t tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+ul.clean,ol.steps{padding-inline-start:20px;margin:8px 0}
+ul.clean li,ol.steps li{margin:7px 0}
+ol.steps li::marker{color:var(--acc2);font-weight:700}
+/* lab */
+.lab .ctrl{display:grid;grid-template-columns:70px 1fr 46px;gap:10px;align-items:center;margin:8px 0}
+.lab .ctrl label{font-family:Inter,sans-serif;font-weight:700}
+.lab .ctrl output{font-family:Inter,sans-serif;text-align:left;color:var(--acc2);font-weight:700}
+.lab input[type=range]{width:100%;accent-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line2);background:var(--s2);border-radius:99px;padding:6px 12px;font-size:14.5px}
+.chip.on{border-color:var(--acc);background:rgba(139,124,255,.18);color:var(--text)}
+.eq{font-size:20px;text-align:center;margin:8px 0;color:var(--acc2)}
+.score{font-size:64px;font-weight:700;text-align:center;line-height:1;margin:10px 0 4px}
+.grade{text-align:center;font-size:20px;font-weight:800}
+.tb{display:grid;gap:8px;margin:18px 0}
+.tb .r{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;font-size:14.5px}
+.tb .r .t{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.tb .r .t i{display:block;height:100%}
+.tb .r span:last-child{text-align:left;color:var(--muted);font-family:Inter,sans-serif}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist .qq{font-weight:600}.mist .ww{color:var(--muted);font-size:14.5px;margin-top:3px}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="in"><button class="btn ghost" id="prevBtn">→</button><button class="btn" id="nextBtn">הבא</button></div></div>
+
+<script>
+/* קדם אנליזה – שאיפה לאינסוף, נקודות אפס, הזזות וטרנספורמציות */
+const $=s=>document.querySelector(s);
+const KEY='mathNoa';
+let S={sound:true,prog:{},done:{},ex:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',vol:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 10 4 4M21 10l-4 4"/></svg>'};
+let AC=null;
+function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
+function shuffleR(a,r){a=a.slice();r=r||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ================= PLOTTING ================= */
+let PID=0;
+function plot(o){
+  const W=o.w||320,H=o.h||220,X=o.X||[-6,6],Y=o.Y||[-6,6],id='c'+(PID++);
+  const sx=x=>(x-X[0])/(X[1]-X[0])*W,sy=y=>H-(y-Y[0])/(Y[1]-Y[0])*H;
+  let g='';
+  if(!o.nogrid){for(let x=Math.ceil(X[0]);x<=X[1];x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${H}" stroke="var(--grid)" stroke-width="1"/>`;
+    for(let y=Math.ceil(Y[0]);y<=Y[1];y++)g+=`<line x1="0" y1="${sy(y)}" x2="${W}" y2="${sy(y)}" stroke="var(--grid)" stroke-width="1"/>`;}
+  g+=`<line x1="0" y1="${sy(0)}" x2="${W}" y2="${sy(0)}" stroke="var(--muted)" stroke-width="1.3"/><line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${H}" stroke="var(--muted)" stroke-width="1.3"/>`;
+  g+=`<text x="${W-4}" y="${sy(0)-5}" fill="var(--muted)" font-size="11" text-anchor="end" font-family="Inter,sans-serif">x</text><text x="${sx(0)+5}" y="12" fill="var(--muted)" font-size="11" font-family="Inter,sans-serif">y</text>`;
+  if(o.ticks!==false&&!o.nogrid){const st=o.tick||2;for(let x=Math.ceil(X[0]/st)*st;x<=X[1];x+=st)if(x)g+=`<text x="${sx(x)}" y="${sy(0)+13}" fill="var(--dim)" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">${x}</text>`;
+    for(let y=Math.ceil(Y[0]/st)*st;y<=Y[1];y+=st)if(y)g+=`<text x="${sx(0)-4}" y="${sy(y)+3.5}" fill="var(--dim)" font-size="10" text-anchor="end" font-family="Inter,sans-serif">${y}</text>`;}
+  (o.vas||[]).forEach(v=>g+=`<line x1="${sx(v)}" y1="0" x2="${sx(v)}" y2="${H}" stroke="var(--pink)" stroke-width="1.3" stroke-dasharray="5 4"/>`);
+  (o.has||[]).forEach(v=>g+=`<line x1="0" y1="${sy(v)}" x2="${W}" y2="${sy(v)}" stroke="var(--pink)" stroke-width="1.3" stroke-dasharray="5 4"/>`);
+  let paths='';
+  (o.fs||[]).forEach(F=>{const N=420;let d='',pen=false,prev=null;
+    for(let i=0;i<=N;i++){const x=X[0]+(X[1]-X[0])*i/N;let y;try{y=F.f(x)}catch(e){y=NaN}
+      if(!isFinite(y)){pen=false;prev=null;continue}
+      let py=sy(y);const cy=Math.max(-H,Math.min(2*H,py));
+      if(prev!==null&&Math.abs(py-prev)>H*1.2&&Math.sign(py-H/2)!==Math.sign(prev-H/2)){pen=false}
+      d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+cy.toFixed(1);pen=true;prev=py}
+    paths+=`<path d="${d}" fill="none" stroke="${F.c||'var(--acc)'}" stroke-width="${F.w||2.6}" ${F.dash?'stroke-dasharray="6 5"':''} stroke-linecap="round" stroke-linejoin="round"/>`});
+  let pts='';(o.pts||[]).forEach(p=>{pts+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="4.5" fill="${p[3]||'var(--warm)'}"/>`;if(p[2])pts+=`<text x="${sx(p[0])+(p[4]||7)}" y="${sy(p[1])-8}" fill="${p[3]||'var(--warm)'}" font-size="12" font-weight="700" font-family="Inter,sans-serif" ${p[4]<0?'text-anchor="end"':''}>${p[2]}</text>`});
+  let ar='';(o.arrows||[]).forEach(a=>{ar+=`<text x="${a[0]}" y="${a[1]}" font-size="20" fill="var(--warm)" text-anchor="middle">${a[2]}</text>`});
+  return `<svg class="plot ${o.cls||''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'גרף'}" style="direction:ltr"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${id})">${g}${paths}${pts}${ar}</g></svg>`;
+}
+/* ---------- geometry drawings ---------- */
+const lerp=(P,Q,t)=>[P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t];
+const midp=(P,Q)=>lerp(P,Q,.5);
+function geo(o){
+  const W=o.W||300,H=o.H||210,P=o.P;let s='';
+  const all=Object.values(P);const C=o.cen||[all.reduce((a,p)=>a+p[0],0)/all.length,all.reduce((a,p)=>a+p[1],0)/all.length];
+  const L=(a,b,col,w,dash)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${col||'var(--muted)'}" stroke-width="${w||2}" ${dash?'stroke-dasharray="5 4"':''} stroke-linecap="round"/>`;
+  (o.fill||[]).forEach(f=>s+=`<polygon points="${f[0].map(k=>P[k].join(',')).join(' ')}" fill="${f[1]}" stroke="none"/>`);
+  (o.seg||[]).forEach(g=>s+=L(g[0],g[1],g[2],g[3],g[4]));
+  const U=(a,b)=>{const A=P[a],B=P[b],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);return{m:[(A[0]+B[0])/2,(A[1]+B[1])/2],ux:dx/l,uy:dy/l}};
+  (o.ticks||[]).forEach(([a,b,n,col])=>{const {m,ux,uy}=U(a,b);for(let i=0;i<n;i++){const off=(i-(n-1)/2)*5,px=m[0]+ux*off,py=m[1]+uy*off;s+=`<line x1="${px+uy*6}" y1="${py-ux*6}" x2="${px-uy*6}" y2="${py+ux*6}" stroke="${col||'var(--warm)'}" stroke-width="2"/>`}});
+  (o.par||[]).forEach(([a,b,n])=>{const {m,ux,uy}=U(a,b);for(let i=0;i<(n||1);i++){const c=[m[0]+ux*(i*6),m[1]+uy*(i*6)];s+=`<path d="M${c[0]-ux*5+uy*4} ${c[1]-uy*5-ux*4} L${c[0]} ${c[1]} L${c[0]-ux*5-uy*4} ${c[1]-uy*5+ux*4}" fill="none" stroke="var(--sky)" stroke-width="2"/>`}});
+  (o.ang||[]).forEach(([a,v,b,n,col])=>{const V=P[v],A=P[a],B=P[b];const a1=Math.atan2(A[1]-V[1],A[0]-V[0]);let d=Math.atan2(B[1]-V[1],B[0]-V[0])-a1;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI;
+    for(let i=0;i<(n||1);i++){const r=17+i*4,x1=V[0]+r*Math.cos(a1),y1=V[1]+r*Math.sin(a1),x2=V[0]+r*Math.cos(a1+d),y2=V[1]+r*Math.sin(a1+d);s+=`<path d="M${x1} ${y1} A${r} ${r} 0 0 ${d>0?1:0} ${x2} ${y2}" fill="none" stroke="${col||'var(--pink)'}" stroke-width="1.8"/>`}});
+  (o.right||[]).forEach(([a,v,b])=>{const V=P[v],u1=U(v,a),u2=U(v,b),k=10;s+=`<path d="M${V[0]+u1.ux*k} ${V[1]+u1.uy*k} L${V[0]+u1.ux*k+u2.ux*k} ${V[1]+u1.uy*k+u2.uy*k} L${V[0]+u2.ux*k} ${V[1]+u2.uy*k}" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`});
+  (o.len||[]).forEach(([a,b,t,col])=>{const {m,ux,uy}=U(a,b);let nx=-uy,ny=ux;if(nx*(m[0]-C[0])+ny*(m[1]-C[1])<0){nx=-nx;ny=-ny}s+=`<text x="${m[0]+nx*13}" y="${m[1]+ny*13+4}" fill="${col||'var(--warm)'}" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">${t}</text>`});
+  Object.entries(P).forEach(([k,p])=>{if((o.hide||[]).includes(k))return;let dx=p[0]-C[0],dy=p[1]-C[1],l=Math.hypot(dx,dy)||1;const off=(o.loff&&o.loff[k])||[dx/l*14,dy/l*14];
+    s+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--text)"/><text x="${p[0]+off[0]}" y="${p[1]+off[1]+4}" fill="var(--text)" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">${k}</text>`});
+  (o.txt||[]).forEach(t=>s+=`<text x="${t[0]}" y="${t[1]}" fill="${t[3]||'var(--muted)'}" font-size="12.5" text-anchor="middle" font-family="Inter,Heebo,sans-serif">${t[2]}</text>`);
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="שרטוט" style="direction:ltr">${s}</svg>`;
+}
+const TA=[150,24],TB=[32,186],TC=[272,186];
+function triMid(lb){const D=midp(TA,TB),E=midp(TA,TC);return geo({P:{A:TA,B:TB,C:TC,D,E},seg:[['A','B'],['B','C'],['A','C'],['D','E','var(--acc)',3]],ticks:[['A','D',1],['D','B',1],['A','E',2],['E','C',2]],par:[['D','E'],['B','C']],len:lb||[]})}
+function triThales(t,lb){const D=lerp(TA,TB,t),E=lerp(TA,TC,t);return geo({P:{A:TA,B:TB,C:TC,D,E},seg:[['A','B'],['B','C'],['A','C'],['D','E','var(--acc)',3]],par:[['D','E'],['B','C']],len:lb||[]})}
+function triMed(lb){const M=midp(TB,TC),N=midp(TA,TC),K=midp(TA,TB),G=[(TA[0]+TB[0]+TC[0])/3,(TA[1]+TB[1]+TC[1])/3];return geo({P:{A:TA,B:TB,C:TC,M,N,K,G},seg:[['A','B'],['B','C'],['A','C'],['A','M','var(--acc)',2.5],['B','N','var(--acc)',1.6],['C','K','var(--acc)',1.6]],ticks:[['B','M',1],['M','C',1]],len:lb||[],loff:{G:[12,-6]}})}
+function triBis(ab,ac,lb){const A=[115,24],B=[24,186],C=[286,186];const t=ab/(ab+ac),D=lerp(B,C,t);return geo({P:{A,B,C,D},seg:[['A','B'],['B','C'],['A','C'],['A','D','var(--acc)',2.5]],ang:[['B','A','D',1],['D','A','C',1]],len:lb||[]})}
+function trap(lb){const A=[95,40],B=[205,40],C=[278,184],D=[22,184];const M=midp(A,D),N=midp(B,C);return geo({P:{A,B,C,D,M,N},seg:[['A','B'],['B','C'],['C','D'],['D','A'],['M','N','var(--acc)',3]],ticks:[['A','M',1],['M','D',1],['B','N',2],['N','C',2]],par:[['A','B'],['M','N'],['D','C']],len:lb||[]})}
+function rightAlt(lb){const A=[30,186],B=[280,186],C=[92,76],D=[92,186];return geo({P:{A,B,C,D},seg:[['A','B'],['A','C'],['B','C'],['C','D','var(--acc)',2.5]],right:[['A','C','B'],['C','D','B']],len:lb||[]})}
+function twoSim(lb1,lb2){const A=[60,70],B=[20,170],C=[110,170],D=[215,30],E=[155,180],F=[290,180];return geo({W:310,P:{A,B,C,D,E,F},cen:[160,120],fill:[[['A','B','C'],'rgba(139,124,255,.15)'],[['D','E','F'],'rgba(111,195,255,.12)']],seg:[['A','B'],['B','C'],['A','C'],['D','E'],['E','F'],['D','F']],ang:[['B','A','C',1],['E','D','F',1],['A','B','C',2],['D','E','F',2]],len:(lb1||[]).concat(lb2||[]),loff:{A:[0,-10],D:[0,-10],B:[-10,8],C:[10,8],E:[-10,8],F:[10,8]}})}
+function twoCong(){const A=[75,34],B=[18,176],C=[140,176],D=[245,34],E=[188,176],F=[310,176];return geo({W:325,P:{A,B,C,D,E,F},cen:[162,120],seg:[['A','B'],['B','C'],['A','C'],['D','E'],['E','F'],['D','F']],ticks:[['A','B',1],['D','E',1],['B','C',2],['E','F',2]],ang:[['A','B','C',1],['D','E','F',1]],loff:{A:[0,-10],D:[0,-10],B:[-10,8],C:[10,8],E:[-10,8],F:[10,8]}})}
+function hourglass(){return geo({P:{A:[40,30],B:[260,30],C:[84,180],D:[216,180],O:[150,123.75]},seg:[['A','B'],['C','D'],['A','D'],['B','C']],par:[['A','B'],['C','D']],ang:[['B','A','D',1],['C','D','A',1]],loff:{O:[0,-14]}})}
+
+const BASE={
+ "x²":{f:x=>x*x,tex:"x<sup>2</sup>",inner:u=>`(${u})<sup>2</sup>`,key:[0,0,'קודקוד']},
+ "x³":{f:x=>x*x*x,tex:"x<sup>3</sup>",inner:u=>`(${u})<sup>3</sup>`,key:[0,0,'נקודת פיתול']},
+ "|x|":{f:x=>Math.abs(x),tex:"|x|",inner:u=>`|${u}|`,key:[0,0,'קודקוד']},
+ "√x":{f:x=>x<0?NaN:Math.sqrt(x),tex:"√x",inner:u=>`√(${u})`,key:[0,0,'נקודת התחלה']},
+ "1/x":{f:x=>Math.abs(x)<1e-9?NaN:1/x,tex:"1/x",inner:u=>`1/(${u})`,key:null}};
+
+/* ================= HELPERS ================= */
+const mm=s=>`<span class="m">${s}</span>`;
+const nn=n=>n<0?'−'+(-n):''+n;
+const fac=r=>r===0?'x':`(x ${r>0?'−':'+'} ${Math.abs(r)})`;
+function polyStr(cs){const n=cs.length-1;let out='';cs.forEach((c,i)=>{const p=n-i;if(!c)return;const ab=Math.abs(c);const t=(ab===1&&p>0?'':ab)+(p>1?`x<sup>${p}</sup>`:p===1?'x':'');if(!out)out=(c<0?'−':'')+t;else out+=` ${c<0?'−':'+'} ${t}`});return out||'0'}
+const coef=c=>c===1?'':c===-1?'−':nn(c);
+function inner(h){return h===0?'x':`x ${h>0?'−':'+'} ${Math.abs(h)}`}
+function tail(k){return k===0?'':` ${k>0?'+':'−'} ${Math.abs(k)}`}
+
+/* ================= CHAPTERS ================= */
+const P=(o)=>plot(o);
+const CH=[
+{id:"inf",title:"שאיפה לאינסוף",sub:"מה הגרף עושה כש-x בורח רחוק ימינה ושמאלה",mini:{fs:[{f:x=>x*x*x/6}]},steps:[
+{t:"info",k:"הרעיון",title:"מה קורה בקצוות?",html:`<p>״שאיפה לאינסוף״ שואלת שאלה אחת: <b>כש-x נהיה ענק</b> (לחיוב או לשלילה), <b>לאן הולך y</b>?</p>
+${P({fs:[{f:x=>x*x*x/8-x}],X:[-6,6],Y:[-6,6],arrows:[[30,205,'↓'],[290,22,'↑']]})}
+<div class="formula"><span class="l">${mm('x → ∞')} &nbsp; ⇐ &nbsp; ${mm('f(x) → ∞')} &nbsp; (ימינה – הגרף עולה)</span><span class="l">${mm('x → −∞')} &nbsp; ⇐ &nbsp; ${mm('f(x) → −∞')} &nbsp; (שמאלה – הגרף יורד)</span></div>
+<p>קוראים את זה: ״כאשר x שואף לאינסוף, f(x) שואף לאינסוף״.</p>`},
+{t:"info",k:"למה זה עובד",title:"המונח המוביל מנצח",html:`<p>בפולינום, כש-x ענק, <b>החזקה הגבוהה ביותר</b> בולעת את כל השאר – בדיוק כמו בקירובים בפיזיקה, שבהם מזניחים את האיברים הקטנים.</p>
+<div class="tw"><table class="t"><tr><th class="m">x</th><th class="m">x³</th><th class="m">−100x²</th><th class="m">f(x)=x³−100x²</th></tr>
+<tr><td class="m">10</td><td class="m">1,000</td><td class="m">−10,000</td><td class="m" style="color:var(--bad)">−9,000</td></tr>
+<tr><td class="m">100</td><td class="m">1,000,000</td><td class="m">−1,000,000</td><td class="m">0</td></tr>
+<tr><td class="m">1000</td><td class="m">10⁹</td><td class="m">−10⁸</td><td class="m" style="color:var(--ok)">900,000,000</td></tr></table></div>
+<div class="iron">בשאלה על שאיפה לאינסוף: <b>מוצאים את המונח המוביל ומתעלמים מכל השאר.</b><br>${mm('f(x) = −2x<sup>5</sup> + 300x<sup>4</sup> − 7')} מתנהג בקצוות כמו ${mm('−2x<sup>5</sup>')}.</div>
+<p><b>זהירות בפולינום מפורק:</b> ${mm('(x − 1)(x + 2)(3 − x)')} – המונח המוביל הוא ${mm('x · x · (−x) = −x<sup>3</sup>')}. הגורם ${mm('(3 − x)')} הופך את הסימן!</p>`},
+{t:"info",k:"ארבעה מקרים",title:"זוגי או אי-זוגי, חיובי או שלילי",html:`<div class="plots">
+<figure>${P({fs:[{f:x=>x*x/3}],X:[-5,5],Y:[-5,5],ticks:false,w:200,h:160})}<figcaption>זוגית, ${mm('a > 0')}: ↑ ↑ <b>״כוס״</b></figcaption></figure>
+<figure>${P({fs:[{f:x=>-x*x/3,c:'var(--pink)'}],X:[-5,5],Y:[-5,5],ticks:false,w:200,h:160})}<figcaption>זוגית, ${mm('a < 0')}: ↓ ↓ <b>״כוס הפוכה״</b></figcaption></figure>
+<figure>${P({fs:[{f:x=>x*x*x/12}],X:[-5,5],Y:[-5,5],ticks:false,w:200,h:160})}<figcaption>אי-זוגית, ${mm('a > 0')}: ↓ ↑ <b>״עולה״</b></figcaption></figure>
+<figure>${P({fs:[{f:x=>-x*x*x/12,c:'var(--pink)'}],X:[-5,5],Y:[-5,5],ticks:false,w:200,h:160})}<figcaption>אי-זוגית, ${mm('a < 0')}: ↑ ↓ <b>״יורדת״</b></figcaption></figure></div>
+<div class="iron"><b>שיטת שתי השאלות:</b><br>1. <b>החזקה זוגית?</b> שני הקצוות לאותו כיוון (כמו ${mm('x<sup>2</sup>')}). <b>אי-זוגית?</b> לכיוונים הפוכים (כמו ${mm('x<sup>3</sup>')}).<br>2. <b>המקדם שלילי?</b> הופכים את הכול ״על הראש״.</div>
+<p>טריק לבדיקה: ימינה (${mm('x → ∞')}) – הסימן של ${mm('a')} קובע. שמאלה – מציבים מספר שלילי גדול, למשל ${mm('x = −10')}, ובודקים את הסימן.</p>`},
+{t:"info",k:"מעבר לפולינומים",title:"היפרבולה: שאיפה לאפס ולאינסוף",html:`${P({fs:[{f:x=>1/x}],X:[-5,5],Y:[-5,5],vas:[0],has:[0]})}
+<div class="formula"><span class="l">${mm('f(x) = 1/x')}</span><span class="l">${mm('x → ±∞')} ⇐ ${mm('f(x) → 0')} &nbsp; (הגרף מתקרב לציר x – <b>אסימפטוטה אופקית</b> ${mm('y = 0')})</span><span class="l">${mm('x → 0<sup>+</sup>')} ⇐ ${mm('f(x) → ∞')} &nbsp;·&nbsp; ${mm('x → 0<sup>−</sup>')} ⇐ ${mm('f(x) → −∞')} &nbsp; (<b>אסימפטוטה אנכית</b> ${mm('x = 0')})</span></div>
+<p>כאן ״שאיפה לאינסוף״ קורית <b>ליד מספר</b>, לא בקצה: כשמחלקים ב״כמעט אפס״, התוצאה עצומה.</p>
+<p>ב-${mm('f(x) = a/(x − h) + k')} האסימפטוטות זזות ל-${mm('x = h')} ול-${mm('y = k')} (זה בפרק ההזזות).</p>`},
+{t:"mcq",q:`${mm('f(x) = 2x<sup>4</sup> − 3x + 1')}<br>כאשר ${mm('x → ∞')}:`,opts:["f(x) → ∞","f(x) → −∞","f(x) → 0"],a:0,why:`המונח המוביל ${mm('2x<sup>4</sup>')}: חזקה זוגית, מקדם חיובי – שני הקצוות למעלה.`},
+{t:"mcq",q:`${mm('f(x) = −x<sup>3</sup> + 5x<sup>2</sup>')}<br>כאשר ${mm('x → ∞')}:`,opts:["f(x) → ∞","f(x) → −∞","f(x) → 5"],a:1,why:`${mm('−x<sup>3</sup>')}: אי-זוגית עם מינוס – ימינה יורדת.`},
+{t:"mcq",q:`${mm('f(x) = −x<sup>3</sup> + 5x<sup>2</sup>')}<br>כאשר ${mm('x → −∞')}:`,opts:["f(x) → ∞","f(x) → −∞","f(x) → 0"],a:0,why:`הצבה: ${mm('x = −10')} ⇐ ${mm('−(−10)<sup>3</sup> = 1000')} – חיובי. אי-זוגית: הקצוות הפוכים.`},
+{t:"mcq",q:`${mm('f(x) = −3x<sup>6</sup> + x<sup>5</sup>')}<br>כאשר ${mm('x → −∞')}:`,opts:["f(x) → ∞","f(x) → −∞"],two:true,a:1,why:`חזקה זוגית (6) – שני הקצוות לאותו כיוון, והמינוס הופך: למטה בשני הצדדים.`},
+{t:"mcq",q:`${mm('f(x) = (x − 1)(x + 2)(3 − x)')}<br>כאשר ${mm('x → ∞')}:`,opts:["f(x) → ∞","f(x) → −∞"],two:true,a:1,why:`מלכודת! המונח המוביל: ${mm('x · x · (−x) = −x<sup>3</sup>')} – ימינה יורדת.`},
+{t:"gmcq",q:`איזה גרף יכול להתאים ל-${mm('f(x) = −2x<sup>5</sup> + 4x<sup>2</sup> − 1')}?`,shapes:[x=>x*x/3,x=>-x*x/3,x=>x*x*x/12,x=>-x*x*x/12],a:3,why:`${mm('−2x<sup>5</sup>')}: אי-זוגית ושלילית – שמאלה למעלה, ימינה למטה.`},
+{t:"mcq",q:`${mm('f(x) = 1/x + 2')}<br>כאשר ${mm('x → ∞')}:`,opts:["f(x) → ∞","f(x) → 2","f(x) → 0"],a:1,why:`${mm('1/x → 0')}, ולכן ${mm('f(x) → 0 + 2 = 2')}. אסימפטוטה אופקית ${mm('y = 2')}.`},
+{t:"mcq",q:`${mm('f(x) = 3/(x − 1)')}<br>כאשר ${mm('x → 1<sup>+</sup>')} (מימין ל-1):`,opts:["f(x) → ∞","f(x) → −∞","f(x) → 3"],a:0,why:`מימין ל-1 המכנה מספר חיובי זעיר (למשל 0.001), ו-3 חלקי חיובי זעיר = חיובי ענק.`},
+{t:"multi",n:2,q:"אילו שתי פונקציות שואפות ל-∞ בשני הקצוות? (בחרי שתיים)",opts:[mm('x<sup>4</sup> − x'),mm('−x<sup>2</sup> + 3'),mm('x<sup>3</sup> + 1'),mm('2x<sup>6</sup> − x<sup>5</sup>')],a:[0,3],why:"זוגית ומקדם חיובי = למעלה בשני הצדדים."}
+]},
+{id:"zero",title:"נקודות אפס",sub:"חיתוך עם הצירים, ריבוי של אפס, ותחומי חיוביות",mini:{fs:[{f:x=>(x+3)*(x-1)*(x-4)/8}]},steps:[
+{t:"info",k:"הגדרה",title:"איפה הגרף פוגש את הצירים",html:`${P({fs:[{f:x=>(x+2)*(x-1)*(x-3)/3}],X:[-4,5],Y:[-5,5],pts:[[-2,0,'−2'],[1,0,'1'],[3,0,'3'],[0,2,'(0, 2)',"var(--sky)"]]})}
+<div class="formula"><span class="l"><b>חיתוך עם ציר x</b> (נקודות אפס): פותרים ${mm('f(x) = 0')}. שם ${mm('y = 0')}.</span><span class="l"><b>חיתוך עם ציר y</b>: מציבים ${mm('x = 0')}, מקבלים ${mm('f(0)')}.</span></div>
+<p>בגרף: ${mm('f(x) = (x + 2)(x − 1)(x − 3)/3')} → אפסים ${mm('x = −2, 1, 3')}, וחיתוך עם ציר y: ${mm('f(0) = (2)(−1)(−3)/3 = 2')}.</p>`},
+{t:"info",k:"הכלי החזק",title:"פירוק לגורמים = אפסים בחינם",html:`<p><b>מכפלה שווה לאפס ⇔ אחד הגורמים שווה לאפס.</b></p>
+<div class="formula"><span class="l">${mm('(x − 2)(x + 1)(x − 5) = 0')}</span><span class="l">${mm('x = 2')} או ${mm('x = −1')} או ${mm('x = 5')}</span></div>
+<div class="iron"><b>מלכודת הסימן:</b> ${mm('(x + 3)')} מתאפס ב-${mm('x = −3')}, לא ב-3. ״האפס הוא ההפך ממה שכתוב בסוגריים״.</div>
+<p><b>איך מפרקים?</b></p><ul class="clean">
+<li>הוצאת גורם משותף: ${mm('x<sup>3</sup> − 9x = x(x<sup>2</sup> − 9) = x(x − 3)(x + 3)')}</li>
+<li>טרינום: ${mm('x<sup>2</sup> − 5x + 6 = (x − 2)(x − 3)')} – שני מספרים שמכפלתם 6 וסכומם 5.</li>
+<li>משוואה דו-ריבועית: ${mm('x<sup>4</sup> − 5x<sup>2</sup> + 4')} – מציבים ${mm('t = x<sup>2</sup>')}: ${mm('(t − 1)(t − 4)')} ⇐ ${mm('x = ±1, ±2')}.</li></ul>`},
+{t:"info",k:"ריבוי",title:"חותך או נוגע?",html:`<div class="plots"><figure>${P({fs:[{f:x=>(x-1)*1.2}],X:[-3,4],Y:[-4,4],ticks:false,w:200,h:150,pts:[[1,0,'']]})}<figcaption>${mm('(x − 1)')} – ריבוי 1:<br><b>חותך</b></figcaption></figure>
+<figure>${P({fs:[{f:x=>(x-1)**2}],X:[-3,4],Y:[-4,4],ticks:false,w:200,h:150,pts:[[1,0,'']]})}<figcaption>${mm('(x − 1)<sup>2</sup>')} – ריבוי 2:<br><b>נוגע ומתהפך (משיק)</b></figcaption></figure></div>
+${P({fs:[{f:x=>(x+2)*(x-1)**2/2}],X:[-4,4],Y:[-4,4],pts:[[-2,0,'חותך'],[1,0,'נוגע']]})}
+<div class="iron"><b>ריבוי אי-זוגי</b> (1, 3) – הגרף <b>חוצה</b> את הציר והסימן מתחלף.<br><b>ריבוי זוגי</b> (2, 4) – הגרף <b>נוגע וחוזר</b>, והסימן לא מתחלף.</div>
+<p>בגרף: ${mm('f(x) = (x + 2)(x − 1)<sup>2</sup>/2')} – חוצה ב-${mm('−2')}, נוגע ב-${mm('1')}.</p>`},
+{t:"info",k:"שיטת הנחש",title:"איפה הפונקציה חיובית?",html:`<p>מחברים את שני הפרקים: <b>האפסים</b> + <b>שאיפה לאינסוף</b> = כל טבלת הסימנים, בלי להציב אף מספר.</p>
+<ol class="steps"><li>מסמנים את האפסים על ציר מספרים.</li><li><b>מתחילים מימין</b>: הסימן ב-${mm('x → ∞')} = הסימן של המקדם המוביל.</li><li>זזים שמאלה: באפס עם <b>ריבוי אי-זוגי</b> – הסימן מתחלף; <b>זוגי</b> – נשאר.</li></ol>
+${P({fs:[{f:x=>(x+1)*(x-2)*(x-4)/3}],X:[-3,6],Y:[-4,4],pts:[[-1,0,'−1'],[2,0,'2'],[4,0,'4']]})}
+<div class="formula"><span class="l">${mm('f(x) = (x + 1)(x − 2)(x − 4)')}: מימין ${mm('+')}, בין 2 ל-4 ${mm('−')}, בין −1 ל-2 ${mm('+')}, משמאל ל-−1 ${mm('−')}.</span><span class="l"><b>חיובית:</b> ${mm('−1 < x < 2')} או ${mm('x > 4')}</span></div>`},
+{t:"mcq",q:`מהן נקודות האפס של ${mm('f(x) = (x − 3)(x + 4)')}?`,opts:[mm('x = 3, −4'),mm('x = −3, 4'),mm('x = 3, 4'),mm('x = 12')],a:0,why:`${mm('x − 3 = 0')} ⇐ ${mm('x = 3')}; ${mm('x + 4 = 0')} ⇐ ${mm('x = −4')}.`},
+{t:"mcq",q:`מהן נקודות האפס של ${mm('f(x) = x<sup>3</sup> − 9x')}?`,opts:[mm('x = 0, 3, −3'),mm('x = 3, −3'),mm('x = 9'),mm('x = 0, 9')],a:0,why:`${mm('x(x<sup>2</sup> − 9) = x(x − 3)(x + 3)')}. אל תשכחי את ${mm('x = 0')}!`},
+{t:"mcq",q:`מהן נקודות האפס של ${mm('f(x) = x<sup>2</sup> − 5x + 6')}?`,opts:[mm('x = 2, 3'),mm('x = −2, −3'),mm('x = 1, 6'),mm('x = −1, 6')],a:0,why:`${mm('(x − 2)(x − 3)')}: מכפלה 6, סכום 5.`},
+{t:"fill",q:`מהי נקודת החיתוך עם ציר y של ${mm('f(x) = (x − 2)(x + 1)(x + 3)')}? כתבי את ערך y.`,accept:["-6"],model:"−6",why:`${mm('f(0) = (−2)(1)(3) = −6')}.`},
+{t:"mcq",q:`${mm('f(x) = (x − 1)<sup>2</sup>(x + 2)')}. מה קורה לגרף ב-${mm('x = 1')}?`,opts:["חוצה את ציר x","נוגע בציר x ומתהפך (משיק)","לא פוגש את ציר x"],a:1,why:"ריבוי 2 (זוגי) – נוגע ולא מחליף סימן."},
+{t:"mcq",q:`כמה נקודות אפס יש ל-${mm('f(x) = x<sup>4</sup> − 5x<sup>2</sup> + 4')}?`,opts:["2","3","4","0"],a:2,why:`${mm('(x<sup>2</sup> − 1)(x<sup>2</sup> − 4)')} ⇐ ${mm('x = ±1, ±2')} – ארבע.`},
+{t:"mcq",q:`כמה נקודות אפס יש ל-${mm('f(x) = x<sup>2</sup> + 4')}?`,opts:["0","1","2"],a:0,why:`${mm('x<sup>2</sup> + 4 ≥ 4 > 0')} תמיד – הגרף כולו מעל ציר x.`},
+{t:"mcq",q:`איפה ${mm('f(x) = (x + 1)(x − 2)(x − 4)')} חיובית?`,opts:[mm('−1 < x < 2')+' או '+mm('x > 4'),mm('x < −1')+' או '+mm('2 < x < 4'),mm('x > 4'),mm('−1 < x < 4')],a:0,why:"שיטת הנחש: מימין + (מקדם חיובי), ובכל אפס (ריבוי 1) מתחלף."},
+{t:"mcq",q:`איפה ${mm('f(x) = −(x − 1)<sup>2</sup>(x + 3)')} חיובית?`,opts:[mm('x < −3'),mm('x > 1'),mm('−3 < x < 1'),"אף פעם"],a:0,why:`מימין: ${mm('−x<sup>3</sup>')} ⇐ שלילי. ב-1 (ריבוי 2) נשאר שלילי. ב-−3 מתחלף – חיובי משמאל.`},
+{t:"gmcq",q:`איזה גרף מתאים ל-${mm('f(x) = (x + 2)(x − 1)<sup>2</sup>')}?`,shapes:[x=>(x+2)*(x-1)**2/2,x=>(x-2)*(x+1)**2/2,x=>-(x+2)*(x-1)**2/2,x=>(x+2)*(x-1)/2],a:0,why:"חוצה ב-−2, נוגע ב-1, ומקדם מוביל חיובי (שמאל למטה, ימין למעלה)."},
+{t:"mcq",q:"איזה פולינום ממעלה 3 מתאים: אפס פשוט ב-−1, אפס כפול ב-2, ומקדם מוביל חיובי?",opts:[mm('(x + 1)(x − 2)<sup>2</sup>'),mm('(x − 1)(x + 2)<sup>2</sup>'),mm('(x + 1)<sup>2</sup>(x − 2)'),mm('−(x + 1)(x − 2)<sup>2</sup>')],a:0,why:"אפס ב-−1 ⇐ (x + 1). אפס כפול ב-2 ⇐ (x − 2)²."}
+]},
+{id:"tr",title:"הזזות וטרנספורמציות",sub:"מזיזים, הופכים ומותחים גרף – עם מעבדה אינטראקטיבית",mini:{fs:[{f:x=>x*x/3,c:'var(--dim)',dash:1,w:1.5},{f:x=>(x-2)**2/3+1}]},steps:[
+{t:"info",k:"הכלל הגדול",title:"בחוץ – ישר. בפנים – הפוך.",html:`${P({fs:[{f:x=>x*x,c:'var(--dim)',dash:1,w:1.8},{f:x=>(x-2)**2+1}],X:[-4,6],Y:[-2,7],pts:[[0,0,'',"var(--dim)"],[2,1,'(2, 1)']]})}
+<div class="legend"><span><i style="background:var(--dim)"></i>${mm('y = x<sup>2</sup>')}</span><span><i style="background:var(--acc)"></i>${mm('y = (x − 2)<sup>2</sup> + 1')}</span></div>
+<div class="tw"><table class="t"><tr><th>שינוי</th><th>מה קורה</th></tr>
+<tr><td>${mm('f(x) + k')}</td><td><b>בחוץ</b>: למעלה ב-k (${mm('k < 0')}: למטה)</td></tr>
+<tr><td>${mm('f(x − h)')}</td><td><b>בפנים</b>: <span class="kp">ימינה</span> ב-h – הפוך ממה שנראה!</td></tr>
+<tr><td>${mm('f(x + h)')}</td><td><b>בפנים</b>: <span class="kp">שמאלה</span> ב-h</td></tr></table></div>
+<div class="iron"><b>למה בפנים הפוך? (פיזיקה):</b> ב-${mm('f(x − 2)')} הגרף ״מגיע״ לכל ערך <b>2 צעדים מאוחר יותר</b>: מה שקרה ב-${mm('x = 0')} קורה עכשיו ב-${mm('x = 2')}. כמו גל שזז ימינה: ${mm('y = f(x − vt)')}.</div>`},
+{t:"info",k:"שיקופים",title:"היפוך על הצירים",html:`<div class="plots"><figure>${P({fs:[{f:x=>x<0?NaN:Math.sqrt(x)*1.5,c:'var(--dim)',dash:1,w:1.8},{f:x=>x<0?NaN:-Math.sqrt(x)*1.5}],X:[-5,5],Y:[-4,4],ticks:false,w:200,h:160})}<figcaption>${mm('−f(x)')}: היפוך <b>מעל ציר x</b><br>(למעלה ↔ למטה)</figcaption></figure>
+<figure>${P({fs:[{f:x=>x<0?NaN:Math.sqrt(x)*1.5,c:'var(--dim)',dash:1,w:1.8},{f:x=>x>0?NaN:Math.sqrt(-x)*1.5}],X:[-5,5],Y:[-4,4],ticks:false,w:200,h:160})}<figcaption>${mm('f(−x)')}: היפוך <b>מעל ציר y</b><br>(ימין ↔ שמאל)</figcaption></figure></div>
+<div class="iron">אותו כלל: <b>מינוס בחוץ</b> פועל על y (אנכי). <b>מינוס בפנים</b> פועל על x (אופקי).</div>
+<p><b>שימי לב:</b> ל-${mm('x<sup>2</sup>')} ול-${mm('|x|')}, ${mm('f(−x) = f(x)')} – הן סימטריות לציר y (פונקציות <b>זוגיות</b>), אז השיקוף לא משנה אותן.</p>`},
+{t:"info",k:"מתיחות",title:"מתיחה וכיווץ",html:`<div class="plots"><figure>${P({fs:[{f:x=>x*x/2,c:'var(--dim)',dash:1,w:1.8},{f:x=>x*x*1.5}],X:[-4,4],Y:[-1,7],ticks:false,w:200,h:160})}<figcaption>${mm('a · f(x)')}: מתיחה <b>אנכית</b> פי a</figcaption></figure>
+<figure>${P({fs:[{f:x=>Math.sin(x)*2,c:'var(--dim)',dash:1,w:1.8},{f:x=>Math.sin(2*x)*2}],X:[-4,4],Y:[-3,3],ticks:false,w:200,h:160})}<figcaption>${mm('f(2x)')}: כיווץ <b>אופקי</b> פי 2 (הפוך!)</figcaption></figure></div>
+<div class="tw"><table class="t"><tr><th>שינוי</th><th>מה קורה לנקודה ${mm('(x, y)')}</th></tr>
+<tr><td>${mm('f(x − h) + k')}</td><td class="m">(x + h, y + k)</td></tr>
+<tr><td>${mm('a · f(x)')}</td><td class="m">(x, a · y)</td></tr>
+<tr><td>${mm('−f(x)')}</td><td class="m">(x, −y)</td></tr>
+<tr><td>${mm('f(−x)')}</td><td class="m">(−x, y)</td></tr>
+<tr><td>${mm('f(b · x)')}</td><td class="m">(x / b, y)</td></tr></table></div>
+<p>שוב: מה שבחוץ משנה את <b>y</b> כמו שכתוב; מה שבפנים משנה את <b>x</b> בהפוך (מחסירים ← מוסיפים, כופלים ← מחלקים).</p>`},
+{t:"lab"},
+{t:"info",k:"שימושים",title:"פרבולה בצורת קודקוד ואסימפטוטות",html:`<div class="formula"><span class="l">${mm('y = a(x − h)<sup>2</sup> + k')} ⇐ קודקוד ב-${mm('(h, k)')}</span><span class="l">${mm('y = −2(x + 1)<sup>2</sup> + 3')} ⇐ קודקוד ${mm('(−1, 3)')}, פתוחה למטה, צרה פי 2</span></div>
+${P({fs:[{f:x=>x*x,c:'var(--dim)',dash:1,w:1.8},{f:x=>-2*(x+1)**2+3}],X:[-5,4],Y:[-4,6],pts:[[-1,3,'(−1, 3)']]})}
+<div class="formula"><span class="l">${mm('y = a/(x − h) + k')} ⇐ אסימפטוטות ${mm('x = h')} ו-${mm('y = k')}</span></div>
+${P({fs:[{f:x=>Math.abs(x-2)<1e-6?NaN:1/(x-2)+3}],X:[-3,7],Y:[-2,8],vas:[2],has:[3]})}
+<div class="iron"><b>הזזה והאפסים:</b> ${mm('f(x − h)')} מזיזה <b>את כל האפסים</b> ב-h. אם האפסים של f הם −1 ו-4, האפסים של ${mm('f(x − 2)')} הם 1 ו-6. אבל ${mm('f(x) + k')} משנה את האפסים בצורה שלא ניתן לחשב בלי הנוסחה.</div>`},
+{t:"mcq",q:`הגרף של ${mm('g(x) = f(x − 3)')} מתקבל מהגרף של f על ידי:`,opts:["הזזה 3 ימינה","הזזה 3 שמאלה","הזזה 3 למעלה","הזזה 3 למטה"],a:0,why:"בפנים – הפוך: מינוס ⇐ ימינה."},
+{t:"mcq",q:`${mm('g(x) = f(x + 2) − 1')}:`,opts:["2 ימינה, 1 למטה","2 שמאלה, 1 למטה","2 שמאלה, 1 למעלה","2 ימינה, 1 למעלה"],a:1,why:"בפנים +2 ⇐ שמאלה. בחוץ −1 ⇐ למטה."},
+{t:"mcq",q:`מזיזים את ${mm('y = x<sup>2</sup>')} 4 ימינה ו-2 למטה. מה המשוואה החדשה?`,opts:[mm('y = (x − 4)<sup>2</sup> − 2'),mm('y = (x + 4)<sup>2</sup> − 2'),mm('y = (x − 2)<sup>2</sup> − 4'),mm('y = (x − 4)<sup>2</sup> + 2')],a:0,why:"ימינה 4 ⇐ (x − 4). למטה 2 ⇐ −2 בחוץ."},
+{t:"mcq",q:`מהו הקודקוד של ${mm('y = −2(x + 1)<sup>2</sup> + 3')}?`,opts:[mm('(−1, 3)'),mm('(1, 3)'),mm('(−1, −3)'),mm('(−2, 3)')],a:0,why:`${mm('(x + 1) = (x − (−1))')} ⇐ ${mm('h = −1')}, ${mm('k = 3')}.`},
+{t:"mcq",q:`הנקודה ${mm('(2, 5)')} נמצאת על הגרף של f. איפה היא תהיה על ${mm('g(x) = f(x − 3) + 1')}?`,opts:[mm('(5, 6)'),mm('(−1, 6)'),mm('(5, 4)'),mm('(2, 9)')],a:0,why:"x + 3 (ימינה), y + 1 (למעלה)."},
+{t:"mcq",q:`הנקודה ${mm('(2, 5)')} על f. איפה היא על ${mm('g(x) = f(−x)')}?`,opts:[mm('(−2, 5)'),mm('(2, −5)'),mm('(−2, −5)'),mm('(5, 2)')],a:0,why:"מינוס בפנים ⇐ x מתהפך, y נשאר."},
+{t:"mcq",q:`הנקודה ${mm('(2, 5)')} על f. איפה היא על ${mm('g(x) = f(2x)')}?`,opts:[mm('(1, 5)'),mm('(4, 5)'),mm('(2, 10)'),mm('(1, 10)')],a:0,why:"כפל בפנים ⇐ x מתחלק ב-2 (הפוך). y נשאר."},
+{t:"mcq",q:`האפסים של f הם ${mm('x = −1')} ו-${mm('x = 4')}. מהם האפסים של ${mm('g(x) = f(x − 2)')}?`,opts:[mm('x = 1, 6'),mm('x = −3, 2'),mm('x = −1, 4'),"אי אפשר לדעת"],a:0,why:"הזזה 2 ימינה מזיזה כל אפס ב-+2."},
+{t:"mcq",q:`האפסים של f הם ${mm('x = −1')} ו-${mm('x = 4')}. מהם האפסים של ${mm('g(x) = −f(x)')}?`,opts:[mm('x = −1, 4'),mm('x = 1, −4'),"אין אפסים","אי אפשר לדעת"],a:0,why:"היפוך מעל ציר x לא מזיז נקודות שנמצאות על ציר x (0 = 0−)."},
+{t:"mcq",q:`מהן האסימפטוטות של ${mm('y = 2/(x − 3) + 1')}?`,opts:[mm('x = 3, y = 1'),mm('x = −3, y = 1'),mm('x = 1, y = 3'),mm('x = 3, y = 2')],a:0,why:`${mm('x − 3 = 0')} ⇐ אנכית ${mm('x = 3')}. בחוץ +1 ⇐ אופקית ${mm('y = 1')}.`},
+{t:"gmcq",q:`איזה גרף הוא ${mm('y = −(x − 1)<sup>2</sup> + 2')}?`,shapes:[x=>-((x-1)**2)+2,x=>-((x+1)**2)+2,x=>(x-1)**2+2,x=>-((x-1)**2)-2],a:0,why:"קודקוד (1, 2), פתוחה למטה."},
+{t:"mcq",q:`ל-${mm('f(x) = x<sup>2</sup>')}: ${mm('g(x) = f(2x)')} שווה ל-…`,opts:[mm('4x<sup>2</sup>'),mm('2x<sup>2</sup>'),mm('x<sup>2</sup>/2'),mm('x<sup>2</sup> + 2')],a:0,why:`${mm('(2x)<sup>2</sup> = 4x<sup>2</sup>')} – אצל פרבולה, כיווץ אופקי פי 2 נראה כמו מתיחה אנכית פי 4!`}
+]},
+/* ===================== GEOMETRY ===================== */
+{id:"g1",grp:"g",title:"חפיפה ודמיון",sub:"7 המשפטים, איך בוחרים ביניהם, ודרך החשיבה בהוכחה",mini:null,icon:'<svg viewBox="0 0 46 46" width="46" height="46"><path d="M8 36 L18 12 L26 36 Z" fill="none" stroke="var(--acc2)" stroke-width="2"/><path d="M24 38 L36 8 L44 38 Z" fill="rgba(139,124,255,.25)" stroke="var(--acc2)" stroke-width="2"/></svg>',steps:[
+{t:"info",k:"חפיפה ≅",title:"ארבעת משפטי החפיפה",html:`${twoCong()}
+<p>שני משולשים <b>חופפים</b> = זהים לגמרי: אותן צלעות ואותן זוויות. כדי להוכיח מספיקים <b>שלושה</b> נתונים מתאימים:</p>
+<div class="tw"><table class="t"><tr><th>משפט</th><th>מה צריך</th><th>שימי לב</th></tr>
+<tr><td><b>צ.ז.צ</b></td><td>2 צלעות + הזווית <u>שביניהן</u></td><td>הזווית כלואה בין שתי הצלעות</td></tr>
+<tr><td><b>ז.צ.ז</b></td><td>2 זוויות + הצלע <u>שביניהן</u></td><td>(בזכות 180° – כל צלע מתאימה עובדת)</td></tr>
+<tr><td><b>צ.צ.צ</b></td><td>3 צלעות</td><td></td></tr>
+<tr><td><b>צ.צ.ז</b></td><td>2 צלעות + הזווית שמול <u>הגדולה</u> מביניהן</td><td>מול הקטנה – <b>לא</b> מספיק!</td></tr></table></div>
+<div class="iron"><b>מה לא מספיק:</b> ז.ז.ז – אותה צורה, גודל שונה (זה <b>דמיון</b>, לא חפיפה).<br><b>מה מרוויחים:</b> אחרי חפיפה, <b>כל</b> הצלעות והזוויות המתאימות שוות – ובדרך כלל זה מה שרצינו להוכיח.</div>
+<p>בשרטוט: ${mm('AB = DE')} (קו אחד), ${mm('BC = EF')} (שני קווים), ${mm('∠B = ∠E')} – הזווית בין שתי הצלעות ⇐ <b>צ.ז.צ</b>.</p>`},
+{t:"info",k:"דמיון ∼",title:"שלושת משפטי הדמיון",html:`${twoSim([['A','B','4'],['B','C','5']],[['D','E','6'],['E','F','7.5']])}
+<p>משולשים <b>דומים</b> = אותה צורה, גודל אחר. כל הזוויות שוות, וכל הצלעות ביחס קבוע <span class="k">k</span> (״יחס הדמיון״).</p>
+<div class="tw"><table class="t"><tr><th>משפט</th><th>מה צריך</th></tr>
+<tr><td><b>ז.ז</b></td><td>2 זוויות שוות (השלישית שווה אוטומטית – סכום 180°)</td></tr>
+<tr><td><b>צ.ז.צ</b></td><td>יחס שווה בין 2 זוגות צלעות + הזווית <u>שביניהן</u> שווה</td></tr>
+<tr><td><b>צ.צ.צ</b></td><td>יחס שווה בין 3 זוגות הצלעות</td></tr></table></div>
+<div class="iron"><b>סדר האותיות הוא הכול:</b> ${mm('△ABC ∼ △DEF')} ⇐ ${mm('A↔D, B↔E, C↔F')} ⇐ ${mm('AB/DE = BC/EF = AC/DF = k')}<br>בשרטוט: ${mm('k = 6/4 = 1.5')} ⇐ ${mm('EF = 5 · 1.5 = 7.5')}</div>
+<p><b>טיפ:</b> בשאלות בגרות, ז.ז הוא הכי נפוץ. מחפשים שתי זוויות שוות – לרוב זווית משותפת וזוויות במקבילים.</p>`},
+{t:"info",k:"דרך החשיבה",title:"איך ניגשים להוכחה",html:`<ol class="steps">
+<li><b>מסמנים</b> את כל הנתונים על השרטוט (קווים לצלעות שוות, קשתות לזוויות).</li>
+<li><b>שואלים מה צריך להוכיח:</b><br>• שוויון צלעות או זוויות ← מחפשים <b>משולשים חופפים</b> שמכילים אותן.<br>• יחס או מכפלה (${mm('AB · CD = …')}) ← מחפשים <b>משולשים דומים</b>.</li>
+<li><b>מחפשים ״נתונים חבויים״</b> – הם כמעט תמיד שם:<br>צלע משותפת · זווית משותפת · זוויות קודקודיות · זוויות מתחלפות / מתאימות במקבילים · זווית ישרה מגובה.</li>
+<li><b>כותבים בטבלה:</b> טענה | נימוק. כל שורה – נימוק אחד ברור.</li></ol>
+${hourglass()}
+<div class="formula"><span class="l"><b>דוגמה:</b> ${mm('AB ∥ CD')}, הקטעים AD ו-BC נחתכים ב-O. מוכיחים ${mm('△AOB ∼ △DOC')}:</span><span class="l">1. ${mm('∠AOB = ∠DOC')} – זוויות קודקודיות</span><span class="l">2. ${mm('∠BAO = ∠CDO')} – זוויות מתחלפות (${mm('AB ∥ CD')})</span><span class="l">3. ${mm('△AOB ∼ △DOC')} – ז.ז</span></div>`},
+{t:"info",k:"טריק",title:"ממכפלה ליחס – איך יודעים אילו משולשים?",html:`<p>כשמבקשים להוכיח מכפלה, כמו ${mm('AO · CO = BO · DO')}, הופכים אותה ליחס:</p>
+<div class="formula"><span class="l">${mm('AO · CO = BO · DO')} ⇔ ${mm('AO / DO = BO / CO')}</span></div>
+<div class="iron"><b>הכלל:</b> האותיות <b>במונים</b> (A, O, B) בונות משולש אחד – ${mm('△AOB')}. האותיות <b>במכנים</b> (D, O, C) בונות את השני – ${mm('△DOC')}. אותם שני משולשים צריך להוכיח דומים.</div>
+<p>אם המונים לא יוצרים משולש – מחליפים בין אגפים או בין מונה למכנה עד שזה מסתדר.</p>`},
+{t:"mcq",q:`נתון: ${mm('AB = DE')}, ${mm('BC = EF')}, ${mm('∠B = ∠E')}. לפי איזה משפט ${mm('△ABC ≅ △DEF')}?`,opts:["צ.ז.צ","ז.צ.ז","צ.צ.צ","צ.צ.ז"],a:0,why:`דרך החשיבה: יש 2 צלעות וזווית. איפה הזווית? ${mm('∠B')} נמצאת בין AB ל-BC – כלואה ביניהן ⇐ צ.ז.צ.`},
+{t:"mcq",q:`נתון: ${mm('∠A = ∠D')}, ${mm('AB = DE')}, ${mm('∠B = ∠E')}. לפי איזה משפט?`,opts:["צ.ז.צ","ז.צ.ז","צ.צ.ז","לא ניתן להוכיח"],a:1,why:`2 זוויות וצלע. הצלע AB מחברת את A ל-B – היא בין שתי הזוויות ⇐ ז.צ.ז.`},
+{t:"mcq",q:"בשני משולשים כל שלוש הזוויות שוות בהתאמה. מה אפשר להסיק?",opts:["המשולשים חופפים","המשולשים דומים, אבל לא בהכרח חופפים","המשולשים שווים בשטח","אי אפשר להסיק כלום"],a:1,why:"ז.ז.ז קובע את הצורה בלבד. משולש שווה-צלעות קטן ומשולש שווה-צלעות ענק – אותן זוויות, גודל שונה."},
+{t:"mcq",q:`נתון: ${mm('AB = DE')}, ${mm('AC = DF')}, ${mm('∠B = ∠E')}, ו-${mm('AC > AB')}. האם המשולשים חופפים?`,opts:["כן, לפי צ.צ.ז","כן, לפי צ.ז.צ","לא, הנתונים לא מספיקים"],a:0,why:`${mm('∠B')} לא בין הצלעות – אז זה לא צ.ז.צ. אבל ${mm('∠B')} נמצאת <b>מול</b> AC, והיא הצלע הגדולה ⇐ צ.צ.ז תקף.`},
+{t:"mcq",q:`${mm('△ABC ∼ △DEF')}, ${mm('AB = 4')}, ${mm('DE = 6')}, ${mm('BC = 5')}. כמה זה ${mm('EF')}?`,opts:["7.5","3.33","7","6"],a:0,why:`1. לפי הסדר: AB↔DE, BC↔EF. 2. ${mm('k = DE/AB = 6/4 = 1.5')}. 3. ${mm('EF = BC · k = 5 · 1.5 = 7.5')}.`},
+{t:"mcq",q:`צלעות △ABC: 6, 8, 10. צלעות △DEF: 9, 12, 15. מה נכון?`,opts:["דומים לפי צ.צ.צ, k = 1.5","דומים לפי ז.ז","חופפים","לא דומים"],a:0,why:"בודקים יחס לכל זוג (קטנה מול קטנה): 9/6 = 12/8 = 15/10 = 1.5. כל היחסים שווים ⇐ צ.צ.צ."},
+{t:"mcq",q:`בשרטוט ״שעון החול״ (${mm('AB ∥ CD')}): למה ${mm('∠BAO = ∠CDO')}?`,opts:["זוויות מתחלפות בין ישרים מקבילים","זוויות קודקודיות","זווית משותפת","זוויות בסיס במשולש שווה-שוקיים"],a:0,why:"AD חותך את שני הישרים המקבילים, והזוויות בצדדים מנוגדים של החותך ⇐ מתחלפות. (הקודקודיות הן הזוויות ב-O.)"},
+{t:"order",q:`סדרי את ההוכחה ש-${mm('AO/DO = BO/CO')} (בשרטוט ״שעון החול״):`,items:[`${mm('∠AOB = ∠DOC')} – זוויות קודקודיות`,`${mm('∠BAO = ∠CDO')} – זוויות מתחלפות (${mm('AB ∥ CD')})`,`${mm('△AOB ∼ △DOC')} – ז.ז`,`${mm('AO/DO = BO/CO')} – יחס צלעות מתאימות במשולשים דומים`],why:"קודם שתי זוויות ⇐ דמיון ⇐ ממנו היחס. תמיד בסדר הזה: נתונים ← משפט ← מסקנה."},
+{t:"mcq",q:`D על AB ו-E על AC, ${mm('DE ∥ BC')}. כדי להוכיח ${mm('AE · BC = AC · DE')}, אילו משולשים צריך להוכיח דומים?`,opts:[mm('△ADE ∼ △ABC'),mm('△ADE ∼ △DBC'),mm('△ABE ∼ △ACD'),mm('△DEC ∼ △ABC')],a:0,why:`${mm('AE · BC = AC · DE')} ⇔ ${mm('AE/AC = DE/BC')}. במונים A, E, D ⇐ △ADE. במכנים A, C, B ⇐ △ABC.`}
+]},
+{id:"g2",grp:"g",title:"קטע אמצעים, תיכונים, תלס וחוצה זווית",sub:"ארבעה משפטים – מתי משתמשים בכל אחד ואיך מחשבים",icon:'<svg viewBox="0 0 46 46" width="46" height="46"><path d="M23 6 L6 40 L40 40 Z" fill="none" stroke="var(--acc2)" stroke-width="2"/><path d="M14.5 23 L31.5 23" stroke="var(--warm)" stroke-width="2.5"/></svg>',steps:[
+{t:"info",k:"משפט 1",title:"קטע אמצעים במשולש",html:`${triMid([['B','C','14'],['D','E','7','var(--acc2)']])}
+<div class="iron"><b>המשפט:</b> קטע שמחבר את אמצעי שתי צלעות במשולש – <b>מקביל</b> לצלע השלישית ו<b>שווה לחציה</b>.<br>${mm('DE ∥ BC')} &nbsp;,&nbsp; ${mm('DE = BC / 2')}</div>
+<p><b>המשפט ההפוך:</b> ישר שיוצא מ<b>אמצע</b> צלע אחת ו<b>מקביל</b> לצלע שנייה – חוצה את הצלע השלישית.</p>
+<p><b>מתי לחשוב עליו?</b> כשרואים <b>שתי נקודות אמצע</b> באותו משולש, או נקודת אמצע + קו מקביל.</p>
+<p><b>למה זה נכון?</b> ${mm('△ADE ∼ △ABC')} עם ${mm('k = ½')} (כי ${mm('AD/AB = AE/AC = ½')} והזווית A משותפת – צ.ז.צ). כל צלע במשולש הקטן היא חצי.</p>`},
+{t:"info",k:"משפט 1ב",title:"קטע אמצעים בטרפז",html:`${trap([['A','B','6'],['D','C','14'],['M','N','10','var(--acc2)']])}
+<div class="iron"><b>המשפט:</b> קטע האמצעים בטרפז (מחבר את אמצעי השוקיים) <b>מקביל לבסיסים</b> ושווה ל<b>ממוצע</b> שלהם:<br>${mm('MN = (AB + DC) / 2')}</div>
+<p>בשרטוט: ${mm('(6 + 14) / 2 = 10')}.</p>
+<p><b>דרך החשיבה בשאלה הפוכה:</b> אם ${mm('MN = 11')} ובסיס אחד 8: ${mm('(8 + x) / 2 = 11')} ⇐ ${mm('8 + x = 22')} ⇐ ${mm('x = 14')}.</p>`},
+{t:"info",k:"משפט 2",title:"מפגש התיכונים",html:`${triMed([['A','G','2x','var(--acc2)'],['G','M','x','var(--acc2)']])}
+<p><b>תיכון</b> = קטע מקודקוד אל <b>אמצע</b> הצלע שמולו.</p>
+<div class="iron"><b>המשפט:</b> שלושת התיכונים נפגשים בנקודה אחת (G – ״מרכז הכובד״), והיא מחלקת כל תיכון ביחס <b>2 : 1</b>, כשהחלק הגדול <b>ליד הקודקוד</b>.<br>${mm('AG = ⅔ · AM')} &nbsp;,&nbsp; ${mm('GM = ⅓ · AM')}</div>
+<p><b>דרך החשיבה:</b> מסמנים ${mm('GM = x')}, ${mm('AG = 2x')}, ${mm('AM = 3x')}. לדוגמה, תיכון באורך 12 ⇐ ${mm('3x = 12')} ⇐ ${mm('x = 4')} ⇐ ${mm('AG = 8, GM = 4')}.</p>
+<div class="formula"><b>בונוס – משולש ישר-זווית:</b> התיכון ליתר שווה ל<b>חצי היתר</b>. (אמצע היתר הוא מרכז המעגל החוסם.)</div>`},
+{t:"info",k:"משפט 3",title:"משפט תלס",html:`${triThales(0.4,[['A','D','4'],['D','B','6'],['A','E','6'],['E','C','9']])}
+<div class="iron"><b>המשפט:</b> אם ${mm('DE ∥ BC')}, הישר מחלק את שתי הצלעות <b>באותו יחס</b>:<br>${mm('AD / DB = AE / EC')} &nbsp; (בשרטוט: ${mm('4/6 = 6/9')})</div>
+<p><b>וגם (מדמיון ${mm('△ADE ∼ △ABC')}):</b> ${mm('AD / AB = AE / AC = DE / BC')}</p>
+<div class="formula"><b>המלכודת הכי נפוצה:</b> ${mm('DE / BC')} שווה ל-${mm('AD / <u>AB</u>')} (כל הצלע), <b>לא</b> ל-${mm('AD / DB')}!<br><span class="l">בשרטוט: ${mm('AD/AB = 4/10')}, אז אם ${mm('BC = 15')} ⇐ ${mm('DE = 15 · 0.4 = 6')}.</span></div>
+<p><b>משפט תלס ההפוך:</b> אם ${mm('AD/DB = AE/EC')}, אז ${mm('DE ∥ BC')}.</p>`},
+{t:"info",k:"משפט 4",title:"משפט חוצה הזווית",html:`${triBis(6,9,[['A','B','6'],['A','C','9'],['B','D','4','var(--acc2)'],['D','C','6','var(--acc2)']])}
+<div class="iron"><b>המשפט:</b> חוצה זווית במשולש מחלק את הצלע שמולה ביחס של <b>שתי הצלעות הסמוכות</b>:<br>${mm('BD / DC = AB / AC')}</div>
+<p><b>זיכרון:</b> כל קטע ״נצמד״ לצלע שלידו – BD ליד AB, ו-DC ליד AC.</p>
+<p><b>דרך החשיבה (${mm('AB = 6, AC = 9, BC = 10')}):</b><br>1. מסמנים ${mm('BD = x')}, ${mm('DC = 10 − x')}.<br>2. ${mm('x / (10 − x) = 6 / 9')}.<br>3. כפל בהצלבה: ${mm('9x = 60 − 6x')} ⇐ ${mm('15x = 60')} ⇐ ${mm('x = 4')}.<br><b>קיצור:</b> הצלע מתחלקת ביחס 6:9 = 2:3, כלומר 5 ״חלקים״ של 2 ⇐ 4 ו-6.</p>`},
+{t:"info",k:"סיכום",title:"איזה משפט מתי?",html:`<div class="tw"><table class="t"><tr><th>אם בשאלה יש…</th><th>חשבי על…</th></tr>
+<tr><td>שתי נקודות אמצע</td><td>קטע אמצעים</td></tr>
+<tr><td>אמצעי השוקיים בטרפז</td><td>קטע אמצעים בטרפז (ממוצע הבסיסים)</td></tr>
+<tr><td>תיכונים שנחתכים / ״מרכז כובד״</td><td>יחס 2:1</td></tr>
+<tr><td>תיכון ליתר במשולש ישר-זווית</td><td>חצי היתר</td></tr>
+<tr><td>קו מקביל לצלע</td><td>תלס / דמיון</td></tr>
+<tr><td>חוצה זווית + אורכי צלעות</td><td>משפט חוצה הזווית</td></tr></table></div>`},
+{t:"mcq",q:`${triMid([['B','C','14']])}D ו-E אמצעי AB ו-AC. ${mm('BC = 14')}. כמה זה ${mm('DE')}?`,opts:["7","14","28","3.5"],a:0,why:"שתי נקודות אמצע ⇐ קטע אמצעים ⇐ חצי מהצלע השלישית: 14 / 2 = 7."},
+{t:"mcq",q:`D אמצע AB, ו-${mm('DE ∥ BC')} (E על AC). ${mm('AE = 5')}. כמה זה ${mm('EC')}?`,opts:["5","10","2.5","אי אפשר לדעת"],a:0,why:"משפט קטע האמצעים ההפוך: יוצא מאמצע ומקביל ⇐ E היא אמצע AC ⇐ EC = AE = 5."},
+{t:"mcq",q:`בסיסי טרפז: 6 ו-14. מה אורך קטע האמצעים?`,opts:["10","20","8","4"],a:0,why:"ממוצע הבסיסים: (6 + 14) / 2 = 10."},
+{t:"fill",q:`קטע האמצעים בטרפז הוא 11, ובסיס אחד 8. מה אורך הבסיס השני?`,accept:["14"],model:"14",why:"(8 + x) / 2 = 11 ⇐ 8 + x = 22 ⇐ x = 14."},
+{t:"mcq",q:`${triMed([['A','M','12']])}AM תיכון באורך 12, ו-G מפגש התיכונים. כמה זה ${mm('AG')}?`,opts:["8","6","4","9"],a:0,why:"AG = ⅔ מהתיכון: 3x = 12 ⇐ x = 4 ⇐ AG = 2x = 8."},
+{t:"mcq",q:`G מפגש התיכונים, ${mm('GM = 5')}. מה אורך התיכון ${mm('AM')}?`,opts:["15","10","7.5","20"],a:0,why:"GM = x = 5 ⇐ AM = 3x = 15."},
+{t:"mcq",q:"במשולש ישר-זווית היתר באורך 13. מה אורך התיכון ליתר?",opts:["6.5","13","4.33","8.67"],a:0,why:"התיכון ליתר = חצי היתר = 6.5."},
+{t:"mcq",q:`${triThales(0.4,[['A','D','4'],['D','B','6'],['A','E','6'],['E','C','?']])}${mm('DE ∥ BC')}, ${mm('AD = 4')}, ${mm('DB = 6')}, ${mm('AE = 6')}. כמה זה ${mm('EC')}?`,opts:["9","4","10","15"],a:0,why:`תלס: ${mm('AD/DB = AE/EC')} ⇐ ${mm('4/6 = 6/EC')} ⇐ ${mm('EC = 36/4 = 9')}.`},
+{t:"mcq",q:`${triThales(0.4,[['A','D','4'],['D','B','6'],['B','C','15'],['D','E','?']])}${mm('DE ∥ BC')}, ${mm('AD = 4')}, ${mm('DB = 6')}, ${mm('BC = 15')}. כמה זה ${mm('DE')}?`,opts:["6","10","22.5","9"],a:0,why:`מלכודת! ${mm('DE/BC = AD/AB')} (כל הצלע). ${mm('AB = 10')} ⇐ ${mm('DE = 15 · 4/10 = 6')}. מי שבחר 10 השתמש ב-AD/DB.`},
+{t:"mcq",q:`${triBis(6,9,[['A','B','6'],['A','C','9']])}AD חוצה את ${mm('∠A')}, ${mm('AB = 6')}, ${mm('AC = 9')}, ${mm('BC = 10')}. כמה זה ${mm('BD')}?`,opts:["4","6","5","3.6"],a:0,why:"BD/DC = 6/9 = 2/3 ⇐ BC מתחלק ל-5 חלקים של 2 ⇐ BD = 4, DC = 6."},
+{t:"mcq",q:`AD חוצה את ${mm('∠A')}. ${mm('BD = 3')}, ${mm('DC = 5')}, ${mm('AB = 6')}. כמה זה ${mm('AC')}?`,opts:["10","3.6","8","2.5"],a:0,why:"BD/DC = AB/AC ⇐ 3/5 = 6/AC ⇐ AC = 10."},
+{t:"mcq",q:"במשולש נתונים: נקודת אמצע של צלע אחת, וקו ממנה המקביל לצלע אחרת. איזה משפט מתאים?",opts:["משפט קטע האמצעים ההפוך","משפט חוצה הזווית","מפגש התיכונים","צ.צ.צ"],a:0,why:"אמצע + מקביל ⇐ הקו חוצה את הצלע השלישית (קטע אמצעים הפוך)."}
+]},
+{id:"g3",grp:"g",title:"יחסים במשולשים דומים",sub:"היקפים, גבהים ושטחים – וגם הגובה ליתר",icon:'<svg viewBox="0 0 46 46" width="46" height="46"><rect x="6" y="24" width="12" height="12" fill="rgba(139,124,255,.3)" stroke="var(--acc2)"/><rect x="20" y="10" width="24" height="26" fill="none" stroke="var(--acc2)" stroke-width="1.5"/><path d="M20 23h24M32 10v26" stroke="var(--acc2)" stroke-width=".8"/></svg>',steps:[
+{t:"info",k:"כלל 1",title:"כל מה שאורך – יחס k",html:`${twoSim([['B','C','4']],[['E','F','6']])}
+<p>אם ${mm('△ABC ∼ △DEF')} ביחס <span class="k">k</span>, אז <b>כל אורך מתאים</b> נמצא באותו יחס:</p>
+<div class="formula"><span class="l">צלעות · <b>גבהים</b> · תיכונים · חוצי זוויות · <b>היקפים</b> · רדיוסים ⇐ יחס ${mm('k')}</span></div>
+<p>בשרטוט ${mm('k = 6/4 = 1.5')}: אם הגובה במשולש הקטן הוא 3, הגובה המתאים בגדול הוא ${mm('3 · 1.5 = 4.5')}. אם ההיקף הקטן 12, הגדול 18.</p>
+<p><b>זהירות:</b> ״גובה מתאים״ = הגובה לצלע המתאימה (הגובה ל-BC מול הגובה ל-EF).</p>`},
+{t:"info",k:"כלל 2",title:"שטחים – יחס k²",html:`<svg class="plot" viewBox="0 0 300 150" style="direction:ltr"><rect x="30" y="70" width="50" height="50" fill="rgba(139,124,255,.25)" stroke="var(--acc2)" stroke-width="2"/><text x="55" y="140" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="Inter,sans-serif">1 × 1</text>
+<g transform="translate(150,20)"><rect width="100" height="100" fill="rgba(111,195,255,.15)" stroke="var(--sky)" stroke-width="2"/><path d="M50 0V100M0 50H100" stroke="var(--sky)" stroke-width="1" stroke-dasharray="4 3"/><text x="50" y="120" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="Inter,sans-serif">2 × 2 = 4 ריבועים</text></g></svg>
+<div class="iron"><b>יחס השטחים = k²</b><br>מכפילים צלע פי 2 ⇐ השטח גדל פי 4. פי 3 ⇐ פי 9.</div>
+<p><b>למה?</b> שטח = אורך × אורך – וכל אחד מהם גדל פי k. (כמו בפיזיקה: שטח פנים מתנהג כמו אורך בריבוע.)</p>
+<div class="formula"><span class="l">יחס צלעות ${mm('2 : 3')} ⇐ יחס שטחים ${mm('4 : 9')}</span><span class="l">יחס שטחים ${mm('16 : 25')} ⇐ יחס צלעות ${mm('4 : 5')} (מוציאים שורש)</span></div>`},
+{t:"info",k:"שאלה קלאסית",title:"שטח הטרפז שנשאר",html:`${triThales(1/3,[['A','D','1'],['D','B','2']])}
+<p>${mm('DE ∥ BC')}, ${mm('AD : DB = 1 : 2')}, ושטח ${mm('△ABC = 36')}. מה שטח הטרפז DECB?</p>
+<div class="formula"><span class="l">1. ${mm('△ADE ∼ △ABC')} (ז.ז – זווית A משותפת + מתאימות במקבילים)</span><span class="l">2. <b>זהירות:</b> ${mm('k = AD/AB = 1/3')} – לא 1/2!</span><span class="l">3. יחס שטחים ${mm('k² = 1/9')} ⇐ ${mm('S(ADE) = 36/9 = 4')}</span><span class="l">4. הטרפז = ${mm('36 − 4 = 32')}</span></div>
+<p>שתי מלכודות כאן: להשתמש ב-AD/DB במקום AD/AB, ולשכוח לעלות בריבוע.</p>`},
+{t:"info",k:"בונוס",title:"הגובה ליתר במשולש ישר-זווית",html:`${rightAlt([['A','D','p'],['D','B','q'],['C','D','h','var(--acc2)']])}
+<p>הגובה CD ליתר מחלק את המשולש לשני משולשים <b>דומים</b> לו ולזה לזה (ז.ז – זווית ישרה + זווית משותפת). מזה יוצאים:</p>
+<div class="iron">${mm('h<sup>2</sup> = p · q')} &nbsp;&nbsp; ${mm('AC<sup>2</sup> = p · c')} &nbsp;&nbsp; ${mm('BC<sup>2</sup> = q · c')} &nbsp; (${mm('c = p + q')})</div>
+<p><b>זיכרון:</b> ניצב בריבוע = ההיטל <b>שלו</b> × היתר כולו. הגובה בריבוע = מכפלת שני ההיטלים.</p>
+<p>דוגמה: ${mm('p = 4, q = 9')} ⇐ ${mm('h<sup>2</sup> = 36')} ⇐ ${mm('h = 6')}.</p>`},
+{t:"mcq",q:`שני משולשים דומים ביחס ${mm('k = 3/2')} (הגדול לקטן). הגובה במשולש הקטן 4. מה הגובה המתאים בגדול?`,opts:["6","9","8/3","4"],a:0,why:"גובה הוא אורך ⇐ יחס k: 4 · 1.5 = 6."},
+{t:"mcq",q:"יחס ההיקפים של שני משולשים דומים הוא 2 : 3. מה יחס הדמיון?",opts:["2 : 3","4 : 9","√2 : √3","1 : 1"],a:0,why:"היקף הוא סכום אורכים ⇐ אותו יחס k."},
+{t:"mcq",q:"יחס הצלעות של שני משולשים דומים 2 : 3. מה יחס השטחים?",opts:["4 : 9","2 : 3","8 : 27","2 : 9"],a:0,why:"שטחים ⇐ k² = 4/9."},
+{t:"mcq",q:"שטחי שני משולשים דומים: 16 ו-49. מה יחס הצלעות?",opts:["4 : 7","16 : 49","8 : 24.5","2 : 7"],a:0,why:"מוציאים שורש: √16 : √49 = 4 : 7."},
+{t:"fill",q:`שטח המשולש הקטן 12, ויחס הדמיון (גדול לקטן) ${mm('k = 2')}. מה שטח המשולש הגדול?`,accept:["48"],model:"48",why:"k² = 4 ⇐ 12 · 4 = 48. (24 היא הטעות של מי ששוכח לעלות בריבוע.)"},
+{t:"mcq",q:`${triThales(1/3,[['A','D','1'],['D','B','2']])}${mm('DE ∥ BC')}, ${mm('AD : DB = 1 : 2')}, שטח ${mm('△ABC = 36')}. מה שטח הטרפז DECB?`,opts:["32","27","4","18"],a:0,why:"k = AD/AB = 1/3 ⇐ שטחים 1/9 ⇐ S(ADE) = 4 ⇐ טרפז = 36 − 4 = 32. (27 = מי שלקח k = 1/2.)"},
+{t:"mcq",q:"יחס הגבהים המתאימים בשני משולשים דומים 3 : 5. מה יחס השטחים?",opts:["9 : 25","3 : 5","6 : 10","27 : 125"],a:0,why:"יחס הגבהים = k ⇐ שטחים k² = 9 : 25."},
+{t:"mcq",q:`${rightAlt([['A','D','4'],['D','B','9'],['C','D','h','var(--acc2)']])}במשולש ישר-זווית, הגובה ליתר מחלק אותו ל-4 ול-9. מה אורך הגובה?`,opts:["6","13","36","6.5"],a:0,why:"h² = p · q = 4 · 9 = 36 ⇐ h = 6."},
+{t:"mcq",q:"היתר במשולש ישר-זווית 25, וההיטל של ניצב AC עליו הוא 9. מה אורך AC?",opts:["15","225","20","34"],a:0,why:"AC² = p · c = 9 · 25 = 225 ⇐ AC = 15."}
+]}];
+
+/* ================= QUESTION GENERATORS (exams) ================= */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function nz(r,a,b){let v;do{v=ri(r,a,b)}while(v===0);return v}
+function distinct(r,n,a,b){const s=new Set();while(s.size<n)s.add(ri(r,a,b));return[...s]}
+function uniqOpts(r,correct,dist){const o=[correct];dist.forEach(d=>{if(!o.includes(d))o.push(d)});return{opts:shuffleR(o,r),a:correct}}
+const G={
+end(r){let L,n,disp;
+  if(r()<.5){n=ri(r,2,7);L=pick(r,[-3,-2,-1,1,2,3]);const cs=Array(n+1).fill(0);cs[0]=L;cs[ri(r,1,n-1)]=nz(r,-9,9);cs[n]=ri(r,-6,6);disp=polyStr(cs)}
+  else{const roots=[];while(roots.length<3){const v=nz(r,-5,5);if(!roots.includes(v))roots.push(v)}const flip=r()<.5;L=flip?-1:1;n=3;
+    disp=(flip?`(${nn(roots[0])} − x)`:fac(roots[0]))+roots.slice(1).map(fac).join('')}
+  const dir=r()<.5?1:-1;const sign=dir===1?Math.sign(L):Math.sign(L)*(n%2?-1:1);
+  const c=sign>0?"f(x) → ∞":"f(x) → −∞";
+  return{topic:"שאיפה לאינסוף",t:"mcq",two:true,q:`${mm('f(x) = '+disp)}<br>כאשר ${mm(dir>0?'x → ∞':'x → −∞')}:`,opts:["f(x) → ∞","f(x) → −∞"],a:c,why:`המונח המוביל: ${mm((L<0?'−':'')+(Math.abs(L)===1?'':Math.abs(L))+'x<sup>'+n+'</sup>')} – חזקה ${n%2?'אי-זוגית':'זוגית'}, מקדם ${L>0?'חיובי':'שלילי'}${dir<0?`. שמאלה: הציבי ${mm('x = −10')} ובדקי סימן`:''}.`}},
+endgraph(r){const n=ri(r,2,7),L=pick(r,[-3,-2,-1,1,2,3]);const cs=Array(n+1).fill(0);cs[0]=L;cs[n-1]=nz(r,-6,6);
+  const shapes=[x=>x*x/3,x=>-x*x/3,x=>x*x*x/12,x=>-x*x*x/12];const idx=n%2===0?(L>0?0:1):(L>0?2:3);
+  return{topic:"שאיפה לאינסוף",t:"gmcq",q:`איזה גרף יכול להתאים לקצוות של ${mm('f(x) = '+polyStr(cs))}?`,shapes,a:idx,why:`חזקה ${n} (${n%2?'אי-זוגית – קצוות הפוכים':'זוגית – אותו כיוון'}), מקדם ${L>0?'חיובי':'שלילי'}.`}},
+zeros(r){const rs=distinct(r,3,-5,5).sort((a,b)=>a-b);const c=pick(r,[1,1,2,-1]);const disp=coef(c)+rs.map(fac).join('');
+  const f=a=>mm('x = '+a.map(nn).join(', '));const C=f(rs);
+  return Object.assign({topic:"נקודות אפס",t:"mcq",q:`מהן נקודות האפס של ${mm('f(x) = '+disp)}?`,why:`כל גורם ${mm('(x − a)')} מתאפס ב-${mm('x = a')}. שימי לב לסימן: ${mm('(x + 3)')} ⇐ ${mm('x = −3')}.${c!==1?` המקדם ${nn(c)} לא משפיע על האפסים.`:''}`},uniqOpts(r,C,[f(rs.map(x=>-x)),f([rs[0],-rs[1],rs[2]]),f([...rs.map(x=>-x).slice(0,2),c])]))},
+yint(r){const rs=distinct(r,3,-4,4).filter(x=>x!==0);while(rs.length<3){const v=nz(r,-4,4);if(!rs.includes(v))rs.push(v)}const c=pick(r,[1,2,-1]);const v=c*rs.reduce((a,x)=>a*(-x),1);
+  return{topic:"נקודות אפס",t:"fill",q:`מהו ערך y בנקודת החיתוך של ${mm('f(x) = '+coef(c)+rs.map(fac).join(''))} עם ציר y?`,accept:[String(v)],model:nn(v),why:`מציבים ${mm('x = 0')}: ${mm((c!==1?nn(c)+' · ':'')+rs.map(x=>'('+nn(-x)+')').join(''))} = ${mm(nn(v))}.`}},
+mult(r){const a=nz(r,-4,4);let b;do{b=ri(r,-4,4)}while(b===a);const m=pick(r,[1,2,3]);const f=`${fac(a)}${m>1?`<sup>${m}</sup>`:''}${fac(b)}`;
+  const c=m%2===0?"נוגע בציר x ומתהפך (משיק)":"חוצה את ציר x";
+  return{topic:"נקודות אפס",t:"mcq",q:`${mm('f(x) = '+f)}. מה קורה לגרף ב-${mm('x = '+nn(a))}?`,opts:["חוצה את ציר x","נוגע בציר x ומתהפך (משיק)"],a:c,why:`ריבוי ${m} – ${m%2===0?'זוגי: נוגע ולא מחליף סימן':'אי-זוגי: חוצה ומחליף סימן'}.`}},
+sign(r){const rs=distinct(r,3,-5,5).sort((a,b)=>a-b);const s=r()<.5?1:-1;const disp=(s<0?'−':'')+rs.map(fac).join('');
+  const I=[mm('x < '+nn(rs[0])),mm(nn(rs[0])+' < x < '+nn(rs[1])),mm(nn(rs[1])+' < x < '+nn(rs[2])),mm('x > '+nn(rs[2]))];const sg=[-s,s,-s,s];
+  const join=ix=>ix.map(i=>I[i]).join(' או ');const pos=[0,1,2,3].filter(i=>sg[i]>0),neg=[0,1,2,3].filter(i=>sg[i]<0);
+  return Object.assign({topic:"נקודות אפס",t:"mcq",q:`איפה ${mm('f(x) = '+disp)} <b>חיובית</b>?`,why:`שיטת הנחש: מימין הסימן הוא של המקדם המוביל (${s>0?'+':'−'}), ובכל אפס פשוט הסימן מתחלף.`},uniqOpts(r,join(pos),[join(neg),join([3]),join([1,2])]))},
+quad(r){const p=nz(r,-6,6);let q;do{q=nz(r,-6,6)}while(q===p);const b=-(p+q),c=p*q;const f=a=>mm('x = '+a.map(nn).join(', '));
+  return Object.assign({topic:"נקודות אפס",t:"mcq",q:`מהן נקודות האפס של ${mm('f(x) = '+polyStr([1,b,c]))}?`,why:`מחפשים שני מספרים שמכפלתם ${nn(c)} וסכומם ${nn(-b)}: ${mm(fac(p)+fac(q))}.`},uniqOpts(r,f([p,q].sort((a,b)=>a-b)),[f([-p,-q].sort((a,b)=>a-b)),f([p,-q].sort((a,b)=>a-b)),f([c,1])]))},
+shift(r){const h=nz(r,-5,5),k=nz(r,-5,5);const d=(h,k)=>`${Math.abs(h)} ${h>0?'ימינה':'שמאלה'}, ${Math.abs(k)} ${k>0?'למעלה':'למטה'}`;
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`הגרף של ${mm('g(x) = f('+inner(h)+')'+tail(k))} מתקבל מ-f על ידי הזזה:`,why:`בפנים ${mm(inner(h))} ⇐ ${h>0?'ימינה':'שמאלה'} (הפוך). בחוץ ${mm(tail(k).trim())} ⇐ ${k>0?'למעלה':'למטה'} (ישר).`},uniqOpts(r,d(h,k),[d(-h,k),d(h,-k),d(-h,-k)]))},
+point(r){const x0=pick(r,[-4,-2,2,4,6]),y0=nz(r,-5,5);const type=pick(r,['shift','neg','refl','a','b']);let q,C,D,why;
+  if(type==='shift'){const h=nz(r,-4,4),k=nz(r,-4,4);q=`f(${inner(h)})${tail(k)}`;C=[x0+h,y0+k];D=[[x0-h,y0+k],[x0+h,y0-k],[x0-h,y0-k]];why=`בפנים ${mm(inner(h))} ⇐ x ${h>0?'+':'−'} ${Math.abs(h)}; בחוץ ⇐ y ${k>0?'+':'−'} ${Math.abs(k)}.`}
+  else if(type==='neg'){q='−f(x)';C=[x0,-y0];D=[[-x0,y0],[-x0,-y0],[y0,x0]];why='מינוס בחוץ ⇐ רק y מתהפך.'}
+  else if(type==='refl'){q='f(−x)';C=[-x0,y0];D=[[x0,-y0],[-x0,-y0],[y0,x0]];why='מינוס בפנים ⇐ רק x מתהפך.'}
+  else if(type==='a'){const a=pick(r,[2,3,-2]);q=`${nn(a)}f(x)`;C=[x0,a*y0];D=[[x0*a,y0],[x0/a,y0],[x0,y0+a]];why=`כפל בחוץ ⇐ y כפול ${nn(a)}.`}
+  else{q='f(2x)';C=[x0/2,y0];D=[[x0*2,y0],[x0,y0*2],[x0,y0/2]];why='כפל בפנים ⇐ x <b>מתחלק</b> ב-2 (הפוך).'}
+  const P2=p=>mm(`(${nn(p[0])}, ${nn(p[1])})`);
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`הנקודה ${P2([x0,y0])} על הגרף של f. איפה היא על ${mm('g(x) = '+q)}?`,why},uniqOpts(r,P2(C),D.map(P2)))},
+vertex(r){const a=pick(r,[1,-1,2,-2,3]),h=nz(r,-5,5),k=nz(r,-5,5);const P2=(x,y)=>mm(`(${nn(x)}, ${nn(y)})`);
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`מהו הקודקוד של ${mm('y = '+coef(a)+'('+inner(h)+')<sup>2</sup>'+tail(k))}?`,why:`צורת קודקוד ${mm('a(x − h)<sup>2</sup> + k')}: בפנים הפוך ⇐ ${mm('h = '+nn(h))}, בחוץ ישר ⇐ ${mm('k = '+nn(k))}.`},uniqOpts(r,P2(h,k),[P2(-h,k),P2(h,-k),P2(-h,-k)]))},
+zshift(r){const z=distinct(r,2,-5,5).sort((a,b)=>a-b);const type=pick(r,['h','refl']);const f=a=>mm('x = '+a.map(nn).join(', '));let q,C,D,why;
+  if(type==='h'){const h=nz(r,-4,4);q=`f(${inner(h)})`;C=f(z.map(x=>x+h).sort((a,b)=>a-b));D=[f(z.map(x=>x-h).sort((a,b)=>a-b)),f(z),"אי אפשר לדעת"];why=`הזזה ${Math.abs(h)} ${h>0?'ימינה':'שמאלה'} מזיזה כל אפס ב-${nn(h)}.`}
+  else{q='f(−x)';C=f(z.map(x=>-x).sort((a,b)=>a-b));D=[f(z),f(z.map(x=>x+1)),"אי אפשר לדעת"];why='שיקוף מעל ציר y ⇐ כל אפס a הופך ל-−a.'}
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`האפסים של f הם ${f(z)}. מהם האפסים של ${mm('g(x) = '+q)}?`,why},uniqOpts(r,C,D))},
+asym(r){const a=pick(r,[1,2,3,-1,-2]),h=nz(r,-4,4),k=nz(r,-4,4);const A=(x,y)=>mm(`x = ${nn(x)}, y = ${nn(y)}`);
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`מהן האסימפטוטות של ${mm('y = '+nn(a)+'/('+inner(h)+')'+tail(k))}?`,why:`המכנה מתאפס ב-${mm('x = '+nn(h))} (אנכית). בחוץ ${mm(tail(k).trim())} ⇐ אופקית ${mm('y = '+nn(k))}.`},uniqOpts(r,A(h,k),[A(-h,k),A(k,h),A(h,a)]))},
+pgraph(r){const s=pick(r,[1,-1]),h=nz(r,-3,3),k=nz(r,-3,3);const mk=(s,h,k)=>x=>s*(x-h)**2+k;const shapes=[mk(s,h,k),mk(s,-h,k),mk(s,h,-k),mk(-s,h,k)];
+  return{topic:"טרנספורמציות",t:"gmcq",perm:true,q:`איזה גרף הוא ${mm('y = '+(s<0?'−':'')+'('+inner(h)+')<sup>2</sup>'+tail(k))}?`,shapes,a:0,why:`קודקוד ${mm(`(${nn(h)}, ${nn(k)})`)}, פתוחה ${s>0?'למעלה':'למטה'}.`}},
+formula(r){const h=nz(r,-5,5),k=nz(r,-5,5);const F=(h,k)=>mm('y = ('+inner(h)+')<sup>2</sup>'+tail(k));
+  return Object.assign({topic:"טרנספורמציות",t:"mcq",q:`מזיזים את ${mm('y = x<sup>2</sup>')} ${Math.abs(h)} ${h>0?'ימינה':'שמאלה'} ו-${Math.abs(k)} ${k>0?'למעלה':'למטה'}. מה המשוואה?`,why:`${h>0?'ימינה':'שמאלה'} ⇐ ${mm('('+inner(h)+')')} בפנים (הפוך). ${k>0?'למעלה':'למטה'} ⇐ ${mm(tail(k).trim())} בחוץ.`},uniqOpts(r,F(h,k),[F(-h,k),F(h,-k),F(-h,-k)]))},
+/* ---------- geometry ---------- */
+cong(r){const T=[["AB = DE, ∠B = ∠E, BC = EF","צ.ז.צ","∠B כלואה בין AB ל-BC – שתי צלעות והזווית שביניהן."],["∠A = ∠D, AB = DE, ∠B = ∠E","ז.צ.ז","AB מחברת את A ל-B – הצלע בין שתי הזוויות."],["AB = DE, BC = EF, AC = DF","צ.צ.צ","שלוש צלעות שוות בהתאמה."],["AB = DE, AC = DF, ∠B = ∠E, וגם AC > AB","צ.צ.ז","∠B לא בין הצלעות, אבל היא מול AC – הצלע הגדולה. לכן צ.צ.ז תקף."],["∠A = ∠D, ∠B = ∠E, ∠C = ∠F","לא ניתן להוכיח חפיפה","שלוש זוויות קובעות צורה, לא גודל – זה רק דמיון."],["AB = DE, AC = DF, ∠C = ∠F, וגם AC > AB","לא ניתן להוכיח חפיפה","∠C לא בין הצלעות, והיא מול AB – הצלע הקטנה. צ.צ.ז דורש את הזווית מול הגדולה."],["∠B = ∠E, BC = EF, ∠C = ∠F","ז.צ.ז","BC בין ∠B ל-∠C."],["AC = DF, ∠C = ∠F, BC = EF","צ.ז.צ","∠C כלואה בין AC ל-BC."]];const t=pick(r,T);
+  return{topic:"חפיפה ודמיון",t:"mcq",q:`${twoCong().replace(/<line[^>]*stroke="var\(--warm\)"[^>]*\/>|<path[^>]*var\(--pink\)[^>]*\/>/g,'')}נתון: ${mm(t[0].split(', וגם')[0])}${t[0].includes('וגם')?', וגם '+mm(t[0].split('וגם ')[1]):''}. מה ניתן לקבוע לגבי ${mm('△ABC ו-△DEF')}?`,opts:["צ.ז.צ","ז.צ.ז","צ.צ.צ","צ.צ.ז","לא ניתן להוכיח חפיפה"],a:t[1],why:`<b>דרך החשיבה:</b> 1. סופרים: כמה צלעות וכמה זוויות? 2. איפה הזווית ביחס לצלעות? ${t[2]}`}},
+sim(r){const s=pick(r,[2,3,4,5]),k=pick(r,[1.5,2,2.5,3]);const a=s*2,b=s*3,c=s*4;const f=x=>+(x*k).toFixed(2);const T=pick(r,['aa','sas','sss','no']);let txt,ans,why;
+  if(T==='aa'){txt=`${mm('∠A = ∠D = 50°')}, ${mm('∠B = ∠E = 70°')}`;ans='ז.ז';why='שתי זוויות שוות מספיקות (השלישית שווה אוטומטית: 180° − 120° = 60°).'}
+  else if(T==='sas'){txt=`${mm(`AB = ${a}, BC = ${b}`)}, ${mm(`DE = ${f(a)}, EF = ${f(b)}`)},<br>${mm('∠B = ∠E')}`;ans='צ.ז.צ';why=`${mm(`${f(a)}/${a} = ${f(b)}/${b} = ${k}`)} – יחס שווה, והזווית B כלואה בין הצלעות.`}
+  else if(T==='sss'){txt=`${mm(`AB = ${a}, BC = ${b}, AC = ${c}`)}<br>${mm(`DE = ${f(a)}, EF = ${f(b)}, DF = ${f(c)}`)}<br>`;ans='צ.צ.צ';why=`כל שלושת היחסים שווים ל-${k}.`}
+  else{txt=`${mm(`AB = ${a}, AC = ${c}`)}, ${mm(`DE = ${f(a)}, DF = ${f(c)}`)},<br>${mm('∠B = ∠E')}`;ans='לא מספיק לדמיון';why=`היחס בין AB ל-AC שווה, אבל ∠B <b>לא</b> כלואה בין AB ל-AC (הזווית ביניהן היא ∠A). צ.ז.צ דורש את הזווית שביניהן.`}
+  return{topic:"חפיפה ודמיון",t:"mcq",q:`נתון: ${txt}. לפי איזה משפט ${mm('△ABC ∼ △DEF')}?`,opts:["ז.ז","צ.ז.צ","צ.צ.צ","לא מספיק לדמיון"],a:ans,why:`<b>דרך החשיבה:</b> ${why}`}},
+simcalc(r){const k=pick(r,[1.5,2,2.5,3]);const ab=pick(r,[2,4,6]),bc=pick(r,[3,5,8]);const ef=+(bc*k).toFixed(2),de=+(ab*k).toFixed(2);
+  return Object.assign({topic:"חפיפה ודמיון",t:"mcq",q:`${twoSim([['A','B',ab],['B','C',bc]],[['D','E',de],['E','F','?']])}${mm('△ABC ∼ △DEF')}, ${mm(`AB = ${ab}, BC = ${bc}, DE = ${de}`)}. כמה זה ${mm('EF')}?`,why:`<b>דרך החשיבה:</b> 1. לפי סדר האותיות AB↔DE, BC↔EF. 2. ${mm(`k = DE/AB = ${de}/${ab} = ${k}`)}. 3. ${mm(`EF = ${bc} · ${k} = ${ef}`)}.`},uniqOpts(r,String(ef),[String(+(bc/k).toFixed(2)),String(bc+de-ab),String(de*bc)]))},
+midseg(r){const m=ri(r,3,15);const rev=r()<.4;
+  return rev?Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triMid([['D','E',m,'var(--acc2)'],['B','C','?']])}D ו-E אמצעי AB ו-AC, ${mm('DE = '+m)}. כמה זה ${mm('BC')}?`,why:`<b>דרך החשיבה:</b> שתי נקודות אמצע ⇐ קטע אמצעים ⇐ ${mm('DE = BC/2')} ⇐ ${mm(`BC = 2 · ${m} = ${2*m}`)}.`},uniqOpts(r,String(2*m),[String(m/2),String(m),String(4*m)]))
+   :Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triMid([['B','C',2*m],['D','E','?','var(--acc2)']])}D ו-E אמצעי AB ו-AC, ${mm('BC = '+2*m)}. כמה זה ${mm('DE')}?`,why:`<b>דרך החשיבה:</b> שתי נקודות אמצע ⇐ קטע אמצעים: מקביל ל-BC ושווה לחציה ⇐ ${mm(`${2*m}/2 = ${m}`)}.`},uniqOpts(r,String(m),[String(2*m),String(4*m),String(m/2)]))},
+trapmid(r){let a=ri(r,3,12),b;do{b=ri(r,a+2,a+14)}while((a+b)%2);const mid=(a+b)/2;const rev=r()<.5;
+  return rev?Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${trap([['A','B',a],['M','N',mid,'var(--acc2)'],['D','C','?']])}בטרפז ABCD, קטע האמצעים ${mm('MN = '+mid)} והבסיס ${mm('AB = '+a)}. כמה זה ${mm('DC')}?`,why:`<b>דרך החשיבה:</b> ${mm('MN = (AB + DC)/2')} ⇐ ${mm(`(${a} + x)/2 = ${mid}`)} ⇐ ${mm(`${a} + x = ${2*mid}`)} ⇐ ${mm(`x = ${b}`)}.`},uniqOpts(r,String(b),[String(mid-a),String(2*mid),String(mid+a)]))
+   :Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${trap([['A','B',a],['D','C',b],['M','N','?','var(--acc2)']])}בסיסי הטרפז ${a} ו-${b}. מה אורך קטע האמצעים MN?`,why:`<b>דרך החשיבה:</b> קטע אמצעים בטרפז = ממוצע הבסיסים: ${mm(`(${a} + ${b})/2 = ${mid}`)}.`},uniqOpts(r,String(mid),[String(a+b),String(b-a),String((b-a)/2)]))},
+centroid(r){const x=ri(r,2,9);const T=pick(r,['AG','GM','AM']);const lb=T==='AM'?[['A','G',2*x,'var(--acc2)'],['A','M','?']]:[['A','M',3*x]];
+  const give=T==='AM'?`${mm('AG = '+2*x)}`:`${mm('AM = '+3*x)}`;const ans=T==='AG'?2*x:T==='GM'?x:3*x;
+  return Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triMed(lb)}AM תיכון, ו-G נקודת מפגש התיכונים. ${give}. כמה זה ${mm(T)}?`,why:`<b>דרך החשיבה:</b> G מחלקת כל תיכון ביחס 2:1 מהקודקוד. מסמנים ${mm('GM = x, AG = 2x, AM = 3x')}. ${T==='AM'?mm(`2x = ${2*x}`)+' ⇐ '+mm(`x = ${x}`)+' ⇐ '+mm(`AM = ${3*x}`):mm(`3x = ${3*x}`)+' ⇐ '+mm(`x = ${x}`)+' ⇐ '+mm(`${T} = ${ans}`)}.`},uniqOpts(r,String(ans),[String(T==='GM'?2*x:x),String(T==='AM'?4*x:+(1.5*x).toFixed(1)),String(T==='AM'?2*x+x/2:3*x)]))},
+thales(r){const p=ri(r,1,4);let q;do{q=ri(r,2,6)}while(q===p);const k1=ri(r,1,3),k2=ri(r,1,3);const AD=p*k1,DB=q*k1,AE=p*k2,EC=q*k2;
+  return Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triThales(p/(p+q),[['A','D',AD],['D','B',DB],['A','E',AE],['E','C','?']])}${mm('DE ∥ BC')}, ${mm(`AD = ${AD}, DB = ${DB}, AE = ${AE}`)}. כמה זה ${mm('EC')}?`,why:`<b>דרך החשיבה:</b> קו מקביל לצלע ⇐ תלס: ${mm('AD/DB = AE/EC')} ⇐ ${mm(`${AD}/${DB} = ${AE}/EC`)} ⇐ ${mm(`EC = ${AE} · ${DB} / ${AD} = ${EC}`)}.`},uniqOpts(r,String(EC),[String(+(AE*AD/DB).toFixed(2)),String(AE+DB-AD),String(+(AE*(p+q)/p).toFixed(2))]))},
+thales2(r){const p=ri(r,1,3);let q;do{q=ri(r,1,4)}while(q===p);const k=ri(r,1,3),m=ri(r,1,3);const AD=p*k,DB=q*k,BC=(p+q)*m,DE=p*m;const wrong=+(BC*p/q).toFixed(2);
+  return Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triThales(p/(p+q),[['A','D',AD],['D','B',DB],['B','C',BC],['D','E','?']])}${mm('DE ∥ BC')}, ${mm(`AD = ${AD}, DB = ${DB}, BC = ${BC}`)}. כמה זה ${mm('DE')}?`,why:`<b>דרך החשיבה:</b> ${mm('△ADE ∼ △ABC')} ⇐ ${mm('DE/BC = AD/<b>AB</b>')}. ${mm(`AB = ${AD} + ${DB} = ${AD+DB}`)} ⇐ ${mm(`DE = ${BC} · ${AD}/${AD+DB} = ${DE}`)}. <b>המלכודת:</b> AD/DB נותן ${wrong} – לא נכון!`},uniqOpts(r,String(DE),[String(wrong),String(BC-DE),String(+(BC/2).toFixed(1))]))},
+bisect(r){const p=ri(r,1,4);let q;do{q=ri(r,2,5)}while(q===p);const s=ri(r,2,3),t=ri(r,1,3);const AB=p*s,AC=q*s,BC=(p+q)*t,BD=p*t,DC=q*t;const rev=r()<.35;
+  if(rev)return Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triBis(AB,AC,[['A','B',AB],['A','C','?'],['B','D',BD,'var(--acc2)'],['D','C',DC,'var(--acc2)']])}AD חוצה את ${mm('∠A')}, ${mm(`BD = ${BD}, DC = ${DC}, AB = ${AB}`)}. כמה זה ${mm('AC')}?`,why:`<b>דרך החשיבה:</b> חוצה זווית ⇐ ${mm('BD/DC = AB/AC')} ⇐ ${mm(`${BD}/${DC} = ${AB}/AC`)} ⇐ ${mm(`AC = ${AB} · ${DC}/${BD} = ${AC}`)}.`},uniqOpts(r,String(AC),[String(+(AB*BD/DC).toFixed(2)),String(AB+DC-BD),String(BD+DC)]));
+  return Object.assign({topic:"משפטים במשולש",t:"mcq",q:`${triBis(AB,AC,[['A','B',AB],['A','C',AC]])}AD חוצה את ${mm('∠A')}, ${mm(`AB = ${AB}, AC = ${AC}, BC = ${BC}`)}. כמה זה ${mm('BD')}?`,why:`<b>דרך החשיבה:</b> ${mm('BD/DC = AB/AC = '+p+'/'+q)}. BC מתחלק ל-${p+q} חלקים שווים של ${t} ⇐ ${mm(`BD = ${p} · ${t} = ${BD}`)} (ו-${mm('DC = '+DC)}).`},uniqOpts(r,String(BD),[String(DC),String(+(BC/2).toFixed(1)),String(AB)]))},
+area(r){const p=ri(r,1,4);let q;do{q=ri(r,2,6)}while(q<=p);const T=pick(r,['ratio','calc','back']);
+  if(T==='ratio')return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`יחס הדמיון של שני משולשים דומים הוא ${mm(`${p} : ${q}`)}. מה יחס השטחים?`,why:`<b>דרך החשיבה:</b> שטח = אורך × אורך ⇐ יחס השטחים הוא ${mm('k<sup>2</sup>')} = ${mm(`${p*p} : ${q*q}`)}.`},uniqOpts(r,`${p*p} : ${q*q}`,[`${p} : ${q}`,`${2*p} : ${2*q}`,`${p**3} : ${q**3}`]));
+  const u=ri(r,1,4),Ss=p*p*u,Sb=q*q*u;
+  if(T==='calc')return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`יחס הדמיון ${mm(`${p} : ${q}`)} (קטן לגדול). שטח המשולש הקטן ${Ss}. מה שטח הגדול?`,why:`<b>דרך החשיבה:</b> ${mm(`k<sup>2</sup> = ${q*q}/${p*p}`)} ⇐ ${mm(`${Ss} · ${q*q}/${p*p} = ${Sb}`)}. (מי שלא העלה בריבוע קיבל ${+(Ss*q/p).toFixed(2)}.)`},uniqOpts(r,String(Sb),[String(+(Ss*q/p).toFixed(2)),String(Ss+q*q),String(Sb*2)]));
+  return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`שטחי שני משולשים דומים: ${Ss} ו-${Sb}. מה יחס הצלעות?`,why:`<b>דרך החשיבה:</b> יחס השטחים ${mm(`${Ss}:${Sb} = ${p*p}:${q*q}`)} = ${mm('k<sup>2</sup>')} ⇐ מוציאים שורש ⇐ ${mm(`${p} : ${q}`)}.`},uniqOpts(r,`${p} : ${q}`,[`${p*p} : ${q*q}`,`${Ss} : ${Sb}`,`${p} : ${q*q}`]))},
+height(r){const a=pick(r,[2,4,6]),k=pick(r,[1.5,2,2.5]),h=pick(r,[2,3,4,6]);const H=+(h*k).toFixed(2);const P=pick(r,['גובה','תיכון','היקף']);
+  return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`במשולש קטן צלע באורך ${a}, וה${P} ${P==='היקף'?'שלו':'המתאים'} ${h}. במשולש דומה וגדול יותר, הצלע המתאימה ${+(a*k).toFixed(2)}. מה ה${P} המתאים בגדול?`,why:`<b>דרך החשיבה:</b> ${mm(`k = ${+(a*k).toFixed(2)}/${a} = ${k}`)}. ${P} הוא <b>אורך</b> ⇐ יחס k (לא k²) ⇐ ${mm(`${h} · ${k} = ${H}`)}.`},uniqOpts(r,String(H),[String(+(h*k*k).toFixed(2)),String(+(h/k).toFixed(2)),String(h+a)]))},
+alt(r){const t=pick(r,[[4,9,6],[1,16,4],[2,8,4],[3,12,6],[4,16,8],[9,16,12],[1,4,2],[5,20,10],[3,27,9]]);const T=pick(r,['h','leg']);
+  if(T==='h')return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`${rightAlt([['A','D',t[0]],['D','B',t[1]],['C','D','h','var(--acc2)']])}במשולש ישר-זווית (${mm('∠C = 90°')}), הגובה ליתר מחלק אותו לקטעים ${t[0]} ו-${t[1]}. מה אורך הגובה?`,why:`<b>דרך החשיבה:</b> גובה ליתר ⇐ ${mm('h<sup>2</sup> = p · q')} = ${mm(`${t[0]} · ${t[1]} = ${t[0]*t[1]}`)} ⇐ ${mm('h = '+t[2])}.`},uniqOpts(r,String(t[2]),[String(t[0]*t[1]),String((t[0]+t[1])/2),String(t[0]+t[1])]));
+  const c=t[0]+t[1],leg=Math.sqrt(t[0]*c);if(!Number.isInteger(leg))return G.alt(r);
+  return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`${rightAlt([['A','D',t[0]],['D','B',t[1]],['A','C','?']])}במשולש ישר-זווית (${mm('∠C = 90°')}), הגובה ליתר מחלק אותו לקטעים ${mm('AD = '+t[0])} ו-${mm('DB = '+t[1])}. מה אורך הניצב ${mm('AC')}?`,why:`<b>דרך החשיבה:</b> ניצב בריבוע = ההיטל שלו × היתר: ${mm(`AC<sup>2</sup> = ${t[0]} · ${c} = ${t[0]*c}`)} ⇐ ${mm('AC = '+leg)}.`},uniqOpts(r,String(leg),[String(t[2]),String(t[0]*c),String(Math.sqrt(t[1]*c).toFixed(1))]))},
+areaTrap(r){const p=ri(r,1,3),q=p+ri(r,1,3),u=ri(r,1,3);const S=q*q*u,s=p*p*u;
+  return Object.assign({topic:"יחסים בדומים",t:"mcq",q:`${triThales(p/q,[['A','D',p],['D','B',q-p]])}${mm('DE ∥ BC')}, ${mm(`AD : DB = ${p} : ${q-p}`)}, ושטח ${mm('△ABC = '+S)}. מה שטח הטרפז DECB?`,why:`<b>דרך החשיבה:</b> 1. ${mm('△ADE ∼ △ABC')}. 2. ${mm(`k = AD/AB = ${p}/${q}`)} (כל הצלע!). 3. ${mm(`S(ADE) = ${S} · ${p*p}/${q*q} = ${s}`)}. 4. טרפז = ${mm(`${S} − ${s} = ${S-s}`)}.`},uniqOpts(r,String(S-s),[String(s),String(+(S-S*p/q).toFixed(2)),String(+(S*(1-(p*p)/((q-p)*(q-p)))).toFixed(1))].filter(x=>+x>0)))}
+};
+const ORDER=['end','endgraph','zeros','quad','yint','mult','sign','shift','point','vertex','zshift','pgraph'];
+const ORDER2=['end','endgraph','zeros','yint','mult','sign','shift','point','asym','zshift','formula','point'];
+const GORD=['cong','sim','simcalc','midseg','trapmid','centroid','thales','thales2','bisect','area','height','alt'];
+const GORD2=['cong','simcalc','midseg','centroid','thales2','bisect','trapmid','areaTrap','area','alt','sim','thales'];
+const MIXA=['end','zeros','sign','point','vertex','shift'],MIXG=['cong','midseg','thales2','bisect','areaTrap','centroid'];
+const SETS={a:{name:'קדם אנליזה'},g:{name:'גאומטריה'},m:{name:'מבחן משולב'}};
+function buildExam(set,n){const r=rng(n<0?Math.floor(Math.random()*1e9):(set==='a'?1000:set==='g'?5000:9000)+n*7919);
+  const ord=set==='a'?(n%2?ORDER2:ORDER):set==='g'?(n%2?GORD2:GORD):shuffleR(MIXA,r).slice(0,6).concat(shuffleR(MIXG,r).slice(0,6));
+  return ord.map(k=>{const q=G[k](r);q.r=r;return q})}
+const NE=6;
+const exKey=(set,n)=>n<0?set+'r':set==='a'?String(n):set+n;
+const exName=(set,n)=>n<0?`${SETS[set].name} · הגרלה`:`${set==='m'?'מבחן משולב':SETS[set].name+' · מבחן'} ${n+1}`;
+
+/* ================= ENGINE ================= */
+const app=$('#app');let cur=null;
+function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
+function home(){
+  cur=null;$('#nav').style.display='none';
+  const T=S.ex,done=Object.keys(T).filter(k=>!/r$/.test(k));const avg=done.length?Math.round(done.reduce((a,k)=>a+T[k].last,0)/done.length):0;
+  const tot=CH.reduce((a,c)=>a+c.steps.length,0),dn=CH.reduce((a,c)=>a+Math.min(S.prog[c.id]||0,c.steps.length),0);
+  let h=`<div class="top"><span class="brand">מתמטיקה<small>5 יח״ל · כיתה י׳</small></span><button class="iconbtn" style="margin-inline-start:auto" title="צליל" onclick="S.sound=!S.sound;save();home()">${S.sound?IC.vol:IC.mute}</button></div>
+  <div class="hero"><div class="eyebrow">היי, בואו נתחיל</div><h1>קדם אנליזה וגאומטריה – להבין, לא לשנן</h1><p>שישה פרקי לימוד עם גרפים, שרטוטים ודרך חשיבה לכל שאלה, ואחריהם מבחנים עם ציון. השאלות במבחנים נוצרות ממחולל, אז ״הגרלה״ היא תמיד מבחן אחר.</p>
+  <div class="kpis"><div class="kpi"><b>${Math.round(dn/tot*100)}%</b><span>מהפרקים</span></div><div class="kpi"><b>${done.length}/${NE*2}</b><span>מבחנים שנעשו</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div></div></div>`;
+  const chCard=(c,k)=>{const p=Math.min(S.prog[c.id]||0,c.steps.length),pc=Math.round(p/c.steps.length*100),d=S.done[c.id];
+    const ic=c.icon||plot(Object.assign({X:[-5,5],Y:[-5,5],w:46,h:46,nogrid:true,ticks:false,cls:'mini'},c.mini)).replace('class="plot mini"','class="mini"');
+    return `<button class="mcard${d?' done':''}" onclick="openCh(${k})"><span class="num">0${k+1}</span><div class="ic">${ic}</div><div style="flex:1;min-width:0"><h3>${c.title}</h3><small>${c.sub}</small><div class="pb"><i style="width:${pc}%"></i></div></div><span class="st">${d?'הושלם':pc+'%'}</span></button>`};
+  h+=`<div class="sec">פרקי לימוד · קדם אנליזה</div>`+CH.map((c,k)=>c.grp==='g'?'':chCard(c,k)).join('');
+  h+=`<div class="sec">פרקי לימוד · גאומטריה</div>`+CH.map((c,k)=>c.grp==='g'?chCard(c,k):'').join('');
+  const exCards=(set,desc)=>{let s=`<div class="grid">`;for(let n=0;n<NE;n++){const r=T[exKey(set,n)];const g=r?gradeOf(r.best)[1]:'';s+=`<button class="tcard" onclick="startEx('${set}',${n})"><h3>מבחן ${n+1}</h3><small>${r?`ניסיונות: ${r.count} · אחרון: ${r.last}`:desc}</small><span class="badge ${g}">${r?'שיא '+r.best:'עוד לא נעשה'}</span></button>`}
+    const rr=T[exKey(set,-1)];return s+`<button class="tcard wide" onclick="startEx('${set}',-1)"><h3>מבחן בהגרלה</h3><small>מספרים חדשים בכל פעם – תרגול בלי סוף${rr?' · שיא '+rr.best:''}</small></button></div>`};
+  h+=`<div class="sec">מבחנים · גאומטריה · 12 שאלות</div>`+exCards('g','12 שאלות עם שרטוטים');
+  h+=`<div class="sec">מבחנים · קדם אנליזה · 12 שאלות</div>`+exCards('a','12 שאלות מכל הנושאים');
+  const mr=T[exKey('m',-1)];
+  h+=`<div class="sec">לקראת המבחן</div><div class="grid"><button class="tcard wide" onclick="startEx('m',-1)" style="border-color:rgba(245,196,81,.5)"><h3>מבחן משולב בהגרלה</h3><small>6 שאלות גאומטריה + 6 קדם אנליזה, כמו במבחן אמיתי${mr?' · שיא '+mr.best:''}</small></button></div>
+  <div class="sec">דף נוסחאות לפני מבחן</div>
+  <div class="card" style="font-size:15px"><ul class="clean"><li><b>שאיפה לאינסוף:</b> רק המונח המוביל. זוגית = אותו כיוון, אי-זוגית = הפוך, מינוס = הופכים.</li><li><b>אפסים:</b> פירוק לגורמים. ${mm('(x + 3)')} ⇐ ${mm('x = −3')}. ציר y: ${mm('f(0)')}.</li><li><b>ריבוי:</b> זוגי נוגע, אי-זוגי חוצה.</li><li><b>חיוביות:</b> שיטת הנחש – מימין לפי המקדם המוביל, מתחלף באפס אי-זוגי.</li><li><b>הזזות:</b> בחוץ ישר (y), בפנים הפוך (x). ${mm('f(x − h) + k')}: ${mm('(x, y) → (x + h, y + k)')}.</li><li><b>שיקופים:</b> ${mm('−f(x)')} מעל ציר x, ${mm('f(−x)')} מעל ציר y.</li><li><b>פרבולה:</b> ${mm('a(x − h)<sup>2</sup> + k')} ⇐ קודקוד ${mm('(h, k)')}. <b>היפרבולה:</b> ${mm('a/(x − h) + k')} ⇐ אסימפטוטות ${mm('x = h, y = k')}.</li></ul>
+  <ul class="clean" style="border-top:1px solid var(--line);padding-top:8px"><li><b>חפיפה:</b> צ.ז.צ · ז.צ.ז · צ.צ.צ · צ.צ.ז (מול הגדולה). <b>דמיון:</b> ז.ז · צ.ז.צ · צ.צ.צ.</li><li><b>קטע אמצעים:</b> במשולש – מקביל וחצי. בטרפז – ממוצע הבסיסים.</li><li><b>תיכונים:</b> נפגשים ביחס 2:1 מהקודקוד. תיכון ליתר = חצי יתר.</li><li><b>תלס:</b> ${mm('AD/DB = AE/EC')}, אבל ${mm('DE/BC = AD/AB')} (כל הצלע!).</li><li><b>חוצה זווית:</b> ${mm('BD/DC = AB/AC')}.</li><li><b>דומים:</b> אורכים (גבהים, היקפים) ביחס k, שטחים ביחס ${mm('k<sup>2</sup>')}.</li><li><b>גובה ליתר:</b> ${mm('h<sup>2</sup> = p · q')}, ${mm('a<sup>2</sup> = p · c')}.</li></ul></div>
+  <p class="foot">בהצלחה במבחן</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+/* ---- chapters (learn mode: retry until right) ---- */
+function openCh(k){cur={mode:'ch',c:CH[k],k,i:0};const p=S.prog[cur.c.id]||0;cur.i=p<cur.c.steps.length?p:0;renderCh()}
+function renderCh(){
+  const c=cur.c,s=c.steps[cur.i];cur.answered=false;cur.tries=0;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/c.steps.length*100}%"></i></div><span class="cnt">${c.title} · ${cur.i+1}/${c.steps.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';const pb=$('#prevBtn'),nb=$('#nextBtn');pb.style.visibility=cur.i>0?'visible':'hidden';pb.onclick=()=>{cur.i--;renderCh()};
+  const last=cur.i===c.steps.length-1;nb.textContent=last?'סיום הפרק':'הבא';nb.onclick=()=>{sfx.tap();if(last){S.done[c.id]=true;S.prog[c.id]=c.steps.length;save();sfx.win();home()}else{cur.i++;renderCh()}};
+  if(s.t==='info'||s.t==='lab'){R[s.t](s,$('#box'));chDone()}else{nb.disabled=true;R[s.t](s,$('#box'))}
+  window.scrollTo(0,0);
+}
+function chDone(){$('#nextBtn').disabled=false;if(cur.mode==='ch'){S.prog[cur.c.id]=Math.max(S.prog[cur.c.id]||0,cur.i+1);save()}}
+function fb(ok,html){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html}
+/* answer handler shared by learn & exam */
+function answer(q,ok,chosen,el){
+  if(cur.mode==='ch'){
+    if(ok){cur.answered=true;sfx.ok();fb(true,`<span class="h">נכון</span><div style="margin-top:4px">${q.why}</div>`);chDone();return true}
+    cur.tries++;sfx.bad();fb(false,`<span class="h">לא בדיוק – נסי שוב</span>${cur.tries>=2?`<div style="margin-top:4px">רמז: ${q.why}</div>`:''}`);return false}
+  cur.answered=true;ok?sfx.ok():sfx.bad();
+  cur.res.push({ok,q,chosen});$('#nextBtn').disabled=false;
+  fb(ok,`<span class="h">${ok?'נכון':'לא נכון'}</span>${ok?'':`<div style="margin-top:4px">בחרת: ${chosen}. התשובה: <b>${q.ansTxt}</b></div>`}<div style="margin-top:4px">${q.why}</div>`);return true}
+const R={};
+R.info=(s,b)=>{b.innerHTML=`${s.k?`<div class="kicker">${s.k}</div>`:''}<h2>${s.title}</h2>${s.html}`};
+R.mcq=(q,b)=>{
+  const opts=q.opts,correct=typeof q.a==='number'?opts[q.a]:q.a;q.ansTxt=correct;
+  b.innerHTML=(q.topic?`<div class="kicker">${q.topic}</div>`:'')+`<div class="q">${q.q}</div><div class="opts ${q.two?'two':''}">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const os=b.querySelectorAll('.opt');os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const ok=opts[+o.dataset.k]===correct;
+    if(cur.mode==='ex'){os.forEach(x=>{x.disabled=true;if(opts[+x.dataset.k]===correct)x.classList.add('good')});if(!ok)o.classList.add('bad')}
+    else{if(ok){o.classList.add('good');os.forEach(x=>x.disabled=true)}else{o.classList.add('bad');o.disabled=true}}
+    answer(q,ok,o.innerHTML,o)})};
+R.gmcq=(q,b)=>{
+  const L=['א','ב','ג','ד'];const order=q._order||(q._order=shuffleR([0,1,2,3],q.r));
+  q.ansTxt='גרף '+L[order.indexOf(q.a)];
+  b.innerHTML=(q.topic?`<div class="kicker">${q.topic}</div>`:'')+`<div class="q">${q.q}</div><div class="opts two">${order.map((si,k)=>`<button class="opt gopt" data-s="${si}">${plot({fs:[{f:q.shapes[si]}],X:[-5,5],Y:[-5,5],w:200,h:150,ticks:false})}<span class="gl">${L[k]}</span></button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const os=b.querySelectorAll('.opt');os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const ok=+o.dataset.s===q.a;
+    if(cur.mode==='ex'){os.forEach(x=>{x.disabled=true;if(+x.dataset.s===q.a)x.classList.add('good')});if(!ok)o.classList.add('bad')}
+    else{if(ok){o.classList.add('good');os.forEach(x=>x.disabled=true)}else{o.classList.add('bad');o.disabled=true}}
+    answer(q,ok,'גרף '+o.querySelector('.gl').textContent,o)})};
+R.multi=(q,b)=>{
+  const sel=new Set();
+  b.innerHTML=`<div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="row"><button class="btn" id="chk" disabled>בדיקה</button></div><div class="fb" id="fb"></div>`;
+  const os=b.querySelectorAll('.opt'),chk=b.querySelector('#chk');
+  os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const k=+o.dataset.k;sel.has(k)?sel.delete(k):sel.size<q.n&&sel.add(k);os.forEach(x=>{x.classList.remove('bad');x.classList.toggle('sel',sel.has(+x.dataset.k))});chk.disabled=sel.size!==q.n});
+  chk.onclick=()=>{const ok=q.a.every(a=>sel.has(a));if(ok){os.forEach(x=>{if(sel.has(+x.dataset.k)){x.classList.remove('sel');x.classList.add('good')}});chk.disabled=true}else{os.forEach(x=>{const k=+x.dataset.k;if(sel.has(k)&&!q.a.includes(k)){x.classList.remove('sel');x.classList.add('bad');sel.delete(k)}});chk.disabled=true}answer(q,ok,'',chk)}};
+function nnorm(s){return s.replace(/[−–]/g,'-').replace(/\s+/g,'').replace(/^\+/,'')}
+R.fill=(q,b)=>{q.ansTxt=q.model;
+  b.innerHTML=(q.topic?`<div class="kicker">${q.topic}</div>`:'')+`<div class="q">${q.q}</div><input class="fill" id="inp" inputmode="text" autocomplete="off" placeholder="?"><div class="row"><button class="btn" id="chk">בדיקה</button></div><div class="fb" id="fb"></div>`;
+  const inp=b.querySelector('#inp'),chk=b.querySelector('#chk');
+  const go=()=>{if(cur.answered||!inp.value.trim())return;const ok=q.accept.some(a=>nnorm(a)===nnorm(inp.value));inp.style.borderColor=ok?'var(--ok)':'var(--bad)';
+    if(cur.mode==='ex'){inp.disabled=true;chk.disabled=true}answer(q,ok,inp.value,inp)};
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}};
+R.order=(q,b)=>{
+  const idx=shuffleR(q.items.map((_,k)=>k));let picked=[];
+  const draw=()=>{
+    b.innerHTML=`<div class="q">${q.q}</div><div class="hint">געי בשורות לפי הסדר הנכון של ההוכחה.</div><div style="margin:12px 0 6px">${q.items.map((_,n)=>`<div class="formula" style="margin:6px 0;min-height:44px;display:flex;gap:10px"><b style="color:var(--dim)">${n+1}</b><span>${picked[n]!==undefined?q.items[picked[n]]:''}</span></div>`).join('')}</div>
+    <div class="opts">${idx.filter(k=>!picked.includes(k)).map(k=>`<button class="opt" data-k="${k}">${q.items[k]}</button>`).join('')}</div>${picked.length&&!cur.answered?'<div class="row"><button class="btn ghost small" id="undo">ביטול אחרון</button></div>':''}<div class="fb" id="fb"></div>`;
+    b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{sfx.tap();picked.push(+o.dataset.k);
+      if(picked.length===q.items.length){const ok=picked.every((v,n)=>v===n);draw();if(ok)answer(q,true);else{answer(q,false);setTimeout(()=>{let keep=0;while(keep<picked.length&&picked[keep]===keep)keep++;picked=picked.slice(0,keep);draw();fb(false,'<span class="h">השורות הנכונות מההתחלה נשארו. המשיכי.</span><div style="margin-top:4px">רמז: '+q.why+'</div>')},1400)}}else draw()});
+    const u=b.querySelector('#undo');if(u)u.onclick=()=>{picked.pop();draw()}};
+  draw()};
+/* ---- interactive lab ---- */
+R.lab=(s,b)=>{
+  let base="x²",A=1,H=0,K=0,refl=false;
+  b.innerHTML=`<div class="kicker">מעבדה</div><h2>שחקי עם הגרף</h2><p class="hint" style="margin-top:0">בחרי פונקציה, הזיזי את הסליידרים וראי מה קורה. הקו המקווקו הוא הגרף המקורי.</p>
+  <div class="chips" id="bases">${Object.keys(BASE).map(k=>`<button class="chip ${k===base?'on':''}" data-b="${k}"><span class="m">${BASE[k].tex}</span></button>`).join('')}</div>
+  <div class="eq" id="eq"></div><div id="lp"></div>
+  <div class="lab"><div class="ctrl"><label for="sa">a</label><input type="range" id="sa" min="-3" max="3" step="0.5" value="1"><output id="oa">1</output></div>
+  <div class="ctrl"><label for="sh">h</label><input type="range" id="sh" min="-4" max="4" step="1" value="0"><output id="oh">0</output></div>
+  <div class="ctrl"><label for="sk">k</label><input type="range" id="sk" min="-4" max="4" step="1" value="0"><output id="ok">0</output></div>
+  <div class="chips"><button class="chip" id="rf">שיקוף ${mm('f(−x)')}</button><button class="chip" id="rs">איפוס</button></div></div>
+  <div class="formula" id="lx" style="font-size:15px"></div>`;
+  const draw=()=>{const B=BASE[base],f=B.f;const g=x=>A*f((refl?-1:1)*(x-H))+K;
+    const u=refl?`−(${inner(H)})`:inner(H);const innerTxt=B.inner(u).replace('(x)','x');
+    const aTxt=A===1?'':A===-1?'−':nn(A)+'·';
+    $('#eq').innerHTML=mm('g(x) = '+aTxt+innerTxt.replace('(x)<','x<')+tail(K));
+    const key=B.key;const pts=key?[[key[0]*(refl?-1:1)+H,A*key[1]+K,'']]:[];
+    $('#lp').innerHTML=plot({fs:[{f,c:'var(--dim)',dash:1,w:1.8},{f:g}],X:[-6,6],Y:[-6,6],pts,vas:base==='1/x'?[H]:[],has:base==='1/x'?[K]:[]});
+    const parts=[];if(H)parts.push(`בפנים ${mm(inner(H))} ⇐ <b>${Math.abs(H)} ${H>0?'ימינה':'שמאלה'}</b>`);if(K)parts.push(`בחוץ ${mm(tail(K).trim())} ⇐ <b>${Math.abs(K)} ${K>0?'למעלה':'למטה'}</b>`);
+    if(A<0)parts.push(`מינוס בחוץ ⇐ <b>היפוך מעל ציר x</b>`);if(Math.abs(A)!==1&&A!==0)parts.push(`כפל ב-${Math.abs(A)} ⇐ <b>${Math.abs(A)>1?'מתיחה':'כיווץ'} אנכית</b>`);if(A===0)parts.push('a = 0 ⇐ הגרף נמחץ לקו ישר!');if(refl)parts.push(`מינוס בפנים ⇐ <b>היפוך מעל ציר y</b>`);
+    if(key)parts.push(`ה${key[2]}: ${mm('(0, 0)')} ⇐ ${mm(`(${nn(key[0]*(refl?-1:1)+H)}, ${nn(A*key[1]+K)})`)}`);if(base==='1/x')parts.push(`אסימפטוטות: ${mm('x = '+nn(H))}, ${mm('y = '+nn(K))}`);
+    $('#lx').innerHTML=parts.length?parts.join('<br>'):'הזיזי סליידר כדי לראות שינוי.';
+    $('#oa').textContent=A;$('#oh').textContent=H;$('#ok').textContent=K;$('#rf').classList.toggle('on',refl)};
+  b.querySelectorAll('#bases .chip').forEach(c=>c.onclick=()=>{base=c.dataset.b;b.querySelectorAll('#bases .chip').forEach(x=>x.classList.toggle('on',x===c));draw()});
+  $('#sa').oninput=e=>{A=+e.target.value;draw()};$('#sh').oninput=e=>{H=+e.target.value;draw()};$('#sk').oninput=e=>{K=+e.target.value;draw()};
+  $('#rf').onclick=()=>{refl=!refl;draw()};$('#rs').onclick=()=>{A=1;H=0;K=0;refl=false;$('#sa').value=1;$('#sh').value=0;$('#sk').value=0;draw()};
+  draw()};
+/* ---- exams ---- */
+function startEx(set,n){cur={mode:'ex',set,n,qs:buildExam(set,n),i:0,res:[]};renderEx()}
+function renderEx(){
+  const q=cur.qs[cur.i];cur.answered=false;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="tryExit()">${IC.x}</button><div class="bar"><i style="width:${cur.i/cur.qs.length*100}%"></i></div><span class="cnt">${exName(cur.set,cur.n)} · ${cur.i+1}/${cur.qs.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';$('#prevBtn').style.visibility='hidden';const nb=$('#nextBtn');nb.disabled=true;const last=cur.i===cur.qs.length-1;nb.textContent=last?'לציון':'הבא';
+  nb.onclick=()=>{sfx.tap();if(last)results();else{cur.i++;renderEx()}};
+  R[q.t](q,$('#box'));window.scrollTo(0,0);
+}
+let exitArm=0;function tryExit(){if(!cur.res.length)return home();const now=Date.now();if(now-exitArm<2500)return home();exitArm=now;const d=document.createElement('div');d.className='fb on bad';d.innerHTML='<span class="h">לחצי שוב על ✕ כדי לצאת. המבחן לא יישמר.</span>';$('#box').appendChild(d);setTimeout(()=>d.remove(),2500)}
+function results(){
+  $('#nav').style.display='none';sfx.win();
+  const n=cur.qs.length,ok=cur.res.filter(r=>r.ok).length,sc=Math.round(ok/n*100),[gw,gc]=gradeOf(sc);
+  const key=exKey(cur.set,cur.n);const prev=S.ex[key];S.ex[key]={best:Math.max(sc,prev?prev.best:0),last:sc,count:(prev?prev.count:0)+1};save();
+  const by={};cur.res.forEach(r=>{const t=r.q.topic;by[t]=by[t]||[0,0];by[t][1]++;if(r.ok)by[t][0]++});
+  const col={g:'var(--ok)',m:'var(--acc)',l:'var(--warm)',b:'var(--bad)'};const chIdx={"שאיפה לאינסוף":0,"נקודות אפס":1,"טרנספורמציות":2,"חפיפה ודמיון":3,"משפטים במשולש":4,"יחסים בדומים":5};
+  const weak=Object.entries(by).filter(([t,[a,c]])=>a/c<.75).map(([t])=>t);
+  const mist=cur.res.filter(r=>!r.ok);
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">${exName(cur.set,cur.n)}<small>תוצאות</small></span></div>
+  <div class="card"><div class="score" style="color:${col[gc]}">${sc}</div><div class="grade">${gw}</div><p class="center" style="color:var(--muted);margin:6px 0 0">${ok} מתוך ${n} נכונות${prev&&sc>prev.best?' · שיא חדש':''}</p>
+  <div class="tb">${Object.entries(by).map(([t,[a,c]])=>`<div class="r"><span>${t}</span><span class="t"><i style="width:${a/c*100}%;background:${a===c?'var(--ok)':a/c>=.6?'var(--warm)':'var(--bad)'}"></i></span><span>${a}/${c}</span></div>`).join('')}</div>
+  ${weak.length?`<p style="margin:0 0 6px"><b>כדאי לחזור על:</b> ${weak.map(t=>`<a href="#" style="color:var(--acc2)" onclick="event.preventDefault();openCh(${chIdx[t]})">${t}</a>`).join(', ')}</p>`:''}
+  <div class="row" style="justify-content:center">${cur.n>=0&&cur.n<NE-1?`<button class="btn small" onclick="startEx('${cur.set}',${cur.n+1})">למבחן ${cur.n+2}</button>`:''}<button class="btn ghost small" onclick="startEx('${cur.set}',${cur.n})">${cur.n<0?'עוד מבחן בהגרלה':'לנסות שוב'}</button><button class="btn ghost small" onclick="home()">לדף הבית</button></div></div>
+  ${mist.length?`<div class="card"><h2>איפה טעית – ולמה</h2>${mist.map(r=>`<div class="mist"><div class="qq">${r.q.q.replace(/<svg[\s\S]*?<\/svg>/g,'')}</div><div class="ww">בחרת: ${r.chosen} · <b style="color:var(--ok)">התשובה: ${r.q.ansTxt}</b></div><div class="ww">${r.q.why}</div></div>`).join('')}</div>`:`<div class="card center"><h2>בלי טעויות</h2><p style="color:var(--muted)">מבחן מושלם.</p></div>`}`;
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>לשון – 12 מבחנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c25;--line:#252a36;--line2:#323848;--text:#eceef3;--muted:#8a92a6;--dim:#5d6578;--acc:#8b7cff;--acc2:#b4a9ff;--ok:#3ddc97;--bad:#ff6b6b;--warm:#f5c451;--sky:#6fc3ff;--pink:#ff8fb1;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+#app{max-width:620px;margin:0 auto;padding:0 18px 120px}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num,.cnt,.kpi b,.score{font-family:Inter,Heebo,sans-serif;font-variant-numeric:tabular-nums}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,13,18,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -18px 18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800}
+.brand small{color:var(--muted);font-weight:500;margin-inline-start:6px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.iconbtn:hover{color:var(--text);border-color:var(--line2)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .35s}
+.cnt{color:var(--muted);font-size:13px;white-space:nowrap}
+.hero{padding:22px 0 8px}
+.eyebrow{color:var(--acc2);font-size:13px;font-weight:700}
+.hero h1{font-size:30px;line-height:1.2;margin:6px 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700}
+.kpi span{color:var(--muted);font-size:13px}
+.sec{color:var(--muted);font-size:13px;font-weight:700;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.tcard:hover{border-color:var(--line2);background:var(--s2)}
+.tcard h3{margin:0;font-size:17px;font-weight:700}
+.tcard small{color:var(--muted);font-size:13px}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);font-family:Inter,Heebo,sans-serif}
+.badge.g{color:var(--ok);border-color:rgba(61,220,151,.45)}
+.badge.m{color:var(--acc2);border-color:rgba(139,124,255,.45)}
+.badge.l{color:var(--warm);border-color:rgba(245,196,81,.45)}
+.badge.b{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.tcard.rand{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
+.tcard.rand .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--warm);flex:none}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;animation:in .25s ease}
+@keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:21px;font-weight:800}
+.kicker{color:var(--acc2);font-size:12.5px;font-weight:700;margin-bottom:6px}
+.q{font-size:17.5px;font-weight:600;line-height:1.55}
+.sent{font-size:21px;line-height:1.6;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.sent b{color:var(--warm);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;text-align:right;transition:.12s;font-size:16px;line-height:1.45}
+.opts.two .opt{text-align:center}
+.opt:hover:not([disabled]){border-color:var(--line2)}
+.opt.sel{border-color:var(--acc);background:rgba(139,124,255,.12)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;display:none;padding:12px 14px;font-size:15.5px;border:1px solid}
+.fb.on{display:block;animation:in .2s}
+.fb.good{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.4)}
+.fb.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.4)}
+.fb .h{font-weight:700}
+.fb.good .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,18,0),var(--bg) 35%);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:620px;width:100%;display:flex;gap:10px}
+.btn{background:var(--acc);color:#0d0b1f;border-radius:12px;padding:14px 18px;font-weight:700;flex:1;transition:.15s}
+.btn:hover{background:var(--acc2)}
+.btn[disabled]{background:var(--s2);color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:var(--s1);color:var(--text);border:1px solid var(--line);flex:0 0 auto}
+.btn.small{padding:10px 14px;flex:0 0 auto;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.sentence{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 12px 12px;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:flex-start}
+.chunk{display:inline-flex;flex-direction:column;align-items:center;gap:6px;font-size:19px;padding:6px 8px 4px;border-radius:9px;border:1px solid var(--line2);background:var(--s2);line-height:1.3}
+.chunk.cur{border-color:var(--acc);box-shadow:0 0 0 3px rgba(139,124,255,.25)}
+.chunk small{font-size:12px;font-weight:700;min-height:14px}
+.chunk.wrong{border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips .opt{padding:10px 16px;text-align:center}
+.score{font-size:64px;font-weight:700;text-align:center;line-height:1;margin:10px 0 4px}
+.grade{text-align:center;font-size:20px;font-weight:800}
+.tb{display:grid;gap:8px;margin:18px 0}
+.tb .r{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:14.5px}
+.tb .r .t{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.tb .r .t i{display:block;height:100%}
+.tb .r span:last-child{text-align:left;color:var(--muted);font-family:Inter,sans-serif}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist .qq{font-weight:600}
+.mist .aa{color:var(--ok);font-size:14.5px}
+.mist .ww{color:var(--muted);font-size:14.5px}
+.k{color:var(--warm);font-weight:700}
+.kc{color:var(--acc2);font-weight:600}
+table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+table.t td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+ul.clean{padding-inline-start:20px;margin:8px 0}
+ul.clean li{margin:6px 0}
+details.acc{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+details.acc summary{font-weight:700;cursor:pointer;font-size:15px}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="in"><button class="btn" id="nextBtn">הבא</button></div></div>
+
+<script>
+/* לשון – 12 מבחני תרגול עם ציון. נושאים: חלקי דיבור, בינוני, צירופים שמניים, תחביר */
+const $=s=>document.querySelector(s);
+const KEY='lashonTests';
+let S={sound:true,tests:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',vol:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 10 4 4M21 10l-4 4"/></svg>',dice:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>'};
+let AC=null;
+function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const bold=s=>s.replace(/\*(.+?)\*/g,'<b>$1</b>');
+const RC={"נושא":"var(--warm)","נשוא":"var(--acc2)","אוגד":"var(--pink)","מ.פ":"var(--ok)","מ.ש":"var(--sky)"};
+const SYN=["נושא","נשוא","אוגד","מ.פ","מ.ש"];
+const POSL=["ש״ע","ש״ת","פועל","שם פועל","תואר הפועל","מילת יחס","מילת חיבור","כינוי גוף"];
+const TYPES=["סמיכות","ש״ע + ש״ת","צירוף יחס","תמורה"];
+
+/* ================= BANKS ================= */
+const POS=[
+["הזמרת שרה *יפה*","תואר הפועל","איך שרה? יפה מתאר את הפעולה ולא משתנה: גם ״הם שרו יפה״."],
+["הזמרת לבשה שמלה *יפה*","ש״ת","איזו שמלה? מתאים לשמלה במין ובמספר."],
+["*הכתיבה* שלה מרגשת","ש״ע","שם פעולה: אפשר ״הכתיבה של...״, ואין לו זמן."],
+["היא אוהבת *לכתוב* שירים","שם פועל","ל + שורש, בלי זמן ובלי גוף."],
+["התקשרתי *אלייך* אתמול","מילת יחס","״אל״ בנטייה (אל + את). מילת יחס נטויה היא עדיין מילת יחס."],
+["*אתמול* נחתנו בלונדון","תואר הפועל","מתי נחתנו? אתמול."],
+["חזרנו מוקדם *כי* היינו עייפות","מילת חיבור","מחברת שני חלקי משפט ומציינת סיבה."],
+["*אנחנו* מחכות להופעה","כינוי גוף","מחליף שם: מי מחכות? אנחנו."],
+["הקהל *הנלהב* צעק","ש״ת","איזה קהל? מתאים לקהל: זכר, יחיד, מיודע."],
+["*הנסיעה* נמשכה שעות","ש״ע","שם פעולה של ״נסע״. אפשר: ״הנסיעה שלנו״."],
+["האולם היה *מלא*","ש״ת","מתאר את האולם. כאן הוא גם הנשוא – אבל חלק הדיבר הוא ש״ת."],
+["*מילאנו* את המזוודות","פועל","יש זמן (עבר) וגוף (אנחנו)."],
+["התיק *שלה* נשאר במלון","מילת יחס","״של״ בנטייה (של + היא)."],
+["היא מרגישה *טוב* היום","תואר הפועל","מרגישה איך? לא ״טובה״ – לא מתאים לנקבה, ולכן זה תואר הפועל."],
+["הוא תלמיד *טוב*","ש״ת","איזה תלמיד? מתאים: זכר, יחיד."],
+["*לטוס* זה קצת מפחיד","שם פועל","ל + שורש, בלי זמן. הוא הנושא כאן, אבל חלק הדיבר נשאר שם פועל."],
+["*השמחה* הייתה גדולה","ש״ע","אפשר ״השמחה שלנו״ – שם של רגש."],
+["*שמחנו* לשמוע את החדשות","פועל","זמן עבר, גוף אנחנו."],
+["ההופעה הייתה מרגשת *מאוד*","תואר הפועל","״מאוד״ מתאר מידה. בבית הספר מסווגים אותו כתואר הפועל."],
+["נפגשנו *ליד* הבמה","מילת יחס","ליד + שם."],
+["נסענו ללונדון *אבל* לא ראינו את הארמון","מילת חיבור","מחברת שני חלקים ומציינת ניגוד."],
+["*הלימודים* נגמרו מוקדם","ש״ע","שם עצם ברבים. אפשר: ״הלימודים שלנו״."],
+["התאומות *תמיד* מתווכחות","תואר הפועל","מתי? תמיד."],
+["הן *רצו* לנסוע להופעה","פועל","רצו מ״רצה״ – זמן עבר, גוף הן."]];
+const BIN=[
+["*המנהלת* קראה לנו למשרד","ש״ע","מי קראה? בעלת תפקיד – עומדת במקום שם עצם."],
+["היא *מנהלת* את הצוות כבר שנתיים","פועל","יש משלים (את הצוות), ואפשר: ניהלה."],
+["הנוסעים *הממתינים* התעצבנו","ש״ת","איזה נוסעים? = הנוסעים שממתינים."],
+["המים בסיר *רותחים*","פועל","מה המים עושים? אפשר: רתחו."],
+["אל תיגעי במים *הרותחים*","ש״ת","איזה מים? בא אחרי שם מיודע ומתאים לו."],
+["*המבקרים* שיבחו את האלבום","ש״ע","מי שיבחו? בעלי תפקיד."],
+["הזמרת *מופיעה* הערב בלונדון","פועל","מה היא עושה הערב? אפשר: הופיעה."],
+["הזמרת *המופיעה* הערב היא סיאנה","ש״ת","איזו זמרת? = הזמרת שמופיעה."],
+["השיר *מרגש* אותי בכל פעם","פועל","יש משלים (אותי), ואפשר: ריגש אותי."],
+["שיר *מרגש* התנגן ברדיו","ש״ת","איזה שיר? מתאר את השיר."],
+["*הנהג* עצר בפתאומיות","ש״ע","מקצוע: מי עצר?"],
+["הוא *נוהג* בזהירות רבה","פועל","מה הוא עושה? אפשר: נהג."],
+["המכונית *החונה* חסמה את הכניסה","ש״ת","איזו מכונית? = שחונה."],
+["החלון *השבור* תוקן סוף סוף","ש״ת","בינוני פעול (שבור) – איזה חלון?"],
+["*המוזמנים* הגיעו לחתונה","ש״ע","מי הגיעו? האנשים שהוזמנו – במקום שם עצם."],
+["הילדה *המתלבשת* לאט איחרה","ש״ת","איזו ילדה? = הילדה שמתלבשת."],
+["הילדה *מתלבשת* לאט","פועל","מה הילדה עושה? אפשר: התלבשה."],
+["*המתנדבים* עזרו לכל הנוסעים","ש״ע","מי עזרו? אנשים בתפקיד."],
+["התלמידים *לומדים* למבחן בלשון","פועל","מה הם עושים? אפשר: למדו."],
+["קראתי ספר *מעניין* בטיסה","ש״ת","איזה ספר?"],
+["*השומרת* בכניסה ביקשה כרטיס","ש״ע","מי ביקשה? בעלת תפקיד."],
+["היא *שומרת* על אחותה הקטנה","פועל","מה היא עושה? אפשר: שמרה."],
+["הקהל *המריע* לא הפסיק לשיר","ש״ת","איזה קהל? = הקהל שמריע."],
+["*המנצחת* בתחרות קיבלה פרס","ש״ע","מי קיבלה? מי שניצחה – במקום שם עצם."]];
+const NP=[
+{q:"מה סוג הצירוף?",s:"עוגת שוקולד",a:"סמיכות",why:"עוגה ← עוגַת: הנסמך השתנה."},
+{q:"מה סוג הצירוף?",s:"דנה, המורה שלנו",a:"תמורה",why:"שני שמות לאותה אישה."},
+{q:"המירי לסמיכות דבוקה:",s:"החדר של המורים",opts:["חדר המורים","החדר המורים","חדרי המורים","חדר של המורים"],a:"חדר המורים",why:"מורידים ״של״, וה׳ הידיעה עוברת לסומך."},
+{q:"מה סוג הצירוף?",s:"כרטיס לאוטובוס",a:"צירוף יחס",why:"שם + ל + שם."},
+{q:"מה סוג הצירוף?",s:"הטיסה הארוכה",a:"ש״ע + ש״ת",why:"ארוכה מתאימה לטיסה במין, מספר ויידוע."},
+{q:"״מורת הכיתה החדשה״ – מי חדשה?",opts:["המורה","הכיתה","הצירוף דו-משמעי – אי אפשר לדעת"],a:"הצירוף דו-משמעי – אי אפשר לדעת",why:"גם מורה וגם כיתה בנקבה יחיד, ולכן ״החדשה״ מתאימה לשתיהן."},
+{q:"מה סוג הצירוף?",s:"שירי האהבה",a:"סמיכות",why:"שירים ← שירֵי, וה׳ אצל הסומך."},
+{q:"המירי לסמיכות דבוקה:",s:"הספרים של הילדים",opts:["ספרי הילדים","הספרים הילדים","ספרים הילדים","ספר הילדים"],a:"ספרי הילדים",why:"ספרים ← ספרֵי, וה׳ עוברת לסומך."},
+{q:"מה סוג הצירוף?",s:"לונדון, בירת אנגליה",a:"תמורה",why:"״בירת אנגליה״ הוא שם נוסף ללונדון."},
+{q:"מה סוג הצירוף?",s:"ספר על ציפורים",a:"צירוף יחס",why:"שם + על + שם."},
+{q:"״ספרי הילדה החדשה״ – מה חדש?",opts:["הספרים","הילדה","שניהם"],a:"הילדה",why:"״החדשה״ בנקבה יחיד – מתאימה רק לילדה. ספרים חדשים: ״ספרי הילדה החדשים״."},
+{q:"מה סוג הצירוף?",s:"הזמרת הבריטית",a:"ש״ע + ש״ת",why:"בריטית מתארת את הזמרת ומתאימה לה."},
+{q:"המירי לסמיכות דבוקה:",s:"השמלה של הכלה",opts:["שמלת הכלה","השמלת הכלה","שמלה הכלה","שמלות הכלה"],a:"שמלת הכלה",why:"שמלה ← שמלַת."},
+{q:"מה סוג הצירוף?",s:"בגדי חורף",a:"סמיכות",why:"בגדים ← בגדֵי."},
+{q:"מה סוג הצירוף?",s:"אחותי התאומה, רוני",a:"תמורה",why:"רוני ו״אחותי התאומה״ הם אותו אדם."},
+{q:"המירי לסמיכות פרודה:",s:"שירי הזמרת",opts:["השירים של הזמרת","שירים של הזמרת","השירי של הזמרת","השיר של הזמרת"],a:"השירים של הזמרת",why:"שירי ← השירים, ומוסיפים ״של״."},
+{q:"מה סוג הצירוף?",s:"מכונת כביסה",a:"סמיכות",why:"מכונה ← מכונַת."},
+{q:"מה סוג הצירוף?",s:"מתנה בשביל סבתא",a:"צירוף יחס",why:"בשביל היא מילת יחס."},
+{q:"איך נראה הצירוף ״שנה + לימודים״ בסמיכות?",opts:["שנת לימודים","שנה לימודים","השנה לימודים","שנות הלימודים שלי"],a:"שנת לימודים",why:"שנה ← שנַת."},
+{q:"מה סוג הצירוף?",s:"המבחן הקשה",a:"ש״ע + ש״ת",why:"קשה מתאר את המבחן."},
+{q:"המירי לסמיכות דבוקה:",s:"העיניים של התינוק",opts:["עיני התינוק","העיניים התינוק","עיניים התינוק","עין התינוק"],a:"עיני התינוק",why:"עיניים ← עינֵי (זוגי משתנה כמו רבים)."},
+{q:"באיזה צירוף הנסמך <u>לא</u> השתנה?",opts:["שולחנות העץ","ילדי השכונה","מכונת כביסה","שנת לימודים"],a:"שולחנות העץ",why:"רבים בסיומת ־ות לא משתנים בסמיכות: שולחנות ← שולחנות."},
+{q:"מה סוג הצירוף?",s:"המלך צ׳רלס",a:"תמורה",why:"שני שמות לאותו אדם."},
+{q:"המירי לסמיכות פרודה:",s:"דלת הבית",opts:["הדלת של הבית","דלת של הבית","הדלת של בית","הדלתות של הבית"],a:"הדלת של הבית",why:"ה׳ הידיעה חוזרת לשני השמות, ומוסיפים ״של״."}];
+const ROLE=[
+["בערב הגיעו לאולם *אלפי מעריצים*","נושא","מי הגיעו? הנושא בא אחרי הנשוא."],
+["*את השיר* כתבה סיאנה בגיל צעיר","מ.פ","כתבה את מה? ״את״ לעולם לא פותחת נושא."],
+["דני *הוא* תלמיד מצטיין","אוגד","יש נושא (דני), ו״הוא״ רק מחבר – אפשר להוריד."],
+["*הוא* תלמיד מצטיין","נושא","אין נושא אחר: מי תלמיד מצטיין? הוא."],
+["*היה* שם קהל עצום","נשוא","״היה״ במובן קיום – כמו ״יש״ בעבר."],
+["הטיול *היה* מעולה","אוגד","מחבר בין הטיול לנשוא השמני ״מעולה״."],
+["המכתב *לאחותה* נעלם","מ.ש","איזה מכתב? נצמד לשם."],
+["מיכל כתבה מכתב *לאחותה*","מ.פ","כתבה למי? נצמד לפועל."],
+["*נהדר* היה הטיול ללונדון","נשוא","מה נאמר על הטיול? נהדר – הנשוא הוקדם."],
+["נהדר היה *הטיול* ללונדון","נושא","על מה מדברים? על הטיול."],
+["הספר *על השולחן*","נשוא","משפט שמני: מה נאמר על הספר? איפה הוא."],
+["הספר *על השולחן* שייך לי","מ.ש","איזה ספר? כאן הנשוא הוא ״שייך״."],
+["בלונדון *יש* מוזיאונים רבים","נשוא","״יש״ הוא תמיד נשוא."],
+["בלונדון יש *מוזיאונים* רבים","נושא","מה יש? מוזיאונים – הנושא של ״יש״."],
+["התאומות *אינן* עייפות","אוגד","אוגד שלילה."],
+["*אין* לי זמן היום","נשוא","״אין״ = שלילת קיום, ההפך מ״יש״."],
+["הנסיעה *ברכבת* הייתה ארוכה","מ.ש","איזו נסיעה?"],
+["הן נסעו *ברכבת* ללונדון","מ.פ","נסעו במה? נצמד לפועל."],
+["לונדון *היא* עיר ענקית","אוגד","הנושא לונדון; ״היא״ מחבר."],
+["*בערב* הגיעו לאולם אלפי מעריצים","מ.פ","מתי הגיעו?"],
+["השמש *הזורחת* חיממה את העיר","מ.ש","איזו שמש? הנשוא הוא ״חיממה״."],
+["השמש *זורחת* מעל לונדון","נשוא","מה השמש עושה?"],
+["את השיר כתבה *סיאנה* בגיל צעיר","נושא","מי כתבה? הנושא אחרי הנשוא."],
+["בערב *הגיעו* לאולם אלפי מעריצים","נשוא","הפועל עם הזמן."]];
+const TYPE=[
+["השירים של סיאנה עצובים","משפט שמני","הנשוא ״עצובים״ הוא ש״ת."],
+["הדלת נסגרה ברעש","משפט פועלי","נסגרה – פועל בעבר."],
+["נהדר היה הטיול","משפט שמני","הנשוא ״נהדר״; ״היה״ הוא אוגד."],
+["המבחן נדחה בשבוע","משפט פועלי","נדחה – פועל."],
+["הדלת סגורה","משפט שמני","״סגורה״ מתארת מצב – ש״ת."],
+["יש לנו מבחן מחר","משפט שמני","הנשוא ״יש״ אינו פועל."],
+["המים רותחים","משפט פועלי","״רותחים״ כאן פועל (אפשר: רתחו) – נשוא פועלי."],
+["אבא של דנה רופא","משפט שמני","הנשוא ״רופא״ הוא ש״ע."],
+["התלמידים מתכוננים למבחן","משפט פועלי","מתכוננים – פועל בהווה."],
+["אין חלב במקרר","משפט שמני","״אין״ – נשוא שאינו פועל."],
+["היא הייתה מורה לאנגלית","משפט שמני","הנשוא ״מורה״; ״הייתה״ הוא אוגד."],
+["הן חזרו מלונדון מאושרות","משפט פועלי","חזרו – פועל."]];
+const TAG=[
+[["בערב","מ.פ"],["הגיעו","נשוא"],["לאולם","מ.פ"],["אלפי מעריצים נרגשים","נושא"]],
+[["נהדר","נשוא"],["היה","אוגד"],["הטיול ללונדון","נושא"]],
+[["את השיר הזה","מ.פ"],["כתבה","נשוא"],["סיאנה","נושא"],["בגיל שש עשרה","מ.פ"]],
+[["בלונדון","מ.פ"],["יש","נשוא"],["מוזיאונים רבים","נושא"]],
+[["התאומות","נושא"],["אינן","אוגד"],["עייפות","נשוא"]],
+[["מחר","מ.פ"],["יטוסו","נשוא"],["רוני ומיכל","נושא"],["ללונדון","מ.פ"]],
+[["המורה לאנגלית","נושא"],["הייתה","אוגד"],["מרוצה","נשוא"]],
+[["לסבתא","מ.פ"],["שלחו","נשוא"],["התאומות","נושא"],["גלויה מלונדון","מ.פ"]],
+[["אין","נשוא"],["לנו","מ.פ"],["זמן","נושא"]],
+[["הכרטיסים להופעה","נושא"],["נמכרו","נשוא"],["תוך דקות","מ.פ"]],
+[["דני","נושא"],["הוא","אוגד"],["התלמיד הכי טוב בכיתה","נשוא"]],
+[["בזמן ההופעה","מ.פ"],["צילמה","נשוא"],["רוני","נושא"],["את הבמה","מ.פ"]]];
+
+/* build question objects */
+function mk(topic,o){return Object.assign({topic},o)}
+function qPOS(x){return mk("חלקי דיבור",{t:"mcq",q:"מה חלק הדיבר של המילה המודגשת?",s:x[0],a:x[1],opts:shuffle([x[1],...shuffle(POSL.filter(l=>l!==x[1])).slice(0,3)]),why:x[2]})}
+function qBIN(x){return mk("בינוני",{t:"mcq",two:true,q:"מה תפקיד הבינוני המודגש?",s:x[0],a:x[1],opts:["פועל","ש״ע","ש״ת"],why:x[2]})}
+function qNP(x){return mk("צירופים שמניים",{t:"mcq",q:x.q,s:x.s,a:x.a,opts:x.opts?shuffle(x.opts):TYPES,two:!x.opts,why:x.why})}
+function qROLE(x){return mk("תחביר",{t:"mcq",q:"מה התפקיד התחבירי של המודגש?",s:x[0],a:x[1],opts:SYN,why:x[2]})}
+function qTYPE(x){return mk("תחביר",{t:"mcq",two:true,q:"מה סוג המשפט?",s:x[0],a:x[1],opts:["משפט פועלי","משפט שמני"],why:x[2]})}
+function qTAG(x){return mk("תחביר",{t:"tag",q:"נתחי את המשפט: מה התפקיד של כל חלק?",parts:x})}
+const NT=12;
+function buildTest(n){
+  if(n<0){const all=[...POS.map(qPOS),...BIN.map(qBIN),...NP.map(qNP),...ROLE.map(qROLE),...TYPE.map(qTYPE),...TAG.map(qTAG)];return shuffle(all).slice(0,10)}
+  const i=n;return [qPOS(POS[2*i]),qBIN(BIN[2*i]),qROLE(ROLE[2*i]),qNP(NP[2*i]),qTYPE(TYPE[i]),qPOS(POS[2*i+1]),qBIN(BIN[2*i+1]),qROLE(ROLE[2*i+1]),qNP(NP[2*i+1]),qTAG(TAG[i])];
+}
+
+/* ================= ENGINE ================= */
+const app=$('#app');let cur=null;
+function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
+function home(){
+  cur=null;$('#nav').style.display='none';
+  const T=S.tests,done=Object.keys(T).filter(k=>k!=='r');const avg=done.length?Math.round(done.reduce((a,k)=>a+T[k].last,0)/done.length):0;const best=done.length?Math.max(...done.map(k=>T[k].best)):0;
+  let h=`<div class="top"><span class="brand">לשון<small>מבחני תרגול</small></span><button class="iconbtn" style="margin-inline-start:auto" title="צליל" onclick="S.sound=!S.sound;save();home()">${S.sound?IC.vol:IC.mute}</button></div>
+  <div class="hero"><div class="eyebrow">היי, בואו נתחיל</div><h1>12 מבחנים ברמת בגרות</h1><p>בכל מבחן 10 שאלות מכל הנושאים: חלקי דיבור, בינוני, צירופים שמניים ותחביר. עונים פעם אחת, רואים הסבר, ובסוף מקבלים ציון.</p>
+  <div class="kpis"><div class="kpi"><b>${done.length}/${NT}</b><span>מבחנים שנעשו</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div><div class="kpi"><b>${done.length?best:'–'}</b><span>הציון הכי גבוה</span></div></div></div>
+  <div class="sec">המבחנים</div><div class="grid">`;
+  for(let n=0;n<NT;n++){const r=T[n];const g=r?gradeOf(r.best)[1]:'';h+=`<button class="tcard" onclick="startTest(${n})"><h3>מבחן ${n+1}</h3><small>${r?`ניסיונות: ${r.count} · אחרון: ${r.last}`:'עוד לא נעשה'}</small><span class="badge ${g}">${r?'שיא '+r.best:'10 שאלות'}</span></button>`}
+  const rr=T.r;
+  h+=`<button class="tcard rand" onclick="startTest(-1)"><span class="ic">${IC.dice}</span><span style="flex:1"><h3>מבחן אקראי</h3><small>10 שאלות בהגרלה מכל המאגר${rr?' · שיא '+rr.best:''}</small></span></button></div>
+  <div class="sec">חזרה מהירה לפני מבחן</div>
+  <details class="acc"><summary>חלקי דיבור</summary><ul class="clean"><li><b>פועל:</b> אפשר להעביר לעבר/עתיד (כתבה ← תכתוב).</li><li><b>ש״ת:</b> מתאים לשם עצם במין, מספר ויידוע; אפשר להוסיף ״מאוד״.</li><li><b>ש״ע:</b> אפשר להוסיף ״של...״ או לספור.</li><li><b>שם פועל:</b> ל + שורש, בלי זמן.</li><li><b>תואר הפועל:</b> איך? מתי? איפה? ולא מתאים במין (״היא מרגישה טוב״).</li><li><b>מילת יחס נטויה</b> היא עדיין מילת יחס: שלה, אלייך, איתנו.</li></ul></details>
+  <details class="acc"><summary>צורת הבינוני</summary><ul class="clean"><li>אחרי שם עצם ומתאר אותו (״ה... ש...״) → <b>ש״ת</b>: הנוסעים הממתינים.</li><li>אפשר להעביר לעבר בלי לשנות → <b>פועל</b>: המים רותחים ← רתחו.</li><li>מקצוע, תפקיד, ״מי ש...״ → <b>ש״ע</b>: הנהג, המוזמנים.</li><li>משלים כמו ״אותי״ או ״את...״ → סימן לפועל.</li></ul></details>
+  <details class="acc"><summary>צירופים שמניים</summary><ul class="clean"><li><b>סמיכות:</b> המילה הראשונה משתנה (עוגה ← עוגת), וה׳ עוברת לשנייה.</li><li><b>ש״ע + ש״ת:</b> התואר מתאים לשם.</li><li><b>צירוף יחס:</b> שם + מילת יחס + שם.</li><li><b>תמורה:</b> שני שמות לאותו דבר (לונדון, בירת אנגליה).</li><li>סמיכות פרודה = עם ״של״: הספרים של הילדים.</li></ul></details>
+  <details class="acc"><summary>תחביר</summary><ul class="clean"><li>מתחילים מה<b>נשוא</b>. פועל → משפט פועלי. אין פועל → משפט שמני.</li><li><b>נושא:</b> מי/מה + נשוא? לא תמיד ראשון, ולעולם לא מתחיל ב״את״ או במילת יחס.</li><li><b>אוגד:</b> הוא/היא, היה, אינו – מחבר נושא לנשוא שמני. אם אין נושא אחר, ״הוא״ = נושא.</li><li><b>יש / אין</b> (קיום) ו״היה״ במובן קיום = נשוא.</li><li><b>מ.פ</b> נצמד לפועל (את מה? למי? מתי?). <b>מ.ש</b> נצמד לשם (איזה? של מי?).</li></ul></details>
+  <p class="foot">בהצלחה במבחן</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function startTest(n){cur={n,qs:buildTest(n),i:0,res:[]};render()}
+function render(){
+  const q=cur.qs[cur.i];cur.answered=false;
+  const title=cur.n<0?'מבחן אקראי':'מבחן '+(cur.n+1);
+  app.innerHTML=`<div class="top"><button class="iconbtn" title="יציאה" onclick="if(cur.i===0||confirmExit())home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/cur.qs.length*100}%"></i></div><span class="cnt">${title} · ${cur.i+1}/${cur.qs.length}</span></div><div class="card" id="box"></div>`;
+  R[q.t](q,$('#box'));
+  $('#nav').style.display='flex';const nb=$('#nextBtn');nb.disabled=true;
+  const last=cur.i===cur.qs.length-1;nb.textContent=last?'לציון':'הבא';
+  nb.onclick=()=>{sfx.tap();if(last)results();else{cur.i++;render()}};
+  window.scrollTo(0,0);
+}
+let exitArm=0;function confirmExit(){const now=Date.now();if(now-exitArm<2500)return true;exitArm=now;const f=$('#fb');const box=$('#box');const d=document.createElement('div');d.className='fb on bad';d.innerHTML='<span class="h">לחצי שוב על ✕ כדי לצאת. המבחן לא יישמר.</span>';box.appendChild(d);setTimeout(()=>d.remove(),2500);return false}
+function record(q,ok,shown){cur.res[cur.i]={ok,q,shown};cur.answered=true;$('#nextBtn').disabled=false;ok?sfx.ok():sfx.bad()}
+function fb(ok,html){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html}
+const R={};
+R.mcq=(q,b)=>{
+  b.innerHTML=`<div class="kicker">${q.topic}</div><div class="q">${q.q}</div>${q.s?`<div class="sent">${bold(q.s)}</div>`:''}<div class="opts ${q.two?'two':''}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+  const os=b.querySelectorAll('.opt');
+  os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const ok=q.opts[+o.dataset.k]===q.a;
+    os.forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.k]===q.a)x.classList.add('good')});
+    if(!ok)o.classList.add('bad');
+    record(q,ok);
+    fb(ok,`<span class="h">${ok?'נכון':'לא נכון – התשובה: '+q.a}</span><div style="margin-top:4px">${q.why}</div>`)})};
+R.tag=(q,b)=>{
+  let pos=0,wrong=0;const marks=[];
+  const draw=()=>{const fin=pos>=q.parts.length;
+    b.innerHTML=`<div class="kicker">${q.topic}</div><div class="q">${q.q}</div><div class="sentence">${q.parts.map((p,k)=>`<span class="chunk ${!fin&&k===pos?'cur':''} ${marks[k]===false?'wrong':''}">${p[0]}<small style="color:${k<pos?(marks[k]?RC[p[1]]:'var(--bad)'):'inherit'}">${k<pos?p[1]:''}</small></span>`).join('')}</div>`+
+    (fin?'':`<div class="q" style="font-size:15.5px;color:var(--muted);margin-top:12px">מה התפקיד של <b style="color:var(--text)">${q.parts[pos][0]}</b>?</div><div class="chips">${SYN.map(r=>`<button class="opt" data-r="${r}">${r}</button>`).join('')}</div>`)+`<div class="fb" id="fb"></div>`;
+    b.querySelectorAll('.chips .opt').forEach(o=>o.onclick=()=>{const ok=o.dataset.r===q.parts[pos][1];marks[pos]=ok;if(!ok){wrong++;sfx.bad()}else sfx.tap();pos++;draw();
+      if(pos>=q.parts.length){const all=wrong===0;record(q,all);fb(all,`<span class="h">${all?'נכון – כל החלקים':'היו '+wrong+' טעויות בניתוח'}</span><div style="margin-top:4px">התשובה המלאה: ${q.parts.map(p=>`${p[0]} = <b style="color:${RC[p[1]]}">${p[1]}</b>`).join(' · ')}</div>`)}})};
+  draw()};
+function results(){
+  $('#nav').style.display='none';sfx.win();
+  const n=cur.qs.length,ok=cur.res.filter(r=>r&&r.ok).length,sc=Math.round(ok/n*100),[gw,gc]=gradeOf(sc);
+  const key=cur.n<0?'r':cur.n;const prev=S.tests[key];S.tests[key]={best:Math.max(sc,prev?prev.best:0),last:sc,count:(prev?prev.count:0)+1};save();
+  const topics={};cur.res.forEach(r=>{const t=r.q.topic;topics[t]=topics[t]||[0,0];topics[t][1]++;if(r.ok)topics[t][0]++});
+  const col={g:'var(--ok)',m:'var(--acc)',l:'var(--warm)',b:'var(--bad)'};
+  const mist=cur.res.filter(r=>!r.ok);
+  const nextBtn=cur.n>=0&&cur.n<NT-1?`<button class="btn small" onclick="startTest(${cur.n+1})">למבחן ${cur.n+2}</button>`:'';
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">${cur.n<0?'מבחן אקראי':'מבחן '+(cur.n+1)}<small>תוצאות</small></span></div>
+  <div class="card"><div class="score" style="color:${col[gc]}">${sc}</div><div class="grade">${gw}</div><p class="center" style="color:var(--muted);margin:6px 0 0">${ok} מתוך ${n} נכונות${prev&&sc>prev.best?' · שיא חדש במבחן הזה':''}</p>
+  <div class="tb">${Object.entries(topics).map(([t,[a,c]])=>`<div class="r"><span>${t}</span><span class="t"><i style="width:${a/c*100}%;background:${a===c?'var(--ok)':a/c>=.5?'var(--warm)':'var(--bad)'}"></i></span><span>${a}/${c}</span></div>`).join('')}</div>
+  <div class="row" style="justify-content:center">${nextBtn}<button class="btn ghost small" onclick="startTest(${cur.n})">${cur.n<0?'מבחן אקראי חדש':'לנסות שוב'}</button><button class="btn ghost small" onclick="home()">לכל המבחנים</button></div></div>
+  ${mist.length?`<div class="card"><h2>מה לחזור עליו</h2>${mist.map(r=>{const q=r.q;return `<div class="mist"><div class="qq">${q.t==='tag'?q.parts.map(p=>p[0]).join(' '):q.q+(q.s?' – '+bold(q.s):'')}</div><div class="aa">${q.t==='tag'?q.parts.map(p=>`${p[0]} = ${p[1]}`).join(' · '):'התשובה: '+q.a}</div>${q.why?`<div class="ww">${q.why}</div>`:''}</div>`}).join('')}</div>`:`<div class="card center"><h2>אין טעויות</h2><p style="color:var(--muted)">מבחן נקי. לעבור למבחן הבא.</p></div>`}`;
+  window.scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
