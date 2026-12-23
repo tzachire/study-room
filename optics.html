@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>אופטיקה גאומטרית – פיזיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c25;--line:#252a36;--line2:#323848;--text:#eceef3;--muted:#8a92a6;--dim:#5d6578;--acc:#4fc3f7;--acc2:#8fdcff;--ok:#3ddc97;--bad:#ff6b6b;--warm:#f5c451;--sky:#6fc3ff;--vio:#a796ff;--grid:#1a1e28;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+#app{max-width:660px;margin:0 auto;padding:0 18px 120px}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Inter,Heebo,sans-serif;font-weight:600;white-space:nowrap}
+.m sup{font-size:.7em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:Inter,sans-serif;font-weight:600;margin:0 2px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.eqline{direction:ltr;text-align:center;font-size:19px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,13,18,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -18px 18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800}.brand small{color:var(--muted);font-weight:500;margin-inline-start:6px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{color:var(--muted);font-size:13px;white-space:nowrap}
+.hero{padding:22px 0 8px}
+.eyebrow{color:var(--acc2);font-size:13px;font-weight:700}
+.hero h1{font-size:31px;line-height:1.15;margin:6px 0 8px;font-weight:900;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700;font-family:Inter,Heebo,sans-serif}.kpi span{color:var(--muted);font-size:13px}
+.sec{color:var(--muted);font-size:13px;font-weight:700;margin:26px 0 10px}
+.mcard{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;transition:.15s}
+.mcard:hover{border-color:var(--line2);background:var(--s2)}
+.mcard .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--s2);border:1px solid var(--line);font-size:22px}
+.mcard h3{margin:0;font-size:16.5px;font-weight:700}
+.mcard small{color:var(--muted);display:block;line-height:1.4;font-size:14px}
+.mcard .pb{height:3px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
+.mcard .pb i{display:block;height:100%;background:var(--acc)}
+.mcard.done .pb i{background:var(--ok)}
+.mcard .st{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mcard.done .st{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.tcard:hover{border-color:var(--line2);background:var(--s2)}
+.tcard h3{margin:0;font-size:17px;font-weight:700}.tcard small{color:var(--muted);font-size:13px}
+.tcard.wide{grid-column:1/-1}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);font-family:Inter,Heebo,sans-serif}
+.badge.g{color:var(--ok);border-color:rgba(61,220,151,.45)}.badge.m{color:var(--acc2);border-color:rgba(79,195,247,.45)}.badge.l{color:var(--warm);border-color:rgba(245,196,81,.45)}.badge.b{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;animation:in .25s ease}
+@keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:21px;font-weight:900;text-wrap:balance}
+.card p{margin:8px 0}
+.kicker{color:var(--acc2);font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.kicker .pts{color:var(--dim);font-family:Inter,sans-serif}
+.q{font-size:17px;font-weight:600;line-height:1.6}
+.hint{color:var(--muted);font-size:14.5px;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:right;transition:.12s;font-size:16px;line-height:1.45}
+.opts.two .opt{text-align:center}
+.opt:hover:not([disabled]){border-color:var(--line2)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt.gopt{padding:6px}.opt.gopt svg{width:100%;height:auto;display:block}
+.opt.gopt .gl{display:block;text-align:center;font-weight:700;color:var(--muted);font-size:13px}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;display:none;padding:12px 14px;font-size:15.5px;border:1px solid}
+.fb.on{display:block;animation:in .2s}
+.fb.good{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.4)}
+.fb.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.4)}
+.fb .h{font-weight:700}.fb.good .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,18,0),var(--bg) 35%);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:660px;width:100%;display:flex;gap:10px}
+.btn{background:var(--acc);color:#04202c;border-radius:12px;padding:14px 18px;font-weight:700;flex:1;transition:.15s}
+.btn:hover{background:var(--acc2)}
+.btn[disabled]{background:var(--s2);color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:var(--s1);color:var(--text);border:1px solid var(--line);flex:0 0 auto}
+.btn.small{padding:10px 14px;flex:0 0 auto;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+input.fill{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:12px 14px;font-size:18px;font-family:Inter,sans-serif;margin-top:12px;direction:ltr;text-align:center}
+input.fill:focus{outline:none;border-color:var(--acc)}
+.fig{width:100%;max-width:420px;height:auto;display:block;margin:10px auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.k{color:var(--warm);font-weight:700}.kc{color:var(--acc2);font-weight:700}.kg{color:var(--ok);font-weight:700}.kb{color:var(--sky);font-weight:700}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.iron{border:1px solid rgba(245,196,81,.5);background:rgba(245,196,81,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+.trap{border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+.trap b:first-child{color:var(--bad)}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:right}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+table.t tr:last-child td{border-bottom:0}
+ol.clean,ul.clean{padding-inline-start:20px;margin:8px 0}ol.clean li,ul.clean li{margin:7px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--bg);animation:in .25s}
+.step .sn{color:var(--acc2);font-weight:800;font-size:13px}
+.slot{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px dashed var(--line2);border-radius:11px;padding:9px 12px;margin:6px 0;min-height:44px;font-size:15px}
+.slot .n{color:var(--dim);font-weight:700;font-size:13px;width:16px;flex:none;padding-top:2px}
+.score{font-size:64px;font-weight:800;text-align:center;line-height:1;margin:10px 0 4px;font-family:Inter,sans-serif}
+.grade{text-align:center;font-size:20px;font-weight:800}
+.tb{display:grid;gap:8px;margin:18px 0}
+.tb .r{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:14.5px}
+.tb .r .t{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.tb .r .t i{display:block;height:100%}
+.tb .r span:last-child{text-align:left;color:var(--muted);font-family:Inter,sans-serif}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist .qq{font-weight:600}.mist .ww{color:var(--muted);font-size:14.5px;margin-top:3px}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.life{border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.06);border-radius:12px;padding:12px 14px;margin:10px 0}.life b:first-child{color:var(--ok)}
+.eqline{font-family:Inter,Heebo,sans-serif;font-weight:600;overflow-y:hidden;padding:2px 0}
+.sim{margin-top:12px}
+.sl{display:block;margin:12px 0 4px;font-size:15px}.sl span{color:var(--muted)}.sl b{color:var(--text);font-family:Inter,Heebo,sans-serif}
+.sl input{width:100%;height:32px;accent-color:var(--acc);direction:ltr;display:block}
+.seg{display:flex;gap:6px;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:9px 4px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:600}.seg button.on{background:var(--s2);color:var(--text);box-shadow:0 0 0 1px var(--line2)}
+.sel{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kv span{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}.kv b{font-size:15.5px;line-height:1.35;display:block;margin-top:2px}
+.scr{height:150px;border-radius:12px;background:#1a1d26;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-top:10px}
+.srt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}.srt>span{font-weight:600}
+.srt>div{display:flex;gap:6px;flex:none}.srt button{border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:14px;background:var(--s2)}
+.srt button.g{border-color:var(--ok);color:var(--ok)}.srt button.b{border-color:var(--bad);color:var(--bad);opacity:.6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt.sel{border-color:var(--acc);background:rgba(79,195,247,.12);padding:12px 14px;font-size:16px}
+.fw{display:flex;align-items:center;gap:10px;margin-top:12px}.fw input.fill{margin:0;flex:1;min-width:0}.fw span{color:var(--muted);font-weight:600}
+.calc{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}.calc summary{cursor:pointer;color:var(--acc2);font-weight:600}
+.cg{display:flex;gap:8px;align-items:center;margin-top:10px;direction:ltr}.cg input{width:84px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:9px;font-size:16px;font-family:Inter;text-align:center}
+.cg button{border:1px solid var(--line2);border-radius:10px;padding:8px 12px;background:var(--s2);font-family:Inter;font-weight:600}.cg b{flex:1;text-align:center}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.ck input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:4px}
+.scope summary{cursor:pointer}.scope{padding:14px 18px;margin-top:16px;font-size:15px}
+.tb .r{grid-template-columns:138px 1fr 40px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="in"><button class="btn ghost" id="prevBtn">→</button><button class="btn" id="nextBtn">הבא</button></div></div>
+<script>
+/* אופטיקה גאומטרית – אור וצל, החזרה, שבירה, עדשה מרכזת */
+const $=s=>document.querySelector(s);
+const KEY='opticsLab';
+let S={sound:true,prog:{},done:{},ex:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleR(a,r){a=a.slice();r=r||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const mm=s=>`<span class="m">${s}</span>`;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=s=>`<div class="eqline">${s}</div>`;
+const RD=Math.PI/180,sin=d=>Math.sin(d*RD),asin=x=>Math.asin(x)/RD;
+const rnd=(x,n=1)=>+x.toFixed(n);
+const com=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+/* ---------- SVG helpers ---------- */
+const K={in:'#ffd166',out:'#ff8fa3',refr:'#4fd1ff',norm:'#8a92a6',txt:'#eceef3',mut:'#8a92a6',ok:'#3ddc97',obj:'#ffb703',img:'#a796ff',mir:'#9fb3c8',bad:'#ff6b6b'};
+const f1=x=>Math.round(x*10)/10;
+const L=(x1,y1,x2,y2,c,w,d)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c||K.norm}" stroke-width="${w||1.6}"${d?` stroke-dasharray="${d===1?'4 4':d}"`:''} stroke-linecap="round"/>`;
+const T=(x,y,s,c,z,a)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c||K.txt}" font-size="${z||12}" text-anchor="${a||'middle'}" font-family="Heebo,Inter,sans-serif" font-weight="600">${s}</text>`;
+const D=(x,y,c,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||4}" fill="${c||K.in}"/>`;
+const RC=(x,y,w,h,c,st,rx)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}" ${st?`stroke="${st}"`:''} rx="${rx||0}"/>`;
+const PG=(p,c,st)=>`<polygon points="${p.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${c}" ${st?`stroke="${st}" stroke-width="1.5"`:''}/>`;
+function head2(x,y,ux,uy,c,z){z=z||7;const px=-uy,py=ux;return PG([[x+ux*z*.6,y+uy*z*.6],[x-ux*z*.6+px*z*.5,y-uy*z*.6+py*z*.5],[x-ux*z*.6-px*z*.5,y-uy*z*.6-py*z*.5]],c)}
+function ray(x1,y1,x2,y2,c,t,w){c=c||K.in;const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;t=t===undefined?.55:t;return L(x1,y1,x2,y2,c,w||2)+(t===null?'':head2(x1+(x2-x1)*t,y1+(y2-y1)*t,ux,uy,c))}
+function arrow(x1,y1,x2,y2,c,w){const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;const z=Math.min(13,d*.6);return L(x1,y1,x2-ux*z*.5,y2-uy*z*.5,c,w||4)+head2(x2-ux*z*.6,y2-uy*z*.6,ux,uy,c,z)}
+/* arc between math-angles (deg, 0=right, 90=up) */
+function arc(cx,cy,r,a,b,c,lab,lr,lc){let p=[];for(let i=0;i<=14;i++){const t=(a+(b-a)*i/14)*RD;p.push(f1(cx+r*Math.cos(t))+','+f1(cy-r*Math.sin(t)))}const m=(a+b)/2*RD;lr=lr||r+13;
+  return `<polyline points="${p.join(' ')}" fill="none" stroke="${c||K.txt}" stroke-width="1.5"/>`+(lab?T(cx+lr*Math.cos(m),cy-lr*Math.sin(m)+4,lab,lc||c||K.txt,12.5):'')}
+const svg=(w,h,b,cls)=>`<svg class="fig ${cls||''}" viewBox="0 0 ${w} ${f1(h)}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${b}</svg>`;
+const eye=(x,y,flip)=>{const s=flip?-1:1;return `<g transform="translate(${f1(x)},${f1(y)}) scale(${s},1)"><path d="M-11 0Q0 -9 11 0Q0 9 -11 0Z" fill="#dfe6f0"/><circle r="4.3" cx="2" fill="#2b6cb0"/><circle r="2" cx="2" fill="#0b0d12"/></g>`};
+const bulb=(x,y,r)=>{let s='';for(let i=0;i<8;i++){const t=i*45*RD;s+=L(x+(r+3)*Math.cos(t),y+(r+3)*Math.sin(t),x+(r+8)*Math.cos(t),y+(r+8)*Math.sin(t),K.in,1.5)}return s+D(x,y,K.in,r)};
+function hatchH(x1,x2,y,below){let s=L(x1,y,x2,y,K.mir,3.5);for(let x=x1+4;x<x2;x+=9)s+=L(x,y+(below?3:-3),x-5,y+(below?9:-9),'#4a5468',1.2);return s}
+function hatchV(x,y1,y2,right){let s=L(x,y1,x,y2,K.mir,3.5);for(let y=y1+4;y<y2;y+=9)s+=L(x+(right?3:-3),y,x+(right?9:-9),y+5,'#4a5468',1.2);return s}
+function grid(x0,y0,q,nx,ny){let s='';for(let i=0;i<=nx;i++)s+=L(x0+i*q,y0,x0+i*q,y0+ny*q,'#39425a',.8);for(let j=0;j<=ny;j++)s+=L(x0,y0+j*q,x0+nx*q,y0+j*q,'#39425a',.8);return s}
+
+/* ---------- figures ---------- */
+function figSee(){return svg(340,170,bulb(50,34,11)+T(50,66,'מקור אור',K.mut)+ray(62,42,158,102)+`<path d="M172 98c-14-10-30 0-28 16 2 18 16 26 28 20 12 6 26-2 28-20 2-16-14-26-28-16z" fill="#e0475b"/>`+L(172,98,176,86,'#8b5e3c',3)+T(172,154,'תפוח – מחזיר אור',K.mut)+ray(202,108,292,62,K.out)+eye(306,56,true)+T(306,84,'עין',K.mut)+T(98,96,'1',K.in,14)+T(252,104,'2',K.out,14))}
+function figTemp(){const c=[['#c1121f','600°C','סליל חימום, גחלים'],['#f77f00','800°C','להבת נר'],['#ffd166','3,000°C','נורת להט'],['#ffffff','6,000°C','פני השמש']];return svg(340,112,`<defs><linearGradient id="tg"><stop offset="0" stop-color="#7a0b12"/><stop offset=".3" stop-color="#e85d04"/><stop offset=".65" stop-color="#ffd166"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`+RC(14,14,312,26,'url(#tg)',null,8)+c.map((q,i)=>T(52+i*79,62,q[1],K.txt,12)+T(52+i*79,80,q[2],K.mut,10)).join('')+T(170,102,'ככל שחם יותר – האור חזק יותר, ופחות אדום ⟵ יותר לבן',K.mut,10.5))}
+function figBeams(){const y=[30,45,60];let s='';y.forEach(v=>s+=ray(12,v,98,v));s+=T(55,92,'מקבילה',K.txt,12)+T(55,107,'לייזר, אור שמש',K.mut,10);
+  [-20,0,20].forEach(v=>s+=ray(126,45,216,45+v*1.3));s+=D(126,45,K.in,4)+T(170,92,'מתפזרת',K.txt,12)+T(170,107,'נר, נורה',K.mut,10);
+  [-20,0,20].forEach(v=>s+=ray(238,45+v*1.3,324,45));s+=D(324,45,K.in,3)+T(284,92,'מתכנסת',K.txt,12)+T(284,107,'אחרי זכוכית מגדלת',K.mut,10);return svg(340,116,s)}
+/* shadow: o={mode:'point'|'two'|'ext',xo,s} */
+function shadowGeo(o){const xs=290,x0=36,k=(xs-x0)/(o.xo-x0),b=o.b||18,s=o.mode==='point'?0:o.s;return{k,um:b*k-s*(k-1),pe:b*k+s*(k-1),b,s,xs,x0}}
+function figShadow(o){const g=shadowGeo(o),cy=100,H=200;const clip=v=>Math.max(-96,Math.min(96,v));let s='';const {xs,x0,b,um,pe}=g;
+  if(g.s&&pe>0)s+=PG([[o.xo,cy-b],[xs,cy-pe],[xs,cy+pe],[o.xo,cy+b]],'rgba(120,130,160,.16)');
+  if(um>0)s+=PG([[o.xo,cy-b],[xs,cy-um],[xs,cy+um],[o.xo,cy+b]],'rgba(0,0,0,.75)');
+  else if(g.s){const xc=o.xo+(b/(g.s-b))*(o.xo-x0);s+=PG([[o.xo,cy-b],[xc,cy],[o.xo,cy+b]],'rgba(0,0,0,.75)')}
+  const src=o.mode==='point'?[0]:[-g.s,g.s];src.forEach(y0=>[-b,b].forEach(e=>{const ye=y0+(e-y0)*g.k;s+=L(x0,cy+y0,xs,cy+ye,'rgba(255,209,102,.75)',1.3)}));
+  s+=RC(o.xo-3,cy-b,6,b*2,'#c8d0de',null,2);
+  if(o.mode==='ext')s+=RC(x0-5,cy-g.s,10,g.s*2,K.in,null,5);else src.forEach(y0=>s+=D(x0,cy+y0,K.in,6));
+  /* screen */
+  const lit='#ffe9a8',half=o.mode==='two'?'#8c7f58':'url(#pg'+(o.id||0)+')',halfB=o.mode==='two'?half:'url(#pb'+(o.id||0)+')';
+  s+=`<defs><linearGradient id="pg${o.id||0}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${lit}"/><stop offset="1" stop-color="#17140c"/></linearGradient><linearGradient id="pb${o.id||0}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#17140c"/><stop offset="1" stop-color="${lit}"/></linearGradient></defs>`;
+  s+=RC(xs,4,12,192,lit);
+  if(g.s){const inn=Math.abs(um),pu=clip(pe);if(um>0){s+=RC(xs,cy-pu,12,pu-clip(um),half)+RC(xs,cy+clip(um),12,pu-clip(um),halfB)}else{s+=RC(xs,cy-pu,12,pu*2,o.mode==='two'?'#8c7f58':'#a5935c');if(o.mode==='two'&&inn>0){const q=clip(inn);s+=RC(xs,cy-q,12,2*q,lit)}}}
+  if(um>0)s+=RC(xs,cy-clip(um),12,2*clip(um),'#050608');
+  if(o.lab!==false){s+=T(x0,cy+Math.max(g.s,6)+20,o.mode==='ext'?'מקור מורחב':o.mode==='two'?'שני מקורות':'מקור נקודתי',K.mut,10.5)+T(o.xo,cy+b+16,'גוף',K.mut,10.5)+T(xs+6,196+13,'מסך',K.mut,10.5);
+    if(um>10)s+=T(xs+16,cy+4,'צל מלא',K.txt,10.5,'start');if(g.s&&pe-Math.max(um,0)>12&&(pe+um)/2<88)s+=T(xs+16,cy-(pe+Math.max(um,0))/2+4,'צל חלקי',K.mut,10.5,'start')}
+  if(o.pts)o.pts.forEach(p=>{s+=D(xs-1,cy+p[0],K.img,4)+T(xs+22,cy+p[0]+4,p[1],K.img,14)});
+  return svg(350,214,s)}
+function figLamp(o){o=o||{};/* lamp H, girl h, dist d, shadow L (metres) */const H=o.H,h=o.h,d=o.d,Le=h*d/(H-h),q=Math.min(270/(d+Le),130/H),x=30,y=165;return svg(340,205,L(14,y,330,y,'#4a5468',2)+L(x,y,x,y-H*q,'#7d8798',4)+bulb(x+2,y-H*q,6)+L(x+2,y-H*q,x+(d+Le)*q,y,K.in,1.6)+head2(x+(d+Le*.5)*q,y-h*q*.5,(d+Le)/Math.hypot(d+Le,H),H/Math.hypot(d+Le,H),K.in)+L(x+d*q,y,x+d*q,y-h*q+5,K.img,5)+D(x+d*q,y-h*q+4,K.img,5)+L(x+d*q,y+1,x+(d+Le)*q,y+1,'#000',6)+L(x+d*q,y+1,x+(d+Le)*q,y+1,K.bad,2)+T(x+16,y-H*q*.45,H+' m',K.txt,12,'start')+T(x+d*q+9,y-h*q*.4,h+' m',K.img,12,'start')+T(x+d*q/2,y+20,d+' m',K.txt)+T(x+(d+Le/2)*q,y+20,o.show?'L = '+rnd(Le,2)+' m':'L = ?',K.bad))}
+/* mirror, incidence a */
+function figMir(a,o){o=o||{};const cx=165,cy=132,R=112,x1=cx-R*sin(a),y1=cy-R*Math.cos(a*RD),x2=cx+R*sin(a);let s=hatchH(40,290,cy,true);
+  if(o.norm!==false)s+=L(cx,cy,cx,16,K.norm,1.4,1)+T(cx+4,13,'אנך',K.mut,11);
+  s+=ray(x1,y1,cx,cy,K.in);if(o.out!==false)s+=ray(cx,cy,x2,y1,K.out);
+  if(a>0){if(o.i)s+=a<25?arc(cx,cy,40,90,90+a,K.in)+T(cx-58*sin(a+18),cy-58*Math.cos((a+18)*RD),o.i,K.in,12.5):arc(cx,cy,40,90,90+a,K.in,o.i,56);if(o.r)s+=arc(cx,cy,40,90,90-a,K.out,o.r,56);if(o.m)s+=arc(cx,cy,34,90+a,180,K.txt,o.m,54);if(o.both)s+=arc(cx,cy,32,90-a,90+a,K.txt,o.both,48)}
+  if(o.ext){s+=L(cx,cy,cx+58*sin(a),cy+58*Math.cos(a*RD),K.in,1.5,1);s+=arc(cx,cy,26,-90+a,90-a,K.img)+T(cx+64,cy+28,o.ext,K.img,13)}
+  if(o.names!==false)s+=T(Math.max(34,x1-4),y1-7<12?14:y1-7,'פוגעת',K.in,11)+(o.out!==false?T(Math.min(300,x2+4),y1-7<12?14:y1-7,'מוחזרת',K.out,11):'');
+  return svg(330,o.ext?200:156,s)}
+function figRough(){let s=T(82,14,'חלק – החזרה מסודרת',K.txt,11.5)+T(255,14,'מחוספס – החזרה מפוזרת',K.txt,11.5);[0,1,2].forEach(i=>{const x=52+i*26;s+=ray(x-34,34,x,104,K.in,.5)+ray(x,104,x+34,34,K.out,.6)});s+=hatchH(12,158,106,true);
+  const p=[[182,106],[196,98],[210,110],[224,97],[238,108],[252,96],[268,109],[284,98],[300,108],[326,102]];s+=`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${K.mir}" stroke-width="3.5"/>`;[[203,104,198,38],[231,102.5,292,56],[260,102.5,186,66]].forEach((q,i)=>{s+=ray(q[0]-34,34,q[0],q[1],K.in,.5)});
+  s+=ray(203,104,180,44,K.out,.7)+ray(231,102.5,300,58,K.out,.7)+ray(260,102.5,262,30,K.out,.7);return svg(340,124,s)}
+/* mirror image on grid: vertical mirror */
+function figImg(o){const q=20,nx=16,ny=9,x0=10,y0=8,X=c=>x0+c*q,Y=r=>y0+r*q,mx=o.m;let s=grid(x0,y0,q,nx,ny)+hatchV(X(mx),Y(o.m1||1),Y(o.m2||8),true);
+  const im=2*mx-o.O[0];if(o.eye){const [ex,ey]=o.eye,t=(mx-im)/(ex-im),hy=o.O[1]+(ey-o.O[1])*t;const ok=hy>=(o.m1||1)&&hy<=(o.m2||8);
+    if(o.rays){s+=L(X(mx),Y(hy),X(im),Y(o.O[1]),K.img,1.4,1);if(ok)s+=ray(X(o.O[0]),Y(o.O[1]),X(mx),Y(hy),K.in)+ray(X(mx),Y(hy),X(ex),Y(ey),K.out);else s+=L(X(mx),Y(hy),X(ex),Y(ey),K.bad,1.4,1)}s+=eye(X(ex),Y(ey))+(o.eyeN?T(X(ex),Y(ey)+20,o.eyeN,K.txt,12):'')}
+  s+=bulb(X(o.O[0]),Y(o.O[1]),4)+T(X(o.O[0])-15,Y(o.O[1])-6,'O',K.in,14);
+  if(o.img)s+=L(X(o.O[0]),Y(o.O[1]),X(im),Y(o.O[1]),K.mut,1,1)+D(X(im),Y(o.O[1]),K.img,5)+T(X(im)+13,Y(o.O[1])-7,'I',K.img,14);
+  (o.pts||[]).forEach(p=>s+=D(X(p[0]),Y(p[1]),K.img,4)+T(X(p[0])+11,Y(p[1])-6,p[2],K.img,13));
+  return svg(340,196,s)}
+/* field of view: horizontal mirror at row my between m[0],m[1] */
+function figFov(o){const q=20,nx=16,ny=o.show?11:6,x0=10,y0=8,X=c=>x0+c*q,Y=r=>y0+r*q,my=5,[a,b]=o.m,[ox,oy]=o.O,iy=2*my-oy;let s=grid(x0,y0,q,nx,ny);
+  if(o.show){const at=(mx,yy)=>ox+(mx-ox)*(yy-iy)/(my-iy);s+=PG([[X(a),Y(my)],[X(at(a,0)),Y(0)],[X(at(b,0)),Y(0)],[X(b),Y(my)]],'rgba(61,220,151,.13)')+L(X(ox),Y(iy),X(at(a,0)),Y(0),K.ok,1.4,1)+L(X(ox),Y(iy),X(at(b,0)),Y(0),K.ok,1.4,1)+D(X(ox),Y(iy),K.img,5)+T(X(ox)+18,Y(iy)+5,'I<tspan font-size="9" dy="3">O</tspan>',K.img,14)}
+  s+=hatchH(X(a),X(b),Y(my),true)+eye(X(ox),Y(oy))+T(X(ox)+18,Y(oy)+4,'O',K.txt,14);
+  o.pts.forEach(p=>s+=D(X(p[0]),Y(p[1]),K.in,5)+T(X(p[0]),Y(p[1])-9,p[2],K.in,13));return svg(340,y0*2+ny*q,`<clipPath id="fc${o.show?1:0}"><rect x="0" y="0" width="340" height="${y0*2+ny*q}"/></clipPath><g clip-path="url(#fc${o.show?1:0})">${s}</g>`)}
+function fovSees(o,p){const my=5,iy=2*my-p[1],x=o.O[0]+(p[0]-o.O[0])*(my-o.O[1])/(iy-o.O[1]);return x>=o.m[0]&&x<=o.m[1]}
+function figPeri(pr){let s='';const g='rgba(79,209,255,.22)';s+=L(130,20,130,150,'#4a5468',2)+L(130,190,130,206,'#4a5468',2)+L(130,206,196,206,'#4a5468',2)+L(196,206,196,66,'#4a5468',2)+L(196,28,196,14,'#4a5468',2)+L(130,14,196,14,'#4a5468',2);
+  if(pr)s+=PG([[136,74],[190,74],[190,20],],g,K.refr)+PG([[136,146],[190,146],[136,200]],g,K.refr);else s+=L(138,72,188,22,K.mir,4)+L(138,198,188,148,K.mir,4);
+  s+=ray(310,47,163,47,K.in,.4)+ray(163,47,163,173,K.in,.5)+ray(163,173,60,173,K.in,.55)+eye(42,173)+T(262,38,'אור מהעצם',K.mut,11)+T(165,226,pr?'שתי מנסרות – החזרה פנימית מלאה':'שתי מראות מקבילות, 45°',K.txt,11.5);return svg(340,234,s)}
+function figCorner(){return svg(320,170,hatchH(60,270,20,false)+hatchV(60,20,160,false)+ray(250,100,130,20,K.in)+ray(130,20,60,66.7,K.out)+ray(60,66.7,200,160,K.refr)+T(232,72,'נכנסת',K.in,12)+T(150,152,'חוזרת – מקבילה',K.refr,12,'end'))}
+/* refraction. a – angle in medium1; o.up: light comes from below */
+const COL={'אוויר':'rgba(255,255,255,.02)','מים':'rgba(64,140,255,.20)','זכוכית':'rgba(79,209,255,.17)','יהלום':'rgba(200,190,255,.24)','חומר':'rgba(160,220,160,.17)'};
+function figRef(o){const cx=165,cy=105,R=92,s0=o.up?-1:1,a=o.a,sb=o.n1*sin(a)/o.n2,tir=sb>=1-1e-9,b=tir?null:asin(sb);let s='';
+  const top=o.up?o.m2:o.m1,bot=o.up?o.m1:o.m2;s+=RC(0,0,330,cy,COL[top])+RC(0,cy,330,105,COL[bot])+L(0,cy,330,cy,'#6b7a94',1.6)+T(8,16,top,K.mut,12,'start')+T(8,cy+97,bot,K.mut,12,'start');
+  s+=L(cx,cy-98,cx,cy+98,K.norm,1.3,1);const P=(ang,r,sd)=>[cx+r*Math.sin(ang*RD),cy-sd*s0*r*Math.cos(ang*RD)];
+  const i=P(-a,R,1),r=P(a,R,1);s+=ray(i[0],i[1],cx,cy,K.in,.5,2.4);if(o.part!==false||tir)s+=ray(cx,cy,r[0],r[1],K.out,.62,tir?2.4:1.3);
+  if(!tir&&!o.hide){const t=P(b,R,-1);s+=ray(cx,cy,t[0],t[1],K.refr,.6,2.4)}
+  if(o.ext){const e=P(-a,R,-1);s+=L(cx,cy,2*cx-i[0],2*cy-i[1],K.in,1.2,1)}
+  const A=(x,y)=>o.up?[-x,-y]:[x,y];if(a>3){if(o.li){const[z,w]=A(90,90+a);s+=a<25?arc(cx,cy,36,z,w,K.in)+T(P(-a-19,52,1)[0],P(-a-19,52,1)[1]+4,o.li,K.in,12.5):arc(cx,cy,36,z,w,K.in,o.li,53)}if(o.lr){const[z,w]=A(90,90-a);s+=arc(cx,cy,36,z,w,K.out,o.lr,53)}if(o.lm){const[z,w]=A(90+a,180);s+=arc(cx,cy,30,z,w,K.txt,o.lm,50)}if(o.lt&&!tir){const[z,w]=A(270,270+b);s+=b<27?arc(cx,cy,40,z,w,K.refr)+T(P(b+22,60,-1)[0],P(b+22,60,-1)[1]+4,o.lt,K.refr,12.5):arc(cx,cy,40,z,w,K.refr,o.lt,58)}}
+  return svg(330,210,s)}
+function figPencil(){return svg(300,176,RC(90,70,120,96,'rgba(64,140,255,.2)')+`<path d="M90 30V166H210V30" fill="none" stroke="#8fa3bd" stroke-width="2.5"/>`+L(90,70,210,70,'#6fa8ff',1.5)+L(196,16,160,70,K.obj,7)+L(144,70,122,128,K.obj,7)+T(250,48,'בחוץ',K.mut,12)+T(250,112,'בתוך המים',K.mut,12)+T(250,128,'נראה מוזז',K.mut,12))}
+function figPrism(o){o=o||{};const A=[80,18],B=[80,158],C=[220,158];let s=PG([A,B,C],'rgba(79,209,255,.16)',K.refr)+T(74,16,'A',K.txt,13)+T(68,170,'B',K.txt,13)+T(232,168,'C',K.txt,13)+arc(80,18,22,270,315,K.mut,'45°',38)+arc(220,158,22,135,180,K.mut,'45°',38)+`<path d="M80 146h12v12" fill="none" stroke="${K.mut}"/>`;s+=ray(14,78,80,78,K.in,.6);if(o.show){s+=ray(80,78,140,78,K.in,.5)+L(112,106,168,50,K.norm,1.3,1)+ray(140,78,140,158,K.out,.5)+ray(140,158,140,192,K.out,.7)+arc(140,78,17,180,225,K.txt,'45°',33,K.txt)+T(152,72,'P',K.txt,12)}return svg(300,200,s)}
+function figFibre(){const cx=170,cy=222,Ro=190,Ri=158;const p=(r,t)=>[cx+r*Math.cos(t*RD),cy-r*Math.sin(t*RD)];const ar=(r,a,b)=>{let q=[];for(let i=0;i<=30;i++)q.push(p(r,a+(b-a)*i/30));return q};let s=PG([...ar(Ro,150,30),...ar(Ri,30,150)],'rgba(79,209,255,.18)',K.refr);const st=p(174,150),pt=[st,p(Ro-1,128),p(Ro-1,96.5),p(Ro-1,65),p(Ro-1,36),p(176,30)];s+=ray(st[0]-26,st[1]+42,st[0],st[1],K.in,.6);for(let i=0;i<pt.length-1;i++)s+=ray(...pt[i],...pt[i+1],i===pt.length-2?K.in:K.in,.5);const e=pt[pt.length-1];s+=ray(e[0],e[1],e[0]+8,e[1]+40,K.in,.7);s+=T(170,112,'בכל פגיעה בדופן – החזרה מלאה',K.mut,11.5);return svg(340,186,s)}
+function figPane(o){o=o||{};const a=50,b=asin(sin(a)/1.5),y1=62,y2=132,x=130,x2=x+(y2-y1)*Math.tan(b*RD),t=Math.tan(a*RD);let s=RC(20,y1,300,y2-y1,'rgba(79,209,255,.17)')+L(20,y1,320,y1,K.refr)+L(20,y2,320,y2,K.refr)+T(308,54,'אוויר',K.mut,11,'end')+T(308,101,'זכוכית',K.mut,11,'end')+T(308,186,'אוויר',K.mut,11,'end');
+  s+=L(x,20,x,104,K.norm,1.2,1)+L(x2,92,x2,186,K.norm,1.2,1)+ray(x-52*t,10,x,y1,K.in,.6)+ray(x,y1,x2,y2,K.refr,.55)+ray(x2,y2,x2+52*t,y2+52,K.in,.65)+L(x,y1,x+122*t,y1+122,K.in,1.2,1);
+  s+=arc(x,y1,22,90,90+a,K.in,'θ₁',35)+arc(x,y1,28,270,270+b,K.refr,'θ₂',40)+arc(x2,y2,28,90,90+b,K.refr,'θ₂',40)+arc(x2,y2,22,270,270+a,K.in,'θ₁',35);return svg(340,194,s)}
+function figDepth(){const x=160,H=130,n=1.33,y0=52,yb=y0+H,yi=y0+H/n;let s=RC(60,y0,200,H,'rgba(64,140,255,.2)')+`<path d="M60 26V${yb}H260V26" fill="none" stroke="#8fa3bd" stroke-width="2"/>`+L(60,y0,260,y0,'#6fa8ff',1.5);[-12,12].forEach(d=>{s+=ray(x,yb,x+d,y0,K.in,.45)+ray(x+d,y0,x+d+d*(y0-10)/(H/n),10,K.in,.6)+L(x+d,y0,x,yi,K.img,1.2,1)});
+  s+=D(x,yb-3,K.obj,5)+D(x,yi,K.img,5)+T(x,yb+17,'S – המטבע האמיתי',K.obj,11.5)+T(x+12,yi+4,'I – איפה שרואים',K.img,11,'start')+arrow(92,y0+3,92,yb-3,K.obj,1.5)+T(84,y0+H/2,'H',K.obj,14,'end')+arrow(122,y0+3,122,yi-3,K.img,1.5)+T(115,y0+H/2-14,'h',K.img,14,'end');return svg(340,206,s)}
+/* lens: units = squares */
+function figLens(o){const f=o.f,u=o.u,h=o.h,par=Math.abs(u-f)<1e-9,v=par?null:u*f/(u-f),hi=par?null:h*v/u,Lf=u+1,Rt=par?f*2.4:Math.max(v+1.2,f+1),q=Math.min(330/(Lf+Rt),26),W=(Lf+Rt)*q+10,top=Math.max(h+1.4,2),bot=Math.max((hi||h*u/(u-f||1e9))+1.4,par?h+2:2),H=(top+bot)*q,X=c=>5+(c+Lf)*q,Y=c=>(top-c)*q;let s='';
+  if(o.grid!==false){for(let i=-Math.floor(Lf);i<=Rt;i++)s+=L(X(i),0,X(i),H,'#39425a',.8);for(let j=-Math.floor(bot);j<=top;j++)s+=L(5,Y(j),W-5,Y(j),'#39425a',.8)}
+  s+=L(3,Y(0),W-3,Y(0),'#7d8798',1.5);const ly1=Y(top-.35),ly2=Y(-(bot-.35));s+=L(X(0),ly1,X(0),ly2,K.refr,2.5)+head2(X(0),ly1+4,0,-1,K.refr,10)+head2(X(0),ly2-4,0,1,K.refr,10);
+  const FS=Math.max(11,Math.min(13,q*.8));[[-f,'F₁'],[f,'F₂']].forEach(p=>s+=D(X(p[0]),Y(0),K.txt,3.2)+(par&&p[0]<0?T(X(p[0])-13,Y(0)-5,p[1],K.txt,FS):T(X(p[0]),Y(0)+15,p[1],K.txt,FS)));
+  const rays=o.rays||[1,2,3],end=Rt-.1;const A=[-u,h];
+  const out=(y0,sl,c)=>{const lim=(-bot+.1-y0)/sl;const e=sl<0?Math.min(end,lim):end;return ray(X(0),Y(y0),X(e),Y(y0+sl*e),c,.42)};
+  if(rays.includes(1))s+=ray(X(-u),Y(h),X(0),Y(h),K.in)+out(h,-h/f,K.in);
+  if(rays.includes(3))s+=ray(X(-u),Y(h),X(0),Y(0),K.ok)+out(0,-h/u,K.ok);
+  if(rays.includes(2)&&!par)s+=ray(X(-u),Y(h),X(0),Y(-hi),K.out,.35)+ray(X(0),Y(-hi),X(end),Y(-hi),K.out,.42);
+  s+=arrow(X(-u),Y(0),X(-u),Y(h),K.obj,5);if(o.nobj!==false)s+=T(X(-u),Y(0)+15,'עצם',K.obj,FS);
+  if(!par&&o.img!==false)s+=arrow(X(v),Y(0),X(v),Y(-hi),K.img,5)+T(X(v),Y(0)-6,'דמות',K.img,FS);
+  if(o.num&&rays.includes(1))s+=T(X(-u*.5),Y(h)-5,'1',K.in,13);if(o.num&&rays.includes(3))s+=T(X(-u*.22),Y(h*.22)-7,'3',K.ok,13);if(o.num&&rays.includes(2)&&!par)s+=T(X(-f*.42),Y(-hi*.58)+13,'2',K.out,13);
+  return svg(f1(W),H,s)}
+function figFocus(){let s='';const cx=130,cy=70,F=230;[-40,-20,0,20,40].forEach(d=>{s+=ray(12,cy+d,cx,cy+d,K.in,.5)+ray(cx,cy+d,F,cy,K.in,.5,1.8)+L(F,cy,310,cy-d*.8,'rgba(255,209,102,.45)',1.5)});s=L(8,cy,330,cy,'#4a5468',1)+`<path d="M${cx} 14Q${cx+22} 70 ${cx} 126Q${cx-22} 70 ${cx} 14Z" fill="rgba(79,209,255,.3)" stroke="${K.refr}"/>`+s+D(F,cy,K.bad,4.5)+T(F,cy-14,'F – המוקד',K.bad,12)+L(cx,140,F,140,K.txt,1.2)+T((cx+F)/2,155,'f – רוחק המוקד',K.txt,12);return svg(340,164,s)}
+
+/* ---------- simulations ---------- */
+const slider=(id,lab,a,b,st,v)=>`<label class="sl"><span>${lab}: <b id="${id}v"></b></span><input type="range" id="${id}" min="${a}" max="${b}" step="${st}" value="${v}"></label>`;
+const seg=(id,opts,v)=>`<div class="seg" id="${id}">${opts.map((o,i)=>`<button data-v="${i}" class="${i===v?'on':''}">${o}</button>`).join('')}</div>`;
+function bindSeg(id,cb){const e=$('#'+id);e.querySelectorAll('button').forEach(b=>b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(+b.dataset.v)})}
+const kv=a=>`<div class="kv">${a.map(x=>`<div><span>${x[0]}</span><b style="${x[2]?'color:'+x[2]:''}">${x[1]}</b></div>`).join('')}</div>`;
+const SIM={
+shadow(el){let mode=0;el.innerHTML=seg('sg',['מקור נקודתי','שני מקורות','מקור מורחב'],0)+'<div id="sv"></div>'+slider('so','מרחק הגוף מהמקור',60,230,2,120)+slider('ss','גודל / מרווח המקורות',4,40,1,18)+'<div id="sr"></div>';
+  const dr=()=>{const o={mode:['point','two','ext'][mode],xo:+$('#so').value,s:+$('#ss').value,id:'s'};const g=shadowGeo(o);$('#sov').textContent=Math.round((o.xo-36)/2.54)+'%';$('#ssv').textContent=o.s;$('#ss').disabled=mode===0;$('#sv').innerHTML=figShadow(o);
+    $('#sr').innerHTML=kv([['צל מלא',g.um>0?Math.round(g.um*2):'אין',g.um>0?'':K.bad],['צל חלקי',mode===0?'אין':'יש, משני הצדדים'],['הגדלה של הצללית','×'+rnd(g.k,1)]])};
+  bindSeg('sg',v=>{mode=v;dr()});$('#so').oninput=$('#ss').oninput=dr;dr()},
+mirror(el){el.innerHTML='<div id="sv"></div>'+slider('sa','זווית הפגיעה',0,85,1,35)+'<div id="sr"></div>';const dr=()=>{const a=+$('#sa').value;$('#sav').textContent=a+'°';$('#sv').innerHTML=figMir(a,{i:a>8?a+'°':'',r:a>8?a+'°':'',ext:a<82?(180-2*a)+'°':''});$('#sr').innerHTML=kv([['זווית ההחזרה',a+'°',K.out],['זווית עם המראה',(90-a)+'°'],['זווית הסטייה δ',(180-2*a)+'°',K.img]])};$('#sa').oninput=dr;dr()},
+image(el){el.innerHTML='<div id="sv"></div>'+slider('sx','מרחק העצם O מהמראה (משבצות)',1,7,1,4)+slider('se','גובה העין',0,9,.5,2.5)+'<div id="sr"></div>';const dr=()=>{const d=+$('#sx').value,e=9-(+$('#se').value),o={m:8,m1:2,m2:6,O:[8-d,2],eye:[2.5,e],rays:true,img:true};const im=8+d,t=(8-im)/(2.5-im),hy=2+(e-2)*t,ok=hy>=2&&hy<=6;$('#sxv').textContent=d;$('#sev').textContent=$('#se').value;$('#sv').innerHTML=figImg(o);$('#sr').innerHTML=kv([['מרחק הדמות מהמראה',d,K.img],['מרחק עצם–דמות',2*d],['העין רואה את הדמות?',ok?'כן':'לא',ok?K.ok:K.bad]])};$('#sx').oninput=$('#se').oninput=dr;dr()},
+refr(el){const P=[['אוויר','מים',1,1.33,0],['אוויר','זכוכית',1,1.5,0],['אוויר','יהלום',1,2.42,0],['מים','אוויר',1.33,1,1],['זכוכית','אוויר',1.5,1,1],['יהלום','אוויר',2.42,1,1],['זכוכית','מים',1.5,1.33,1]];let k=1;el.innerHTML=`<select class="sel" id="sp">${P.map((p,i)=>`<option value="${i}" ${i===1?'selected':''}>${p[0]} ⟵ ${p[1]}</option>`).join('')}</select><div id="sv"></div>`+slider('sa','זווית הפגיעה',0,89,1,50)+'<div id="sr"></div>';
+  const dr=()=>{const p=P[k],a=+$('#sa').value,x=p[2]*sin(a)/p[3],tir=x>=1,b=tir?0:asin(x);$('#sav').textContent=a+'°';$('#sv').innerHTML=figRef({m1:p[0],m2:p[1],n1:p[2],n2:p[3],a,up:p[4],ext:!tir,li:a>12?a+'°':'',lt:b>12?rnd(b)+'°':''});const c=p[2]>p[3]?asin(p[3]/p[2]):null;$('#sr').innerHTML=kv([['זווית השבירה',tir?'אין – החזרה מלאה!':rnd(b)+'°',tir?K.bad:K.refr],['זווית ההחזרה',a+'°',K.out],['הזווית הקריטית',c?rnd(c)+'°':'אין',c?K.in:'']])+`<p class="hint">${a===0?'פגיעה ישרה (0°) – הקרן לא נשברת.':tir?'הקרן כלואה בפנים: כל האור חוזר.':b<a?'הקרן התקרבה לאנך (נכנסה לחומר צפוף יותר).':'הקרן התרחקה מהאנך (יצאה לחומר דליל יותר).'}</p>`};
+  $('#sp').onchange=e=>{k=+e.target.value;dr()};$('#sa').oninput=dr;dr()},
+lens(el){el.innerHTML='<div id="sv"></div>'+slider('su','מרחק העצם u (ס״מ)',30,120,1,50)+'<div id="sr"></div>';const f=30,h=20,q=1.2,ox=150,oy=62,W=342,H=214;const dr=()=>{const u=+$('#su').value,par=u===f,v=par?Infinity:u*f/(u-f),hi=h*v/u;$('#suv').textContent=u;const X=c=>ox+c*q,Y=c=>oy-c*q;let s='';for(let i=-120;i<=150;i+=10)s+=L(X(i),0,X(i),H,'#2c3448',.7);for(let j=-120;j<=50;j+=10)s+=L(0,Y(j),W,Y(j),'#2c3448',.7);s+=L(0,Y(0),W,Y(0),'#7d8798',1.5)+L(X(0),8,X(0),H-8,K.refr,2.5)+head2(X(0),10,0,-1,K.refr,10)+head2(X(0),H-10,0,1,K.refr,10);[[-60,'2F'],[-30,'F₁'],[30,'F₂'],[60,'2F']].forEach(p=>s+=D(X(p[0]),Y(0),K.txt,3)+T(X(p[0]),Y(0)+14,p[1],K.mut,11));
+    const end=158;s+=ray(X(-u),Y(h),X(0),Y(h),K.in)+ray(X(0),Y(h),X(end),Y(h-h/f*end),K.in,.3)+ray(X(-u),Y(h),X(0),Y(0),K.ok)+ray(X(0),Y(0),X(end),Y(-h/u*end),K.ok,.3);if(!par&&hi<400)s+=ray(X(-u),Y(h),X(0),Y(-hi),K.out,.35)+ray(X(0),Y(-hi),X(end),Y(-hi),K.out,.3);s+=arrow(X(-u),Y(0),X(-u),Y(h),K.obj,5);if(v<=155)s+=arrow(X(v),Y(0),X(v),Y(-hi),K.img,5);
+    $('#sv').innerHTML=`<svg class="fig" viewBox="0 0 ${W} ${H}" style="direction:ltr">${s}</svg>`;const kind=par?['אין דמות על מסך – הקרניים יוצאות מקבילות',K.bad]:u<60?['ממשית, הפוכה ומוגדלת',K.img]:u===60?['ממשית, הפוכה ושווה בגודלה',K.img]:['ממשית, הפוכה ומוקטנת',K.img];
+    $('#sr').innerHTML=kv([['מרחק הדמות v',par?'∞':rnd(v,0)+' ס״מ',K.img],['גובה הדמות',par?'–':rnd(hi,0)+' ס״מ'],['גובה העצם',h+' ס״מ',K.obj]])+`<p class="hint" style="color:${kind[1]}">${kind[0]}${!par&&v>155?' (רחוקה – מחוץ לתמונה)':''}</p>`};$('#su').oninput=dr;dr()},
+screen(el){const f=30,U=[120,90,60,45];let u=90;el.innerHTML=seg('sg',U.map(x=>x+' ס״מ'),1)+'<p class="hint" style="margin:2px 0 6px">↑ מרחק הנר מהעדשה (רוחק המוקד: 30 ס״מ)</p><div id="sv"></div>'+slider('sc','מרחק המסך מהעדשה (ס״מ)',34,110,1,75)+'<div class="scr" id="scr"></div><div id="sr"></div>';
+  const candle='<svg viewBox="0 0 40 80" width="40" height="80"><path d="M20 4c10 14 12 20 12 27a12 12 0 0 1-24 0c0-7 2-13 12-27z" fill="#ffb703"/><path d="M20 18c5 7 6 10 6 14a6 6 0 0 1-12 0c0-4 1-7 6-14z" fill="#fff3c4"/><rect x="12" y="46" width="16" height="32" rx="2" fill="#dfe6f0"/></svg>';
+  const dr=()=>{const s=+$('#sc').value,v=u*f/(u-f),d=Math.abs(s-v),sh=d<=1;$('#scv').textContent=s;const q=1.42,ox=184,X=c=>ox+c*q;const ap=26;const y=c=>44-c;const w=ap*(1-s/v);let g=L(4,44,346,44,'#4a5468',1);[ap,-ap].forEach(e=>{g+=ray(X(-u),44,X(0),44-e,K.in,.6,1.6)+L(X(0),44-e,X(s),44-e*(1-s/v),K.in,1.6)});g+=`<path d="M${X(0)} 12Q${X(0)+12} 44 ${X(0)} 76Q${X(0)-12} 44 ${X(0)} 12Z" fill="rgba(79,209,255,.35)" stroke="${K.refr}"/>`+D(X(-u),44,K.obj,5)+T(X(-u),68,'נר',K.obj,11)+L(X(s),8,X(s),80,'#fff',4)+T(X(s),94,'מסך',K.txt,11)+T(X(0),94,'עדשה',K.refr,11);$('#sv').innerHTML=svg(350,102,g);
+    $('#scr').innerHTML=`<div style="transform:scale(${rnd(s/u*.9,2)}) rotate(180deg);filter:blur(${rnd(Math.min(12,d*.35),1)}px);opacity:${rnd(Math.max(.35,1-d/70),2)}">${candle}</div>`;
+    $('#sr').innerHTML=`<p class="hint" style="color:${sh?K.ok:K.mut};font-weight:700">${sh?`חד! המסך בדיוק במקום הדמות: v = ${s} ס״מ. הדמות הפוכה ו${s<u?'מוקטנת':s===u?'שווה בגודלה':'מוגדלת'}.`:d<8?'כמעט… עוד קצת':'מטושטש – כל נקודה בנר הפכה לכתם. הזיזי את המסך.'}</p>`};
+  bindSeg('sg',i=>{u=U[i];dr()});$('#sc').oninput=dr;dr()}
+};
+
+/* ---------- content helpers ---------- */
+const Q=(q,ok,wrong,why,fig)=>({t:'mcq',q:q,fig:fig||'',opts:[ok,...wrong],a:0,why});
+const N=(q,ans,tol,model,why,o)=>Object.assign({t:'fill',q,ans,tol,model,why},o||{});
+const I=(k,title,html)=>({t:'info',k,title,html});
+const life=s=>`<div class="life"><b>מהחיים.</b> ${s}</div>`;
+const iron=s=>`<div class="iron">${s}</div>`;
+const trap=s=>`<div class="trap"><b>מלכודת.</b> ${s}</div>`;
+const box=s=>`<div class="box">${s}</div>`;
+const SNE=eq(fr('sin θ<sub>אוויר</sub>','sin θ<sub>חומר</sub>')+' &nbsp;=&nbsp; n');
+const SNG=eq('n<sub>1</sub> · sin θ<sub>1</sub> &nbsp;=&nbsp; n<sub>2</sub> · sin θ<sub>2</sub>');
+
+const CH=[
+/* ===== 1 ===== */
+{id:'see',ic:'👁️',title:'מה זה בכלל לראות?',sub:'מקור אור, מחזיר אור, למה לא רואים את האור עצמו',steps:[
+I('מתחילים מאפס','כדי לראות – אור חייב להיכנס לעין',`<p>את בחדר חשוך לגמרי. התפוח על השולחן – אבל את לא רואה אותו. מדליקות מנורה, ופתאום הוא שם. מה השתנה?</p>${figSee()}<p><span class="k">1.</span> אור יוצא מהמנורה ופוגע בתפוח. <span style="color:${K.out};font-weight:700">2.</span> התפוח מחזיר חלק מהאור, והאור הזה נכנס לעין.</p>${iron('<b>הכלל של כל הפרק:</b> רואים גוף רק אם אור שיצא ממנו <b>נכנס לעין</b>.')}<p class="hint">שימי לב לכיוון החצים: האור הולך <b>אל</b> העין. שום דבר לא יוצא מהעין.</p>`),
+I('מהחיים','את האור עצמו לא רואים',`<p>מאירות בלייזר לרוחב חדר חשוך. רואים נקודה על הקיר – ואת הקו באוויר לא רואים בכלל. למה? כי האור שרץ לקיר לא נכנס לעין שלך.</p>${life('בהופעה רואים אלומות אור יפות באוויר – רק כי מפעילים <b>מכונת עשן</b>. פנסי רכב נראים כמו קרניים רק ב<b>ערפל</b>.')}<p>העשן, הערפל והאבק הם חלקיקים קטנים שמפזרים קצת אור לכל הכיוונים, גם אל העין. מה שרואים זה <b>את החלקיקים המוארים</b>, לא את האור.</p>`),
+Q('באולם קולנוע רואים ״קרן״ שיוצאת מהמקרן אל המסך. מה רואים באמת?','גרגרי אבק שמפזרים אור אל העין',['את האור עצמו, כי הוא חזק מאוד','אור שיצא מהעין ופגע באלומה','את האוויר, שהופך למקור אור'],'אור שרץ למסך לא נכנס לעין. גרגרי האבק שבדרך מפזרים חלק ממנו לכל הכיוונים, וחלק מגיע אלינו.'),
+I('שני סוגים של גופים','מקור אור או מחזיר אור?',`<table class="t"><tr><th>מקור אור</th><th>מחזיר אור</th></tr><tr><td>מייצר אור בעצמו</td><td>רק מחזיר אור שהגיע ממקום אחר</td></tr><tr><td>השמש, נורה, נר, ברק, מסך טלפון דולק</td><td>הירח, שולחן, ספר, בן אדם, מסך קולנוע</td></tr></table>${iron('<b>מבחן החדר החשוך:</b> אם הגוף לבדו בחדר חשוך לגמרי – עדיין יראו אותו? כן = מקור אור. לא = מחזיר אור.')}${trap('<b>הירח</b> הוא מחזיר אור. הוא מחזיר את אור השמש. וגם: מסך טלוויזיה דולק הוא מקור אור, אבל מסך <b>קולנוע</b> הוא סתם בד לבן שמחזיר.')}<p>שם משותף לשניהם: <span class="k">גוף מפיץ אור</span>.</p>`),
+{t:'sort',k:'מיון מהיר',q:'מקור אור או מחזיר אור?',cats:['מקור אור','מחזיר אור'],items:[['השמש',0],['הירח',1],['גפרור דולק',0],['מסך קולנוע',1],['מסך טלוויזיה דולק',0],['מחזיר אור על אופניים',1],['ברק',0],['קיר לבן',1]],why:'שואלים: האם הגוף ייראה גם לבדו בחדר חשוך?'},
+I('סוגי מקורות','לוהטים ולא לוהטים',`<p><span class="k">מקור לוהט</span> מאיר כי הוא <b>חם מאוד</b>: השמש, נר, גחלים, חוט להט בנורה, לבה.</p>${figTemp()}<p>שני דברים קורים כשמחממים יותר: האור <b>חזק יותר</b>, והצבע עובר מ<b>אדום</b> לכיוון <b>לבן</b>.</p><p><span class="kb">מקור שאינו לוהט</span> מאיר בלי להיות לוהט, בדרך כלל כשזרם חשמלי עובר בגז: ניאון (כתום־אדום), נתרן (צהוב), פלואורסצנט, ברק, וגם לייזר. כאן <b>סוג החומר</b> קובע את הצבע, לא הטמפרטורה.</p>${life('סליל של תנור חימום זוהר אדום. חוט של נורה חם בהרבה – ולכן לבן־צהבהב. ״אדום = חם״ זה רק ההתחלה: לבן חם יותר.')}`),
+Q('כוכב אחד נראה אדום וכוכב אחר לבן. מה אפשר לומר על פני השטח שלהם?','הכוכב הלבן חם יותר',['הכוכב האדום חם יותר','הטמפרטורה שלהם שווה','הצבע תלוי רק במרחק מאיתנו'],'כוכב הוא מקור לוהט. ככל שהטמפרטורה עולה, האור עובר מאדום ללבן.'),
+Q('שלט ניאון זוהר בכתום־אדום. מה קובע את הצבע שלו?','סוג הגז שבתוך השפופרת',['הטמפרטורה של הזכוכית','המרחק של הצופה מהשלט','עוצמת התאורה ברחוב'],'במקור לא לוהט שפועל על זרם בגז – סוג הגז קובע את הצבע.'),
+I('עוד עובדה שאוהבים לשאול','אלומות אור לא מתנגשות',`<p>שתי אלומות אור שנפגשות פשוט <b>עוברות זו דרך זו</b> וממשיכות כאילו כלום. אור לא מזיז אור.</p>${life('שתי חברות מאירות בפנסים של הטלפון בהצלבה. כל כתם אור על הקיר נשאר בדיוק במקומו, גם כשהאלומות נחתכות.')}<p>ועוד אחת: פנס שדולק שעות <b>לא נעשה קל יותר</b> באופן שאפשר למדוד. אור הוא לא ״חומר שנשפך״ מהפנס.</p>`),
+{t:'say',k:'להסביר במילים',q:'את רוצה לקרוא ספר בחדר חשוך ויש לך מנורת שולחן. לאן לכוון אותה – אל הפנים או אל הספר? נמקי.',pts:['לכוון אל <b>הספר</b>.','כדי לראות את הדף, אור צריך לפגוע בו.','הדף מחזיר את האור (מפזר אותו), וחלק ממנו נכנס לעין.','אם מאירים את הפנים – אור מהמנורה מסנוור אותנו, אבל מהדף מגיע מעט מאוד אור.']}
+]},
+/* ===== 2 ===== */
+{id:'shadow',ic:'🌓',title:'קרניים, צל וצללית',sub:'למה לצל יש לפעמים קצה חד ולפעמים מטושטש',steps:[
+I('חוק ראשון','אור הולך בקווים ישרים',`<p>בתוך חומר אחיד (אוויר, מים, זכוכית) אור מתקדם <b>בקו ישר</b>. לכן לא רואים מעבר לפינה, ולכן יש צל.</p><p>את הכיוון של האור מציירים בעזרת <span class="k">קרן</span>: קו ישר עם חץ. הקרן היא <b>ציור עזר שלנו</b>, לא חוט אמיתי.</p>${figBeams()}<p>הרבה קרניים יחד = <span class="k">אלומה</span>. יש שלוש צורות: מקבילה, מתפזרת ומתכנסת.</p>${trap('בציור קרן בלי <b>חץ</b> מורידים נקודות. וקווים מציירים עם <b>סרגל</b>.')}`),
+I('שני מושגים','צל וצללית – לא אותו דבר',`${figShadow({mode:'point',xo:130,s:0,id:'a'})}<ul class="clean"><li><span class="k">צללית</span> – הכתם הכהה <b>על המסך</b> (או על הרצפה).</li><li><span class="k">צל</span> – כל <b>האזור בחלל</b> שבין הגוף למסך, שאור לא מגיע אליו ישירות.</li></ul><p>איך מציירים? מהמקור מותחים שתי קרניים שנוגעות בדיוק <b>בקצוות</b> של הגוף, עד המסך. ביניהן – חושך.</p>${life('חשבי על זבוב שמטייל בין היד שלך לקיר: כשהוא בתוך ה<b>צל</b> הוא לא רואה את המנורה, גם אם הוא עדיין באוויר.')}`),
+{t:'sim',k:'סימולציה',title:'שחקי עם הצל',html:'<p>משימות: <b>1.</b> מקור נקודתי – קרבי את הגוף אל המקור. מה קורה לצללית? <b>2.</b> עברי לשני מקורות – איפה נוצר אזור אפור? <b>3.</b> במקור מורחב – הגדילי את המקור עד שהצל המלא נעלם.</p>',sim:'shadow'},
+I('סיכום הסימולציה','צל מלא וצל חלקי',`<table class="t"><tr><th>המקור</th><th>מה על המסך</th></tr><tr><td><b>נקודתי</b></td><td>רק צל מלא. קצה <b>חד</b>.</td></tr><tr><td><b>שני נקודתיים</b></td><td>צל מלא באמצע, ומשני צדיו צל חלקי <b>אחיד</b> (אליו מגיע אור ממקור אחד בלבד).</td></tr><tr><td><b>מורחב</b></td><td>צל מלא, וסביבו צל חלקי <b>הדרגתי</b> – קצה מטושטש.</td></tr></table>${iron('<b>הטריק: ״מה הפרעוש רואה״.</b> דמייני פרעוש שיושב על המסך ומסתכל לכיוון המקור. לא רואה אף מקור = צל מלא. רואה חלק = צל חלקי. רואה הכול = אזור מואר.')}${life('שחקן כדורגל במשחק לילה: כמה צללים בהירים, כי יש כמה עמודי תאורה. ביום מעונן כמעט אין צל – כל השמיים הם מקור ענק ומורחב.')}`),
+Q('שני מקורות נקודתיים, גוף ומסך. מה יראה פרעוש שיושב בנקודה <b>P</b>?','רק אחד משני המקורות',['את שני המקורות','אף אחד מהמקורות','את שני המקורות, אבל חלשים'],'P נמצאת באזור הצל החלקי: הקרן ממקור אחד נחסמת בגוף, והקרן מהשני עוברת. לכן האזור אפור ולא שחור.',figShadow({mode:'two',xo:130,s:16,id:'b',lab:false,pts:[[-44,'P']]})),
+Q('איך אפשר <b>להקטין</b> את הצללית על המסך (מקור נקודתי)?','להרחיק את הגוף מהמקור לכיוון המסך',['לקרב את הגוף אל המקור','להחליש את עוצמת האור','לצבוע את הגוף בצבע בהיר'],'ככל שהגוף קרוב למסך (ורחוק מהמקור), הקרניים שנוגעות בקצותיו נפתחות פחות. אפשר גם להרחיק את המקור או לקרב את המסך.'),
+I('חישוב','כמה ארוך הצל? משולשים דומים',`<p>מנורה בגובה ${mm('H')}, אדם בגובה ${mm('h')} עומד במרחק ${mm('d')} ממנה. מה אורך הצללית ${mm('L')}?</p>${figLamp({H:4,h:1.6,d:3})}<p>יש כאן שני משולשים <b>דומים</b> עם אותו קודקוד בקצה הצל: הגדול (עם המנורה) והקטן (עם האדם).</p>${eq(fr('h','H')+' = '+fr('L','d + L'))}${trap(`הבסיס של המשולש הגדול הוא ${mm('d + L')}, לא ${mm('d')}. זו הטעות הנפוצה.`)}`),
+{t:'solve',k:'פתרון מלא',title:'צל מתחת למנורה',q:'נורה נמצאת בגובה 2 מטר. נערה שגובהה 1.6 מטר עומדת במרחק 2 מטר ממנה. מה אורך הצללית על הקרקע?',steps:[figLamp({H:2,h:1.6,d:2})+'<p>מציירים: קרן מהנורה, נוגעת בראש, עד הקרקע. קצה הצל הוא נקודת המפגש עם הקרקע.</p>',`<p>משולשים דומים (זווית משותפת בקצה הצל + זווית ישרה):</p>${eq(fr('1.6','2')+' = '+fr('L','2 + L'))}`,`<p>כופלים בהצלבה:</p>${eq('1.6 · (2 + L) = 2L')}${eq('3.2 + 1.6L = 2L')}`,`<p>${mm('0.4L = 3.2')} ולכן ${mm('L = 8 m')}.</p><p>הגיוני? הנורה רק טיפה מעל הראש, הקרן כמעט אופקית – אז הצל ארוך מאוד. <b class="kg">8 מטר.</b></p>`]},
+{t:'gen',gen:'lamp',seed:11},{t:'gen',gen:'stick',seed:5},
+{t:'say',k:'להסביר במילים',q:'האם אפשר לסדר שני מקורות אור נקודתיים, גוף ומסך כך ש<b>לא יהיה אזור של צל מלא</b> על המסך? הסבירי.',pts:['כן.','כל מקור יוצר צללית משלו על המסך.','צל מלא קיים רק היכן ששתי הצלליות <b>חופפות</b>.','אם המקורות רחוקים מספיק זה מזה (או המסך רחוק מהגוף), הצלליות נפרדות – ואז בכל נקודה מגיע אור לפחות ממקור אחד.']}
+]},
+/* ===== 3 ===== */
+{id:'speed',ic:'⚡',title:'מהירות האור',sub:'s = v·t, שנת אור, ברק ורעם',steps:[
+I('מספר אחד לזכור','300,000 קילומטר בשנייה',`${eq('c = 3·10<sup>8</sup> m/s = 300,000 km/s')}<p>זה מהיר בצורה שקשה לדמיין. בשנייה אחת אור היה מקיף את כדור הארץ <b>שבע פעמים וחצי</b>.</p><table class="t"><tr><th>מאיפה לאיפה</th><th>כמה זמן לאור</th></tr><tr><td>קצה החדר אלייך</td><td>כמאית המיליונית של שנייה</td></tr><tr><td>הירח ⟵ כדור הארץ</td><td>קצת יותר משנייה</td></tr><tr><td>השמש ⟵ כדור הארץ</td><td>כ־8 דקות ו־20 שניות</td></tr><tr><td>הכוכב הקרוב הבא</td><td>4.2 <b>שנים</b></td></tr></table>${life('כשאת מסתכלת על שקיעה, את רואה את השמש כמו שהייתה לפני 8 דקות. אם היא הייתה ״נכבית״ עכשיו – היית מגלה רק עוד 8 דקות.')}`),
+I('הנוסחה היחידה','דרך = מהירות × זמן',`${eq('s = v · t')}${eq('t = '+fr('s','v')+' &nbsp;&nbsp;&nbsp; v = '+fr('s','t'))}<p>זו אותה נוסחה של נסיעה באוטו. 200 ק״מ במהירות 100 קמ״ש = שעתיים.</p>${trap('יחידות! אם המרחק ב<b>ק״מ</b> – מציבים 300,000. אם המרחק ב<b>מטרים</b> – מציבים '+mm('3·10<sup>8</sup>')+'. לא מערבבים.')}`),
+{t:'solve',k:'פתרון מלא',title:'מהשמש אלינו',q:'מרחק השמש מכדור הארץ הוא כ־150 מיליון ק״מ. כמה זמן לוקח לאור להגיע?',steps:[`<p>נתונים: ${mm('s = 150,000,000 km')}, ${mm('v = 300,000 km/s')}. מחפשים: ${mm('t')}.</p>`,eq('t = '+fr('s','v')+' = '+fr('150,000,000','300,000')),'<p>מצמצמים חמישה אפסים למעלה ולמטה: '+mm('1500 : 3 = 500')+'.</p><p>'+mm('t = 500 s')+'</p>','<p>לדקות: '+mm('500 : 60 = 8⅓')+' דקות, כלומר <b class="kg">8 דקות ו־20 שניות</b>.</p>']},
+{t:'gen',gen:'sunT',seed:3},
+I('שאלה שמכשילה','שנת אור – זמן או מרחק?',`<p>המילה ״שנה״ מבלבלת. אבל <span class="k">שנת אור היא יחידת אורך</span>: המרחק שאור עובר בריק בשנה אחת.</p>${box(`<p style="margin:0">בשנה יש ${mm('365·24·60·60 = 31,536,000')} שניות.</p><p style="margin:6px 0 0">${mm('300,000 · 31,536,000 ≈ 9.46·10<sup>12</sup> km')}</p>`)}<p>כמעט 9.5 אלף מיליארד קילומטר.</p>${life('גם אנחנו מדברים ככה: ״היא גרה <b>עשר דקות</b> מפה״ – אמרנו זמן, התכוונו למרחק. שנת אור זה בדיוק אותו רעיון.')}<p>הכוכב פרוקסימה קנטאורי נמצא במרחק 4.2 שנות אור: האור שלו הגיע אלינו אחרי 4.2 שנים, ואנחנו רואים אותו כפי שהיה <b>אז</b>.</p>`),
+Q('מה המשפט הנכון?','שנת אור היא מרחק – הדרך שאור עובר בריק בשנה',['שנת אור היא זמן – 365 ימים של אור','שנת אור היא המהירות של האור בשנה','שנת אור היא הזמן שלוקח לאור להגיע מהשמש'],'יחידת אורך. משתמשים בה כי המרחקים בין כוכבים גדולים מדי לקילומטרים.'),
+I('סיפור קצר','איך בכלל מדדו את זה?',`<ul class="clean"><li><b>גלילאו (1638):</b> שני אנשים עם פנסים על שתי גבעות במרחק כ־2 ק״מ. נכשל: אור עובר את זה בפחות ממאית אלפית השנייה, וזמן התגובה של אדם ארוך בהרבה.</li><li><b>רומר (1676):</b> עקב אחרי ירח של צדק וראה ״איחורים״ שתלויים במרחק מכדור הארץ. כך הוכיח שמהירות האור <b>סופית</b>. הערך שיצא מכך היה כ־214,000 ק״מ בשנייה.</li><li><b>היום:</b> 299,792,458 מטר בשנייה, והמטר עצמו מוגדר לפיה.</li></ul>${iron('<b>למה גלילאו נכשל ורומר הצליח?</b> אור מהיר מאוד – צריך <b>מרחק ענק</b> כדי שהזמן יהיה ארוך מספיק למדידה.')}`),
+I('מהחיים','ברק ואז רעם',`<p>הברק והרעם קורים <b>באותו רגע</b>. האור מגיע כמעט מיד. הקול איטי: כ־330 מטר בשנייה.</p><p>לכן: סופרים שניות מהברק עד הרעם וכופלים ב־330.</p>${box('<b>דוגמה:</b> 6 שניות ⟵ '+mm('330 · 6 = 1980 m')+' – הברק היה במרחק של כ־2 ק״מ.')}<p class="hint">קיצור לבית: כל 3 שניות ≈ קילומטר אחד.</p>`),
+{t:'gen',gen:'thunder',seed:8},{t:'gen',gen:'echo',seed:4},
+{t:'say',k:'להסביר במילים',q:'אם גלילאו היה עושה את הניסוי שלו בין שני מקומות במרחק <b>אסטרונומי</b> – האם היה מצליח?',pts:['כן, עקרונית.','במרחק עצום הזמן שהאור נע ארוך (שניות, דקות) – הרבה יותר מזמן התגובה של אדם.','אז אפשר למדוד את הזמן, ולחשב '+mm('v = s/t')+'.','(בהנחה שהפנסים חזקים מספיק כדי שיראו אותם.)']}
+]},
+/* ===== 4 ===== */
+{id:'reflect',ic:'🪞',title:'החזרת אור',sub:'זווית פגיעה = זווית החזרה, והאנך שכולם שוכחים',steps:[
+I('מהחיים','כמו כדור בקיר',`<p>זורקות כדור פינג־פונג ישר על הקיר – הוא חוזר ישר. זורקות באלכסון – הוא ממשיך באלכסון לצד השני, באותה זווית. אור במראה מתנהג אותו דבר.</p>${figMir(40,{i:'α',r:'β'})}<ul class="clean"><li><span class="k">קרן פוגעת</span> – מגיעה למראה.</li><li><span style="color:${K.out};font-weight:700">קרן מוחזרת</span> – יוצאת ממנה.</li><li><b>אנך</b> – קו מקווקו ב־90° למראה, בנקודת הפגיעה.</li><li>${mm('α')} – <b>זווית הפגיעה</b>: בין הקרן הפוגעת <b>לאנך</b>.</li><li>${mm('β')} – <b>זווית ההחזרה</b>: בין הקרן המוחזרת <b>לאנך</b>.</li></ul>`),
+I('שני החוקים','חוקי ההחזרה',`${iron(`<b>חוק א.</b> הקרן הפוגעת, האנך והקרן המוחזרת נמצאים <b>באותו מישור</b>.<br><b>חוק ב.</b> זווית ההחזרה שווה לזווית הפגיעה: ${mm('β = α')}.`)}<p>״אותו מישור״ בפשטות: אם מציירים את הקרן הפוגעת ואת האנך על דף – גם הקרן המוחזרת על הדף. היא לא קופצת אליך החוצה.</p>${trap('בפיזיקה מודדים זוויות <b>מהאנך</b>, לא מהמראה. אם נתון ״20° עם המראה״ – זווית הפגיעה היא '+mm('90° − 20° = 70°')+'.')}${figMir(70,{m:'20°',i:'70°'})}`),
+{t:'sim',k:'סימולציה',title:'סובבי את הקרן',html:`<p>שימי לב לשלושה מצבים: 0° (הקרן חוזרת על עצמה), 45° (פנייה של 90°), וקרוב ל־90° (כמעט ליטוף של המראה).</p><p>${mm('δ')} – <span class="k">זווית הסטייה</span>: בכמה הסתובבה הקרן מהכיוון המקורי שלה (הקו המקווקו).</p>`,sim:'mirror'},
+{t:'gen',gen:'refA',seed:21},{t:'gen',gen:'refB',seed:9},{t:'gen',gen:'refD',seed:2},
+{t:'solve',k:'פתרון מלא',title:'מראה נטויה',q:'מראה נשענת על שולחן ונטויה ב־30° ביחס אליו. קרן פוגעת בה, והזווית בין הקרן <b>למראה</b> היא 20°. מהי זווית ההחזרה?',steps:['<p>קודם מסננים רעש: ה־30° היא הזווית של המראה עם <b>השולחן</b>. חוק ההחזרה לא מתעניין בשולחן, רק במראה ובאנך שלה.</p>','<p>מציירים אנך למראה בנקודת הפגיעה (הוא נטוי, כי המראה נטויה).</p>',`<p>זווית הפגיעה: ${mm('90° − 20° = 70°')}.</p>`,'<p>זווית ההחזרה שווה לה: <b class="kg">70°</b>.</p>']},
+I('שני סוגי החזרה','למה קיר הוא לא מראה?',`${figRough()}<ul class="clean"><li><span class="k">החזרה מסודרת</span> – משטח חלק (מראה, מים שקטים, רדיד אלומיניום מתוח). אלומה מקבילה נשארת מקבילה, ולכן <b>רואים דמות</b>.</li><li><span class="kb">החזרה מפוזרת (פיזור)</span> – משטח מחוספס (קיר, דף, עץ). הקרניים יוצאות לכל הכיוונים, ולכן רואים את הקיר <b>מכל מקום</b> בחדר – אבל לא רואים בו דמות.</li></ul>${trap('גם בפיזור <b>כל קרן בודדת מקיימת את חוקי ההחזרה</b>. פשוט בכל נקודה האנך פונה לכיוון אחר.')}${life('מקמטים רדיד אלומיניום – והפנים שלך נעלמות ממנו. כביש רטוב בלילה נוצץ ומסנוור: המים מילאו את החריצים והפכו אותו למשטח חלק.')}`),
+Q('אור נופל על קיר לבן ומתפזר לכל הכיוונים. האם חוקי ההחזרה מתקיימים?','כן, לכל קרן בנפרד – אבל האנכים בכיוונים שונים',['לא, כי הקרניים יוצאות לכיוונים שונים','רק אם האלומה מגיעה בזווית 0°','רק בחלק מהקרניים, לפי צבע הקיר'],'הקיר מחוספס: בכל נקודה זעירה המשטח נוטה אחרת, ולכן האנך אחר. החוק נשמר בכל נקודה.'),
+I('עוד תכונה','הדרך הפיכה',`<p>אם נשלח אור <b>בדיוק הפוך</b>, לאורך הקרן המוחזרת, הוא יחזור בדיוק לאורך הקרן הפוגעת. לזה קוראים <span class="k">הפיכות מהלך האור</span>.</p>${life('אם את רואה במראה את העיניים של הנהג – גם הוא יכול לראות את שלך. המסלול בין העיניים עובד בשני הכיוונים (בתנאי שיש אור על שתיכם).')}`),
+{t:'solve',k:'אתגר',title:'מסובבים את המראה',q:'קרן פוגעת במראה. משאירים את הקרן במקום ומסובבים את <b>המראה</b> ב־10°. בכמה תסתובב הקרן המוחזרת?',steps:['<p>נניח שזווית הפגיעה הייתה '+mm('α')+'. הזווית בין הקרן הפוגעת למוחזרת: '+mm('2α')+'.</p>','<p>המראה הסתובבה ב־10°, ולכן גם <b>האנך</b> הסתובב ב־10°. זווית הפגיעה החדשה: '+mm('α + 10°')+'.</p>','<p>הזווית החדשה בין שתי הקרניים: '+mm('2(α + 10°) = 2α + 20°')+'.</p>','<p>הקרן הפוגעת לא זזה, אז כל ההבדל עבר למוחזרת: <b class="kg">20° – פי שניים</b>.</p>']}
+]},
+/* ===== 5 ===== */
+{id:'image',ic:'🖼️',title:'דמות במראה ושדה ראייה',sub:'איפה הדמות, מי רואה את מי, כמה מראות',steps:[
+I('מהחיים','איפה את, כשאת במראה?',`<p>את עומדת מטר מהמראה. הדמות שלך נראית <b>מאחורי</b> המראה, מטר בפנים. אבל מאחורי המראה יש קיר – אין שם כלום. אז מה קורה?</p>${figImg({m:8,m1:1,m2:8,O:[4,2],eye:[2.5,7],rays:true,img:true})}<p>אור יוצא מהעצם ${mm('O')}, פוגע במראה וחוזר לעין. המוח מניח שאור הולך תמיד ישר, אז הוא <b>ממשיך את הקרן אחורה</b> (הקו המקווקו) ומגיע לנקודה ${mm('I')}.</p>${iron('<b>דמות מדומה</b> – נקודת המפגש של <b>המשכי</b> הקרניים המוחזרות. האור עצמו לא עובר שם.')}`),
+I('הכלל','הדמות סימטרית לעצם',`<ul class="clean"><li>הקו ${mm('OI')} <b>מאונך</b> למראה.</li><li>המרחקים שווים: עצם–מראה = מראה–דמות.</li><li>הדמות <b>באותו גודל</b> כמו העצם.</li><li>הדמות <b>לא תלויה במקום של הצופה</b>.</li></ul><p>איך מוצאים על משבצות? סופרים משבצות מהעצם למראה, בקו ישר, וממשיכים אותו מספר מהצד השני. זהו.</p>${trap('הדמות נמצאת <b>מאחורי</b> המראה, לא ״על״ המראה. גם אם העצם לא בדיוק מול המראה – ממשיכים את קו המראה בקו מקווקו וסופרים.')}<p><b>שני תנאים לדמות:</b> (1) אור מהעצם פוגע במשטח. (2) המשטח מחזיר בצורה <b>מסודרת</b>.</p>${life('בחדר חשוך מול מראה עם פנס: מאירים על <b>עצמך</b>, לא על המראה. האור צריך לצאת ממך.')}`),
+{t:'sim',k:'סימולציה',title:'הזיזי את העצם ואת העין',html:'<p>משימות: <b>1.</b> הזיזי את העין – האם הדמות זזה? <b>2.</b> מצאי גובה עין שממנו כבר לא רואים את הדמות.</p>',sim:'image'},
+I('השלבים לציור','איך מציירים קרן מ־O לעין דרך המראה',`<ol class="clean"><li>מוצאים את הדמות ${mm('I')} (סימטרית).</li><li>מחברים <b>קו ישר</b> מ־${mm('I')} אל העין.</li><li>איפה שהקו חותך את המראה – שם נקודת הפגיעה.</li><li>מחברים את ${mm('O')} לנקודת הפגיעה, ומשם לעין. מוסיפים חצים.</li><li>החלק שמאחורי המראה – <b>מקווקו</b>.</li></ol>${iron('<b>״קודם I, אחר כך קרן.״</b> לא מנחשים את נקודת הפגיעה – הדמות נותנת אותה.')}<p>ומה אם הקו חותך רק את <b>ההמשך</b> של המראה? אז הדמות קיימת, אבל העין הזאת <b>לא רואה</b> אותה.</p>`),
+{t:'order',k:'סדר',q:'סדרי את שלבי הציור של קרן מ־O אל העין דרך מראה:',items:['מוצאים את הדמות I, סימטרית ל־O','מחברים קו ישר מ־I אל העין','מסמנים היכן הקו חותך את המראה','מחברים את O לנקודת החיתוך, ומשם לעין'],why:'קודם הדמות, אחר כך קו ישר לעין, ורק אז נקודת הפגיעה.'},
+I('שדה ראייה','מה רואים במראת הצד של האוטו?',`<p><span class="k">שדה ראייה</span> – כל האזור שהצופה רואה דרך המראה. איך מוצאים אותו?</p>${figFov({O:[6,2],m:[5,10],pts:[[12,2.5,'A'],[2,1.6,'B']],show:true})}<ol class="clean"><li>מוצאים את הדמות של <b>הצופה</b>: ${mm('I<sub>O</sub>')}.</li><li>ממנה מותחים שני קווים דרך <b>קצות המראה</b>.</li><li>האזור ביניהם, <b>בצד של הצופה</b>, הוא שדה הראייה (הירוק).</li></ol><p>כאן ${mm('O')} רואה את ${mm('A')} ולא את ${mm('B')}.</p>${life('כשמתקרבים למראה (או לחלון) רואים דרכה <b>יותר</b> מהנוף. הקווים מהדמות לקצוות נפתחים בזווית גדולה יותר.')}`),
+Q('הצופה בנקודה O. את מי הוא רואה דרך המראה?','את A ואת B',['רק את A','רק את C','את כולם'],'מוצאים את הדמות של O (סימטרית מתחת למראה), ומותחים קווים דרך קצות המראה. A ו־B בפנים, C בחוץ.',figFov({O:[7,3],m:[5,9],pts:[[6,1,'A'],[9.5,2,'B'],[14.5,3.5,'C']]})),
+Q('את רואה נוף במראה קטנה. את מתקרבת אליה. מה קורה?','רואים חלק גדול יותר מהנוף',['רואים חלק קטן יותר מהנוף','רואים בדיוק אותו חלק','הנוף נעלם כי הזווית השתנתה'],'כשמתקרבים, הדמות של העין מתקרבת למראה, והקווים דרך הקצוות נפתחים יותר – שדה הראייה גדל.'),
+{t:'gen',gen:'mirD',seed:6},{t:'gen',gen:'mirV',seed:13},
+I('כמה מראות','דמות של דמות',`<p>שתי מראות מאונכות וספל ביניהן – ורואים <b>שלוש</b> דמויות: אחת מכל מראה, ועוד אחת שנוצרת אחרי <b>שתי החזרות</b>.</p>${iron(`הדמות ${mm('I₁')} שנוצרה במראה א׳ משמשת כ״עצם״ עבור מראה ב׳. לכן ${mm('I₂')} סימטרית ל־${mm('I₁')} ביחס למראה ב׳ (או להמשך שלה).`)}<p>שתי מראות <b>מקבילות</b> זו מול זו? אינסוף דמויות, אחת אחרי השנייה.</p>${life('תא מדידה עם מראות משני הצדדים, או מעלית עם מראות: שורה אינסופית של ״את״. כל מראה משקפת את הדמויות של השנייה.')}`),
+I('שימושים','פריסקופ ומחזיר אור',`${figPeri(false)}<p><b>פריסקופ:</b> שתי מראות מקבילות ב־45°. כל אחת מפנה את האור ב־90°. ככה רואים מעל קיר או מתוך צוללת.</p>${figCorner()}<p><b>מחזיר אור פינתי:</b> שתי מראות מאונכות. אחרי שתי החזרות הקרן חוזרת <b>מקבילה</b> לכיוון שממנו באה – מכל זווית.</p>${life('המחזיר האדום על האופניים מלא בפינות קטנות כאלה, לכן הוא מחזיר את אור הפנסים ישר לנהג. גם על הירח הניחו מחזירים כאלה, ומודדים בלייזר את המרחק אליו.')}`),
+I('קצר ולעניין','ממה עשויה מראה?',`<p>היום מאדים <b>אלומיניום</b> בריק על זכוכית, והוא נדבק אליה בשכבה דקה (מחזיר כ־85%). ציפוי <b>כסף</b> מחזיר יותר (כ־95%), אבל נוטה להיפגם.</p><p>במראה ביתית הציפוי מאחורי הזכוכית. לכן יש בעצם <b>שתי</b> דמויות: אחת חזקה מהציפוי ואחת חלשה (כ־4%) מפני הזכוכית הקדמיים.</p>${life('הצמידי עט למראה: יש רווח בין הקצה לדמות שלו. זה עובי הזכוכית.')}`),
+{t:'say',k:'להסביר במילים',q:'שוטר רואה פושע דרך מראה. הוא מכוון <b>לייזר</b> ישר אל דמות הפושע שבמראה. האם הלייזר יפגע בפושע?',pts:['כן.','אור מהפושע פגע במראה והוחזר לעין השוטר.','מהלך האור <b>הפיך</b>: לייזר שיוצא מהשוטר באותו קו יפגע במראה באותה נקודה ויוחזר בדיוק לאורך הדרך המקורית – אל הפושע.','(מתאים לאור. קליע רגיל פשוט היה שובר את המראה.)']}
+]},
+/* ===== 6 ===== */
+{id:'snell',ic:'🥤',title:'שבירת אור וחוק סנל',sub:'למה הקשית נראית שבורה, ומה עושים עם sin',steps:[
+I('מהחיים','הקשית השבורה',`${figPencil()}<p>שימי קשית בכוס מים והסתכלי מהצד. היא נראית שבורה בקו המים. הקשית כמובן שלמה – <b>האור</b> שינה כיוון כשיצא מהמים לאוויר.</p>${iron('<b>שבירת אור</b> – שינוי כיוון של האור כשהוא <b>עובר מחומר שקוף אחד לאחר</b>.')}${life('דמייני עגלת קניות שעוברת באלכסון ממדרכה חלקה לדשא. הגלגל שנכנס ראשון לדשא נתקע קצת, השני עוד רץ – והעגלה <b>מסתובבת</b>. אם היא נכנסת ישר, שני הגלגלים מאטים יחד והיא לא פונה. ככה בדיוק אור.')}`),
+I('המילון','מה קורה בגבול',`${figRef({m1:'אוויר',m2:'זכוכית',n1:1,n2:1.5,a:50,li:'θ₁',lr:'θ₁',lt:'θ₂'})}<p>כשאור מגיע לגבול בין שני חומרים הוא מתחלק:</p><ul class="clean"><li><span style="color:${K.out};font-weight:700">חלק מוחזר</span> – לפי חוק ההחזרה הרגיל (<b>החזרה חלקית</b>).</li><li><span style="color:${K.refr};font-weight:700">חלק נכנס ונשבר</span> – זו <b>הקרן הנשברת</b>.</li></ul><p><span class="k">זווית השבירה</span> – בין הקרן הנשברת <b>לאנך</b>. שוב: תמיד מהאנך.</p>${life('בערב, כשיש אור בבית, את רואה בחלון גם את הרחוב וגם את עצמך. זו ההחזרה החלקית.')}`),
+I('הכיוון','לאן הקרן נוטה?',`<p>לכל חומר שקוף יש מספר שנקרא <span class="k">מקדם שבירה</span>, ${mm('n')}. ככל שהוא גדול יותר, החומר ״צפוף אופטית״ יותר ומכופף אור חזק יותר.</p><table class="t"><tr><th>חומר</th><th>n</th></tr><tr><td>ריק / אוויר</td><td>${mm('1')}</td></tr><tr><td>מים</td><td>${mm('1.33')}</td></tr><tr><td>זכוכית</td><td>${mm('1.5')}</td></tr><tr><td>יהלום</td><td>${mm('2.42')}</td></tr></table>${iron('<b>נכנסת לצפוף – מתקרבת לאנך</b> (זווית קטנה יותר).<br><b>יוצאת לדליל – מתרחקת מהאנך</b> (זווית גדולה יותר).<br><b>פגיעה ישרה (0°) – לא נשברת בכלל.</b>')}<p class="hint">זיכרון: ב<b>צפוף</b> – <b>צ</b>מוד לאנך. ב<b>דליל</b> – <b>ד</b>והרת החוצה.</p>`),
+Q('קרן עוברת מאוויר למים בזווית פגיעה של 40°. מה נכון לגבי זווית השבירה?','קטנה מ־40°',['שווה ל־40°','גדולה מ־40°','שווה ל־50°'],'נכנסת לחומר צפוף יותר ⟵ מתקרבת לאנך ⟵ הזווית קטנה.'),
+{t:'sim',k:'סימולציה',title:'מעבדת השבירה',html:'<p>משימות: <b>1.</b> אוויר ⟵ זכוכית: מה קורה ב־0°? <b>2.</b> השווי מים, זכוכית ויהלום באותה זווית – מי מכופף הכי חזק? <b>3.</b> עברי לזכוכית ⟵ אוויר ועלי לאט עד 45°. קורה שם משהו מפתיע (פרק הבא).</p><p class="hint">הקו הצהוב המקווקו – לאן הקרן הייתה ממשיכה בלי שבירה.</p>',sim:'refr'},
+I('חצי דקה של מתמטיקה','sin – רק כפתור במחשבון',`<p>${mm('sin')} (סינוס) הוא פונקציה שמקבלת זווית ומחזירה מספר בין 0 ל־1. לא צריך יותר מזה כאן.</p>${box(`<p style="margin:0"><b>זווית ⟵ מספר:</b> ${mm('sin 30° = 0.5')}</p><p style="margin:6px 0 0"><b>מספר ⟵ זווית:</b> ${mm('sin<sup>−1</sup>(0.5) = 30°')} &nbsp;(SHIFT ואז sin)</p>`)}${trap(`${mm('sin')} <b>לא</b> מתחלק יפה: אם הזווית גדלה פי 2, הסינוס לא גדל פי 2. לכן אסור לחלק זוויות ב־n – מחלקים <b>סינוסים</b>.`)}<p>בדקי שהמחשבון במצב <b>מעלות</b> (D או DEG): ${mm('sin 30')} חייב לתת ${mm('0.5')}. בכל תרגיל כאן מחכה לך גם מחשבון sin קטן.</p>`),
+I('החוק','חוק סנל',`<p>מודדים הרבה זוויות ומגלים: היחס בין <b>הזוויות</b> משתנה, אבל היחס בין <b>הסינוסים</b> קבוע – והוא בדיוק מקדם השבירה.</p>${SNE}<table class="t"><tr><th>באוויר</th><th>בזכוכית</th><th>יחס סינוסים</th></tr><tr><td>${mm('30°')}</td><td>${mm('19.5°')}</td><td>${mm('0.500 / 0.334 = 1.5')}</td></tr><tr><td>${mm('60°')}</td><td>${mm('35.3°')}</td><td>${mm('0.866 / 0.577 = 1.5')}</td></tr></table>${iron('<b>האוויר תמיד למעלה בשבר</b>, לא משנה אם האור נכנס או יוצא. הזווית באוויר היא תמיד הגדולה.')}<p>בגרף של ${mm('sin θ')} באוויר כפונקציה של ${mm('sin θ')} בחומר מקבלים <b>קו ישר דרך הראשית</b>, והשיפוע שלו הוא ${mm('n')}.</p>`),
+{t:'solve',k:'פתרון מלא',title:'מאוויר לזכוכית',q:'קרן פוגעת מהאוויר בזכוכית ('+mm('n = 1.5')+') בזווית פגיעה של 55°. מהן זווית ההחזרה וזווית השבירה?',steps:[figRef({m1:'אוויר',m2:'זכוכית',n1:1,n2:1.5,a:55,li:'55°',lt:'?'})+'<p><b>ציור.</b> אנך, קרן פוגעת, קרן מוחזרת, קרן נשברת – שמתקרבת לאנך.</p>','<p><b>החזרה:</b> תמיד שווה לזווית הפגיעה: 55°.</p>',`<p><b>סנל:</b></p>${eq(fr('sin 55°','sin θ')+' = 1.5')}${eq('sin θ = '+fr('0.819','1.5')+' = 0.546')}`,`<p>${mm('θ = sin<sup>−1</sup>(0.546) ≈ 33.1°')}</p><p><b>בדיקת היגיון:</b> 33° קטן מ־55°. נכנסנו לחומר צפוף – מתאים. <b class="kg">55° ו־33.1°</b></p>`]},
+{t:'gen',gen:'snIn',seed:31},{t:'gen',gen:'snIn',seed:32},
+{t:'solve',k:'פתרון מלא',title:'מזכוכית לאוויר',q:'קרן בתוך זכוכית ('+mm('n = 1.5')+') פוגעת בגבול עם האוויר בזווית 35°. מצאי את זווית השבירה באוויר.',steps:[figRef({m1:'זכוכית',m2:'אוויר',n1:1.5,n2:1,a:35,up:1,li:'35°',lt:'?'})+'<p>הפעם 35° היא הזווית <b>בזכוכית</b>, ומחפשים את זו שבאוויר.</p>',eq(fr('sin θ','sin 35°')+' = 1.5'),eq('sin θ = 1.5 · 0.574 = 0.860'),'<p>'+mm('θ ≈ 59.4°')+'. גדול מ־35° – התרחקנו מהאנך. <b class="kg">מתאים.</b></p>']},
+{t:'gen',gen:'snOut',seed:41},{t:'gen',gen:'snN',seed:17},
+{t:'say',k:'להסביר במילים',q:'מה ההבדל בין מה שקורה לקרן ב<b>זווית פגיעה 0°</b> לבין זווית אחרת, במעבר מאוויר לזכוכית?',pts:['בשני המקרים חלק מהאור מוחזר וחלק עובר.','ב־0° (לאורך האנך): החלק המוחזר חוזר על עקבותיו, והחלק שעובר ממשיך ישר – <b>בלי שבירה</b>.','בזווית אחרת: החלק המוחזר יוצא בזווית שווה, והחלק שעובר <b>נשבר</b> ומתקרב לאנך.']}
+]},
+/* ===== 7 ===== */
+{id:'tir',ic:'💎',title:'זווית קריטית והחזרה מלאה',sub:'סיבים אופטיים, מנסרות, ולמה יהלום נוצץ',steps:[
+I('מה קורה כשמגזימים','הקרן נכלאת',`<p>קרן יוצאת מזכוכית לאוויר ומתרחקת מהאנך. נגדיל את הזווית בזכוכית: בחוץ הקרן נשכבת יותר ויותר…</p>${figRef({m1:'זכוכית',m2:'אוויר',n1:1.5,n2:1,a:38,up:1,li:'38°',lt:rnd(asin(1.5*sin(38)),0)+'°'})}<p>…עד שבחוץ היא מגיעה ל־90°, ממש לאורך הגבול. מה יקרה אם נגדיל עוד? <b>אין לאן לצאת. כל האור חוזר פנימה.</b></p>${figRef({m1:'זכוכית',m2:'אוויר',n1:1.5,n2:1,a:52,up:1,li:'52°',lr:'52°'})}<p>זו <span class="k">החזרה פנימית מלאה</span>. הגבול מתנהג כמו מראה מושלמת, בלי שום ציפוי.</p>`),
+I('ההגדרה','הזווית הקריטית',`<p><span class="k">זווית קריטית</span> (או זווית גבול) ${mm('θ<sub>c</sub>')} – הזווית <b>בחומר הצפוף</b> שמתאימה ל־90° באוויר.</p><p>מציבים בחוק סנל 90° ו־${mm('sin 90° = 1')}:</p>${eq('sin θ<sub>c</sub> = '+fr('1','n'))}<table class="t"><tr><th>חומר</th><th>1/n</th><th>זווית קריטית</th></tr><tr><td>מים</td><td>${mm('0.752')}</td><td>${mm('48.8°')}</td></tr><tr><td>זכוכית</td><td>${mm('0.667')}</td><td>${mm('41.8° ≈ 42°')}</td></tr><tr><td>יהלום</td><td>${mm('0.413')}</td><td>${mm('24.4°')}</td></tr></table>${iron('<b>שני תנאים להחזרה מלאה – שניהם חובה:</b><br>1. האור נע מחומר <b>צפוף</b> אל חומר <b>דליל</b>.<br>2. זווית הפגיעה <b>גדולה מהקריטית</b> (או שווה לה).')}`),
+Q('באיזה מעבר <b>לא תיתכן</b> החזרה פנימית מלאה?','ממים לזכוכית',['מזכוכית למים','מיהלום לאוויר','ממים לאוויר'],'החזרה מלאה רק מצפוף לדליל. מים (1.33) לזכוכית (1.5) – זה מדליל לצפוף, והקרן תמיד מצליחה להיכנס.'),
+I('מפת החלטות','אור מגיע לגבול – מה יקרה?',`<ol class="clean"><li><b>זווית 0°?</b> ממשיך ישר (וקצת חוזר אחורה).</li><li><b>נכנס לחומר צפוף יותר?</b> נשבר ומתקרב לאנך + החזרה חלקית. תמיד.</li><li><b>יוצא לחומר דליל יותר?</b> מחשבים ${mm('θ<sub>c</sub>')} ומשווים:<ul class="clean"><li>קטן מהקריטית ⟵ נשבר ומתרחק מהאנך + החזרה חלקית.</li><li>גדול מהקריטית ⟵ החזרה מלאה, שום אור לא יוצא.</li></ul></li></ol>${trap('כשהמחשבון נותן <b>ERROR</b> ב־'+mm('sin<sup>−1</sup>')+' (כי יצא מספר גדול מ־1) – זו לא טעות. זה סימן ל<b>החזרה מלאה</b>.')}`),
+{t:'gen',gen:'crit',seed:3},{t:'gen',gen:'tirQ',seed:12},{t:'gen',gen:'tirQ',seed:29},
+{t:'solve',k:'שאלה קלאסית',title:'קרן במנסרה',q:'קרן פוגעת במאונך לדופן AB של מנסרת זכוכית ישרת זווית ושוות שוקיים ('+mm('n = 1.5')+'). תארי את המשך המסלול עד שהיא יוצאת.',steps:[figPrism()+'<p><b>דופן AB:</b> פגיעה במאונך, זווית 0°. אין שבירה – ממשיכה ישר.</p>','<p><b>דופן AC:</b> מציירים אנך ל־AC. הדופן נטויה ב־45°, ולכן זווית הפגיעה היא 45°.</p>','<p>אור בזכוכית שרוצה לצאת לאוויר. קריטית: 42°. '+mm('45° > 42°')+' ⟵ <b>החזרה פנימית מלאה</b>, בזווית 45°.</p>',figPrism({show:true})+'<p>45° + 45° = פנייה של 90°. הקרן יורדת ישר ופוגעת ב־BC במאונך ⟵ <b class="kg">יוצאת בלי שבירה</b>.</p>']},
+{t:'order',k:'סדר',q:'שיטת העבודה לכל קרן שמגיעה לגבול. סדרי:',items:['מזהים את קו הגבול בנקודת הפגיעה','מעלים אנך לגבול','מוצאים את זווית הפגיעה (מהאנך)','מחליטים: ישר, שבירה או החזרה מלאה','מחשבים בסנל וממשיכים לצייר'],why:'גבול ⟵ אנך ⟵ זווית ⟵ החלטה ⟵ חישוב.'},
+I('שימושים','איפה זה פוגש אותך',`${figFibre()}<p><b>סיב אופטי:</b> חוט זכוכית דק. האור נכנס בקצה אחד, פוגע בדופן שוב ושוב בזווית גדולה – ובכל פעם החזרה מלאה. גם כשהסיב מתעקל. כדי שאור לא יעבור מסיב לסיב, מצפים כל סיב בחומר בעל <b>מקדם שבירה נמוך יותר</b>.</p>${life('האינטרנט בבית מגיע בסיב אופטי. רופא מסתכל לתוך הקיבה דרך צרור סיבים. ויהלום נוצץ כי הזווית הקריטית שלו קטנה כל כך (24°), שאור שנכנס מוחזר בפנים שוב ושוב לפני שהוא יוצא.')}${figPeri(true)}<p><b>פריסקופ מנסרות:</b> עדיף על מראות כי אין ציפוי שמתקלף – המנסרה עמידה יותר.</p>`),
+{t:'say',k:'להסביר במילים',q:'ממלאים בקבוק במים, עושים חור בצד, ומאירים בלייזר דרך הבקבוק אל החור. האור <b>מתעקל יחד עם זרם המים</b>. הסבירי.',pts:['האור נע בתוך המים (צפוף) ופוגע בגבול עם האוויר (דליל).','הוא פוגע בדופן הזרם בזווית גדולה מהקריטית (48.8°).','לכן מתרחשת <b>החזרה פנימית מלאה</b>, שוב ושוב.','האור עצמו הולך בקווים ישרים קצרים בין החזרה להחזרה – והתוצאה עוקבת אחרי הזרם, כמו בסיב אופטי.']}
+]},
+/* ===== 8 ===== */
+{id:'depth',ic:'🏊',title:'עומק מדומה, חלון ושני חומרים',sub:'למה הבריכה נראית רדודה, וחוק סנל הכללי',steps:[
+I('מהחיים','הבריכה עמוקה ממה שהיא נראית',`${figDepth()}<p>אור מהמטבע יוצא מהמים ו<b>מתרחק מהאנך</b>. העין ממשיכה את הקרניים ישר אחורה – ורואה את המטבע <b>גבוה יותר</b> ממקומו.</p><ul class="clean"><li>${mm('H')} – <b>עומק אמיתי</b>.</li><li>${mm('h')} – <b>עומק מדומה</b> (נראה).</li></ul>${eq('h ≈ '+fr('H','n'))}<p class="hint">הנוסחה נכונה כשמסתכלים <b>ישר מלמעלה</b>.</p>${life('בגלל זה ילדים קופצים לבריכה ומופתעים שהמים עמוקים. וגם: הרגליים שלך נראות קצרות יותר כשאת עומדת במים.')}`),
+{t:'gen',gen:'depth',seed:7},{t:'gen',gen:'depthR',seed:15},
+Q('את עומדת על הסלע ורוצה לפגוע בדג עם <b>חץ</b>. לאן לכוון?','מתחת למקום שבו רואים את הדג',['בדיוק לאן שרואים את הדג','מעל המקום שבו רואים את הדג','לא משנה, החץ נשבר יחד עם האור'],'הדג נראה גבוה ממקומו האמיתי, אז מכוונים נמוך יותר. (החץ לא נשבר כמו אור. אבל עם <b>לייזר</b> – מכוונים ישר לדמות, כי מהלך האור הפיך.)'),
+I('חלון','למה הנוף דרך החלון לא נשבר?',`${figPane()}<p>הקרן נשברת <b>פעמיים</b>: בכניסה מתקרבת לאנך, ביציאה מתרחקת – בדיוק באותה מידה, כי הדפנות מקבילות.</p>${iron('הקרן יוצאת <b>מקבילה</b> לקרן שנכנסה, רק <b>מוסחת</b> קצת הצידה. זווית הסטייה: 0°.')}<p>החלון דק, אז ההסחה זעירה ולא שמים לב אליה.</p>${trap('<b>אין</b> החזרה פנימית מלאה בחלון: הזווית בפנים ('+mm('θ₂')+') נוצרה מכניסה מהאוויר, ולכן היא תמיד קטנה מהקריטית.')}`),
+I('הנוסחה הכללית','בין שני חומרים כלשהם',`<p>ומה אם אין אוויר בכלל – למשל מזכוכית למים? משתמשים בגרסה המלאה:</p>${SNG}<p>לכל צד: מקדם השבירה <b>שלו</b> כפול הסינוס של הזווית <b>שלו</b>. (עם אוויר מציבים 1 ומקבלים את הנוסחה המוכרת.)</p><p>והזווית הקריטית הכללית:</p>${eq('sin θ<sub>c</sub> = '+fr('n<sub>דליל</sub>','n<sub>צפוף</sub>'))}<p class="hint">שבר תקין של סינוס הוא תמיד קטן מ־1. אם יצא לך יותר – הפכת.</p><p>בזוויות <b>קטנות</b> (עד כ־10°) אפשר לקצר: ${mm('n₁·θ₁ ≈ n₂·θ₂')}, בלי סינוס.</p>`),
+{t:'solve',k:'פתרון מלא',title:'מזכוכית למים',q:'אור בזכוכית ('+mm('1.5')+') פוגע בגבול עם מים ('+mm('1.33')+') בזווית 40°. מה יקרה?',steps:['<p>מצפוף לדליל – שתי אפשרויות: שבירה או החזרה מלאה. קודם בודקים את הקריטית.</p>',eq('sin θ<sub>c</sub> = '+fr('1.33','1.5')+' = 0.887')+'<p>'+mm('θ<sub>c</sub> ≈ 62.5°')+'</p>','<p>40° קטן מ־62.5° ⟵ <b>אין</b> החזרה מלאה. חלק מוחזר (ב־40°) וחלק נשבר.</p>',eq('1.5 · sin 40° = 1.33 · sin θ')+eq('sin θ = 0.725')+`<p>${mm('θ ≈ 46.5°')} – התרחקה מהאנך. <b class="kg">מתאים.</b></p>`]},
+{t:'gen',gen:'snG',seed:19},
+{t:'solve',k:'אתגר',title:'עיגול האור בבריכה',q:'בקרקעית בריכה בעומק 1 מטר יש נורה קטנה. במים ('+mm('n = 1.33')+') האור יוצא לאוויר רק דרך <b>עיגול</b> על פני המים. מה הרדיוס שלו?',steps:['<p>קרניים שפוגעות בפני המים בזווית קטנה מהקריטית יוצאות. השאר חוזרות בהחזרה מלאה. לכן יש גבול – עיגול.</p>',eq('sin θ<sub>c</sub> = '+fr('1','1.33'))+'<p>'+mm('θ<sub>c</sub> = 48.8°')+'</p>','<p>משולש ישר זווית: הניצב האנכי הוא העומק (1 מ׳), והניצב האופקי הוא הרדיוס '+mm('R')+'. הזווית ליד הנורה שווה ל־'+mm('θ<sub>c</sub>')+' (זוויות מתחלפות).</p>',eq('R = 1 · tan 48.8° ≈ 1.14 m')+'<p>דג שמסתכל למעלה רואה את כל העולם שבחוץ דחוס בתוך עיגול כזה. <b class="kg">1.14 מטר</b></p>']},
+{t:'say',k:'להסביר במילים',q:'אדם על שפת בריכה מסתכל מטה. הסבירי מדוע הקרקעית נראית לו <b>גבוהה</b> ממה שהיא.',pts:['אור מנקודה בקרקעית יוצא מהמים לאוויר.','במעבר מצפוף לדליל הקרניים <b>מתרחקות מהאנך</b>.','העין רואה לפי <b>המשכי</b> הקרניים שהגיעו אליה, בקו ישר.','ההמשכים נפגשים בנקודה <b>גבוהה יותר</b> מהנקודה האמיתית – זו הדמות, והעומק נראה קטן יותר: '+mm('h ≈ H/n')+'.']}
+]},
+/* ===== 9 ===== */
+{id:'lens',ic:'🔍',title:'עדשה מרכזת',sub:'שלוש קרניים מיוחדות, ואיך תופסים דמות על מסך',steps:[
+I('מהחיים','זכוכית מגדלת ושמש',`<p>מחזיקות זכוכית מגדלת מול השמש, ועל הדף מופיעה נקודה בוהקת. קרני השמש מגיעות <b>מקבילות</b>, והעדשה מקפלת את כולן אל נקודה אחת.</p>${figFocus()}<ul class="clean"><li><span style="color:${K.bad};font-weight:700">מוקד ${mm('F')}</span> – הנקודה שבה נפגשות קרניים שהגיעו <b>מקבילות לציר</b>.</li><li><span class="k">רוחק מוקד ${mm('f')}</span> – המרחק מהעדשה למוקד.</li><li><b>ציר אופטי</b> – הקו שעובר באמצע העדשה, במאונך לה.</li></ul><p>עדשה <span class="k">קמורה</span> (שמנה באמצע) היא עדשה <b>מרכזת</b>. יש לה <b>שני מוקדים</b>, אחד בכל צד, <b>באותו מרחק</b>.</p>${life('לעולם לא מסתכלים על השמש דרך עדשה, ולא משאירים אותה מול חלון: הנקודה הזאת מבעירה נייר.')}`),
+I('הלב של הפרק','שלוש קרניים מיוחדות',`${figLens({f:3,u:5,h:2,num:true})}<p>מראש העצם יוצאות אינסוף קרניים. שלוש מהן קל לצייר:</p><ul class="clean"><li><span style="color:${K.in};font-weight:700">קרן 1 – מקבילה לציר</span> ⟵ אחרי העדשה עוברת <b>במוקד</b> ${mm('F₂')}.</li><li><span style="color:${K.out};font-weight:700">קרן 2 – דרך המוקד</span> ${mm('F₁')} ⟵ אחרי העדשה יוצאת <b>מקבילה</b> לציר.</li><li><span style="color:${K.ok};font-weight:700">קרן 3 – דרך מרכז העדשה</span> ⟵ ממשיכה <b>ישר</b>, בלי לסטות.</li></ul>${iron('<b>״מקביל ⟵ מוקד. מוקד ⟵ מקביל. מרכז ⟵ ישר.״</b><br>איפה שהן נפגשות – שם ראש הדמות. מספיק לצייר <b>שתיים</b>; השלישית היא בדיקה.')}`),
+Q('קרן יוצאת מראש העצם ומתקדמת <b>במקביל לציר</b>. מה יקרה לה אחרי העדשה?','היא תעבור דרך המוקד שמעבר לעדשה',['היא תמשיך במקביל לציר','היא תעבור דרך מרכז העדשה','היא תחזור לכיוון העצם'],'מקביל ⟵ מוקד. זו פשוט ההגדרה של מוקד.'),
+Q('מה כל כך נוח בקרן שעוברת דרך <b>מרכז</b> העדשה?','היא ממשיכה ישר בלי לסטות',['היא תמיד יוצאת מקבילה לציר','היא נעצרת בדיוק במוקד','היא מתחלקת לשתי קרניים'],'במרכז, שני צדי העדשה כמעט מקבילים – כמו חלון. ראינו שבחלון הקרן לא משנה כיוון, רק מוסחת מעט.'),
+{t:'solve',k:'שיטת המשבצות',title:'למצוא דמות בציור',q:'עצם בגובה 20 ס״מ ניצב במרחק 50 ס״מ מעדשה מרכזת שרוחק המוקד שלה 30 ס״מ. מצאי בעזרת סרטוט את מקום הדמות וגובהה.',steps:['<p><b>קנה מידה:</b> משבצת = 10 ס״מ. לכן העצם בגובה 2 משבצות, במרחק 5, והמוקדים במרחק 3 משבצות מכל צד.</p>',figLens({f:3,u:5,h:2,rays:[],img:false})+'<p>מציירים ציר, עדשה (חץ דו־ראשי), שני מוקדים ועצם (חץ למעלה).</p>',figLens({f:3,u:5,h:2,rays:[1],img:false})+'<p><b>קרן 1:</b> מקבילה לציר, ואז דרך '+mm('F₂')+'. להמשיך אותה רחוק!</p>',figLens({f:3,u:5,h:2,rays:[1,3],img:false})+'<p><b>קרן 3:</b> קו ישר דרך מרכז העדשה. הנה המפגש.</p>',figLens({f:3,u:5,h:2,num:true})+'<p>מהמפגש מעלים קו לציר – זו הדמות. סופרים: 7.5 משבצות מהעדשה, 3 משבצות גובה.</p><p>חזרה למציאות: <b class="kg">75 ס״מ מהעדשה, גובה 30 ס״מ, הפוכה וממשית.</b></p>']},
+{t:'order',k:'סדר',q:'סדרי את שלבי הסרטוט:',items:['בוחרים קנה מידה (משבצת = כמה ס״מ)','מציירים ציר, עדשה ושני מוקדים','מציירים את העצם כחץ על הציר','מעבירים שתי קרניים מראש העצם','מהמפגש מורידים או מעלים קו אנכי לציר – הדמות','סופרים משבצות וממירים חזרה לס״מ'],why:'קנה מידה ⟵ מערכת ⟵ עצם ⟵ קרניים ⟵ דמות ⟵ המרה.'},
+I('מהי דמות ממשית','דמות שאפשר לתפוס על מסך',`<p>במראה הדמות הייתה <b>מדומה</b>: רק המשכים של קרניים. כאן הקרניים <b>באמת נפגשות</b> – זו <span class="k">דמות ממשית</span>. אם נשים שם דף לבן, נראה עליו תמונה.</p><table class="t"><tr><th>ממשית (עדשה)</th><th>מדומה (מראה)</th></tr><tr><td>הקרניים עצמן נפגשות</td><td>רק ההמשכים נפגשים</td></tr><tr><td>אפשר לקלוט על מסך</td><td>אי אפשר לקלוט על מסך</td></tr><tr><td>הפוכה</td><td>ישרה</td></tr></table>${iron('המסך צריך לעמוד <b>בדיוק</b> במקום המפגש. לפני או אחרי – כל נקודה הופכת לכתם, והתמונה מטושטשת.')}${life('זה הפוקוס במצלמה ובמקרן: מזיזים עד שהתמונה חדה. ובעין שלך: העדשה יוצרת דמות ממשית והפוכה על הרשתית, והמוח הופך אותה.')}`),
+{t:'sim',k:'סימולציה',title:'תפסי את הדמות על המסך',html:'<p>הזיזי את המסך עד שהנר חד. נסי עם כל מרחקי הנר – ושימי לב מתי הדמות גדולה ומתי קטנה.</p>',sim:'screen'},
+{t:'sim',k:'סימולציה',title:'מהלך הקרניים כשהעצם מתקרב',html:`<p>רוחק המוקד 30 ס״מ. קרבי את העצם מ־120 עד 30 ועקבי אחרי הדמות. עצרי ב־30, בדיוק במוקד: מה קורה לקרניים?</p>`,sim:'lens'},
+I('מה חייבים לדעת','העדשה בשלוש שורות',`<ol class="clean"><li><b>מהלך הקרניים:</b> מקביל ⟵ מוקד. מוקד ⟵ מקביל. מרכז ⟵ ישר.</li><li><b>מקום הדמות:</b> איפה שהקרניים שיצאו מראש העצם נפגשות.</li><li><b>המסך:</b> שמים אותו בדיוק שם. הדמות תהיה <b>ממשית והפוכה</b>.</li></ol>${iron('<b>העצם מתקרב לעדשה ⟵ הדמות מתרחקת וגדלה.</b> אם העצם בדיוק במוקד – הקרניים יוצאות מקבילות, לא נפגשות, ואין דמות על שום מסך.')}<p class="hint">זה מה שנדרש למבחן מפרק העדשות: ציור הקרניים ומציאת הדמות על המסך, כמו בעמוד 175 בספר. נוסחאות עדשה – לא בחומר.</p>`),
+{t:'gen',gen:'lensV',seed:2},{t:'gen',gen:'lensH',seed:14},{t:'gen',gen:'lensDraw',seed:5},
+{t:'say',k:'להסביר במילים',q:'מה קורה לתמונה אם מרחיקים את המסך <b>מעבר</b> לנקודת המפגש של הקרניים? הסבירי.',pts:['התמונה מיטשטשת.','הקרניים מכל נקודה בעצם נפגשות בנקודה אחת ואז <b>ממשיכות ומתפזרות</b>.','על מסך רחוק יותר הן יוצרות <b>כתם</b> במקום נקודה.','כתמים של נקודות שכנות חופפים זה את זה – לכן התמונה לא חדה.']}
+]},
+/* ===== 10 ===== */
+{id:'exam',ic:'🎯',title:'איך חושבים במבחן',sub:'שיטה אחת לכל שאלה + בעיות משולבות',steps:[
+I('השיטה','חמישה צעדים לפני שמחשבים',`<ol class="clean"><li><b>מציירים.</b> גם אם יש ציור – מוסיפות עליו.</li><li><b>אנך</b> בכל נקודה שהאור פוגע בה.</li><li><b>מסמנים זוויות מהאנך.</b> נתנו זווית עם המשטח? ${mm('90° −')} ממנה.</li><li><b>שואלים: מה קורה כאן?</b> החזרה? שבירה? החזרה מלאה?</li><li><b>נוסחה, הצבה, בדיקת היגיון</b> (קרוב לאנך או רחוק?).</li></ol>${iron('בשאלת ״הסבירי״ כותבים שרשרת: <b>מה האור עושה ⟵ איזה חוק ⟵ מה רואה העין</b>.')}`),
+I('רשימת הטעויות','איפה מאבדים נקודות',`<table class="t"><tr><th>הטעות</th><th>הנכון</th></tr><tr><td>מודדים זווית מהמראה</td><td>תמיד מהאנך</td></tr><tr><td>מחלקים זווית ב־n</td><td>מחלקים <b>סינוס</b> ב־n</td></tr><tr><td>שוכחים את ההחזרה החלקית</td><td>בכל גבול יש גם קרן מוחזרת</td></tr><tr><td>״החזרה מלאה״ בכניסה לזכוכית</td><td>רק ביציאה מצפוף לדליל</td></tr><tr><td>שוברים קרן בפגיעה ישרה</td><td>ב־0° אין שבירה</td></tr><tr><td>שנת אור = זמן</td><td>מרחק</td></tr><tr><td>קרן בלי חץ, קו בלי סרגל</td><td>חץ לכל קרן; המשכים – מקווקו</td></tr><tr><td>שוכחים קנה מידה בעדשה</td><td>להמיר משבצות לס״מ</td></tr></table>`),
+{t:'solve',k:'בעיה משולבת 1',title:'שלוש זוויות',q:'קרן באוויר פוגעת בגוש זכוכית ('+mm('n = 1.5')+') כך שהיא יוצרת זווית של <b>40° עם פני הזכוכית</b>. מצאי את זווית הפגיעה, ההחזרה והשבירה.',steps:[figRef({m1:'אוויר',m2:'זכוכית',n1:1,n2:1.5,a:50,lm:'40°',lt:'?'})+'<p>40° היא עם <b>המשטח</b>. מלכודת!</p>','<p>זווית הפגיעה: '+mm('90° − 40° = 50°')+'. זווית ההחזרה: 50°.</p>',eq('sin θ = '+fr('sin 50°','1.5'))+eq('sin θ = '+fr('0.766','1.5')+' = 0.511'),'<p>'+mm('θ ≈ 30.7°')+'. <b class="kg">50°, 50°, 30.7°.</b></p>']},
+{t:'solve',k:'בעיה משולבת 2',title:'מה מקדם השבירה?',q:'תלמידה הטילה אור מהאוויר על חומר שקוף. ב־30° באוויר נמדדו 21° בחומר, וב־60° באוויר – 38.2°. (א) מה מקדם השבירה? (ב) מה הזווית הקריטית?',steps:[`<p>מחשבים יחס סינוסים בכל מדידה:</p>${eq(fr('sin 30°','sin 21°')+' = '+fr('0.500','0.358')+' = 1.40')}${eq(fr('sin 60°','sin 38.2°')+' = '+fr('0.866','0.618')+' = 1.40')}`,'<p>(א) היחס קבוע, כמצופה מחוק סנל: <b class="kg">n = 1.4</b>. במבחן עם גרף: שיפוע הקו של '+mm('sin θ')+' באוויר מול '+mm('sin θ')+' בחומר.</p>',eq('sin θ<sub>c</sub> = '+fr('1','1.4')+' = 0.714'),'<p>(ב) '+mm('θ<sub>c</sub> ≈ 45.6°')+'. אור שפוגע מבפנים בזווית גדולה מזה – לא ייצא.</p>']},
+{t:'solve',k:'בעיה משולבת 3',title:'הקרן הנשברת מאונכת למוחזרת',q:'קרן פוגעת מהאוויר בזכוכית ('+mm('n = 1.5')+'). הזווית בין הקרן המוחזרת לקרן הנשברת היא 90°. מה זווית הפגיעה?',steps:['<p>על צד אחד של האנך: זווית ההחזרה '+mm('α')+', אחר כך 90°, אחר כך זווית השבירה '+mm('β')+'. ביחד 180° (לאורך האנך).</p>','<p>לכן '+mm('α + β = 90°')+', כלומר '+mm('β = 90° − α')+'.</p>','<p>סנל: '+mm('sin α = 1.5 · sin(90° − α)')+'. ומשום ש־'+mm('sin(90° − α) = cos α')+':</p>'+eq('tan α = 1.5'),'<p>'+mm('α = tan<sup>−1</sup>(1.5) ≈ 56.3°')+'. <b class="kg">בדיקה:</b> '+mm('β = 33.7°')+', ו־'+mm('sin 56.3° / sin 33.7° = 1.5')+'. ✓</p>']},
+{t:'solve',k:'בעיה משולבת 4',title:'מראה באורך חצי',q:'את רוצה לראות את עצמך <b>במלוא הגובה</b> במראה אנכית. גובהך 1.60 מטר. מה אורך המראה המינימלי?',steps:['<p>הדמות שלך עומדת מאחורי המראה באותו מרחק ובאותו גובה: 1.60 מטר.</p>','<p>מהעין מותחים קווים לראש הדמות ולרגלי הדמות. המראה נמצאת <b>בדיוק באמצע</b> הדרך בין העין לדמות.</p>','<p>שני משולשים דומים ביחס 1:2 (קטע אמצעים!). לכן המראה הדרושה היא חצי מגובה הדמות.</p>','<p><b class="kg">80 ס״מ</b> – ולא משנה באיזה מרחק עומדים.</p>']},
+{t:'match',k:'התאמה',q:'התאימי תופעה להסבר:',pairs:[['קשית נראית שבורה','שבירת אור'],['סיב אופטי','החזרה פנימית מלאה'],['קיר נראה מכל כיוון','החזרה מפוזרת'],['ליקוי, צל על הרצפה','אור נע בקווים ישרים'],['תמונה על מסך המקרן','דמות ממשית של עדשה']]},
+I('לילה לפני','מה לשים בתיק ומה בראש',`<ul class="clean"><li>סרגל, מד זווית, עיפרון, מחק, <b>מחשבון במצב D/DEG</b>.</li><li>פתחי את <b>דף הנוסחאות</b> בעמוד הבית ונסי לשחזר אותו על דף ריק.</li><li>עשי מבחן אחד מכאן. הסתכלי רק על הטעויות – וחזרי לפרק שלהן.</li><li>בספר: עדיף לפתור 2–3 תרגילים מסוף כל פרק עם <b>סרטוט ביד</b>. זה הדבר היחיד שמסך לא מחליף.</li></ul>${iron('במבחן, אם נתקעת: ציירי אנך. ברוב השאלות זה פותח את הפקק.')}`)
+]}
+];
+
+/* ---------- generators: r => item ---------- */
+const MED=[['מים',1.33],['זכוכית',1.5],['יהלום',2.42]];
+const RT='עגלי לספרה אחת אחרי הנקודה.';
+const G={
+lamp(r){const [H,h,d]=pick(r,[[3,1.5,2],[4,1.6,3],[5,1,4],[6,1.5,6],[4,1,6],[2.4,1.6,1.5],[3,1,4],[5,1.5,7]]);const Le=rnd(h*d/(H-h),3);return N(`פנס רחוב בגובה ${mm(H+' m')}. גוף בגובה ${mm(h+' m')} עומד במרחק ${mm(d+' m')} מהעמוד. מה אורך הצללית L (במטרים)?`,Le,.03,Le+' m',`משולשים דומים: ${mm(`${h}/${H} = L/(${d} + L)`)}. כפל בהצלבה: ${mm(`${h}·(${d} + L) = ${H}·L`)}, ולכן ${mm(`${rnd(h*d,2)} = ${rnd(H-h,2)}·L`)} ו־${mm('L = '+Le+' m')}.`,{fig:figLamp({H,h,d}),unit:'מטר'})},
+stick(r){const [a,x,D0]=pick(r,[[3,2,8],[2,3,9],[4,2,6],[5,4,12],[10,20,60],[6,3,10],[8,40,100]]);const y=a*D0/x;return N(`מקור אור נקודתי. מקל באורך ${mm(a+' cm')} ניצב במרחק ${mm(x+' cm')} מהמקור, במקביל למסך. המסך במרחק ${mm(D0+' cm')} <b>מהמקור</b>. מה אורך הצללית (בס״מ)?`,y,.05,y+' cm',`משולשים דומים עם קודקוד במקור: הצללית גדולה מהמקל פי ${mm(`${D0}/${x} = ${rnd(D0/x,2)}`)}. לכן ${mm(`${a} · ${rnd(D0/x,2)} = ${y} cm`)}.`,{unit:'ס״מ'})},
+sunT(r){const [n,s]=pick(r,[['כוכב הלכת חמה (מהשמש)',60],['כוכב הלכת נוגה (מהשמש)',108],['מאדים (מהשמש)',228],['חללית',45],['חללית',90],['צדק (מהשמש)',780]]);const t=s*1e6/3e5;return N(`${n==='חללית'?'חללית נמצאת':n.replace(' (מהשמש)','')+' נמצא'} במרחק ${mm(s)} מיליון ק״מ ${n==='חללית'?'מכדור הארץ':'מהשמש'}. כמה <b>שניות</b> לוקח לאור לעבור את הדרך?`,t,.6,com(t)+' s',`${mm('t = s/v')} = ${mm(`${com(s*1e6)} / 300,000 = ${com(t)} s`)}${t>60?` (${rnd(t/60,1)} דקות)`:''}.`,{unit:'שניות'})},
+echo(r){const t=pick(r,[2,2.4,2.6,3,4,5]);const s=t/2*3e5;return N(`שולחים הבזק לייזר אל מחזיר אור רחוק. ההבזק חוזר אחרי ${mm(t+' s')}. מה המרחק אל המחזיר, ב<b>ק״מ</b>?`,s,s*.002,com(s)+' km',`האור עשה את הדרך <b>הלוך ושוב</b>, אז לכיוון אחד: ${mm(`${t}/2 = ${t/2} s`)}. המרחק: ${mm(`300,000 · ${t/2} = ${com(s)} km`)}.`,{unit:'ק״מ'})},
+thunder(r){const t=pick(r,[2,3,4,5,8,10]);return N(`ראית ברק, ואחרי ${mm(t+' s')} שמעת רעם. מהירות הקול ${mm('330 m/s')}. באיזה מרחק (במטרים) היה הברק?`,330*t,5,com(330*t)+' m',`האור מגיע כמעט מיד, אז הזמן הוא של הקול: ${mm(`330 · ${t} = ${com(330*t)} m`)}.`,{unit:'מטר'})},
+dist(r){const t=pick(r,[2,3,10,20,100]);return N(`כמה <b>ק״מ</b> עובר אור בריק במשך ${mm(t+' s')}?`,t*3e5,t*300,com(t*3e5)+' km',`${mm('s = v·t')} = ${mm(`300,000 · ${t} = ${com(t*3e5)} km`)}.`,{unit:'ק״מ'})},
+refA(r){const g=pick(r,[15,20,25,35,40,50,55,65]);return N(`קרן פוגעת במראה ויוצרת זווית של ${mm(g+'°')} <b>עם המראה</b>. מהי זווית ההחזרה?`,90-g,.01,(90-g)+'°',`זוויות מודדים מהאנך: ${mm(`90° − ${g}° = ${90-g}°`)}. זווית ההחזרה שווה לזווית הפגיעה.`,{fig:figMir(90-g,{m:g+'°',r:'?'}),unit:'°'})},
+refB(r){const a=pick(r,[20,25,30,35,40,55]);return N(`הזווית בין הקרן הפוגעת לקרן המוחזרת היא ${mm(2*a+'°')}. מהי זווית הפגיעה?`,a,.01,a+'°',`האנך חוצה את הזווית בין שתי הקרניים: ${mm(`${2*a}° : 2 = ${a}°`)}.`,{fig:figMir(a,{both:2*a+'°'}),unit:'°'})},
+refD(r){const a=pick(r,[20,30,40,50,60,70]);return N(`זווית הפגיעה במראה היא ${mm(a+'°')}. מהי <b>זווית הסטייה</b> δ של הקרן מהכיוון המקורי?`,180-2*a,.01,(180-2*a)+'°',`${mm(`δ = 180° − 2·${a}° = ${180-2*a}°`)}. (בציור: הזווית בין ההמשך המקווקו של הקרן הפוגעת לבין הקרן המוחזרת.)`,{fig:figMir(a,{i:a+'°',ext:'δ'}),unit:'°'})},
+mirD(r){const a=pick(r,[1.5,2,2.5,3,4]),m=pick(r,[.5,1]);return N(`עמדת במרחק ${mm(a+' m')} ממראה, ואז התקרבת אליה ב־${mm(m+' m')}. מה המרחק <b>בינך לבין הדמות שלך</b> עכשיו (במטרים)?`,2*(a-m),.01,2*(a-m)+' m',`עכשיו המרחק מהמראה ${mm(`${a} − ${m} = ${a-m} m`)}, והדמות באותו מרחק מאחור: ${mm(`2 · ${a-m} = ${2*(a-m)} m`)}.`,{unit:'מטר'})},
+mirV(r){const v=pick(r,[1,2,3,4]);return N(`את הולכת לעבר מראה במהירות ${mm(v+' m/s')}. באיזו מהירות מתקרבות את והדמות שלך <b>זו לזו</b> (מטר בשנייה)?`,2*v,.01,2*v+' m/s',`בכל שנייה את מתקרבת למראה ${v} מ׳, וגם הדמות מתקרבת אליה ${v} מ׳. יחד: ${mm(2*v+' m/s')}.`,{unit:'מ׳/ש׳'})},
+snIn(r){const [m,n]=pick(r,MED),a=pick(r,[20,25,35,40,45,50,60,65,70]),b=asin(sin(a)/n);return N(`קרן עוברת מאוויר ל${m} (${mm('n = '+n)}) בזווית פגיעה ${mm(a+'°')}. מהי זווית השבירה? ${RT}`,b,.35,rnd(b)+'°',`${mm(`sin θ = sin ${a}° / ${n}`)} ${mm(`= ${sin(a).toFixed(3)} / ${n} = ${(sin(a)/n).toFixed(3)}`)}, ולכן ${mm('θ ≈ '+rnd(b)+'°')}. קטן מ־${a}° – התקרבה לאנך.`,{fig:figRef({m1:'אוויר',m2:m,n1:1,n2:n,a,li:a+'°',lt:'?'}),unit:'°',calc:1})},
+snOut(r){const [m,n,a]=pick(r,[['מים',1.33,20],['מים',1.33,30],['מים',1.33,40],['זכוכית',1.5,20],['זכוכית',1.5,25],['זכוכית',1.5,30],['יהלום',2.42,15],['יהלום',2.42,20]]),b=asin(sin(a)*n);return N(`קרן בתוך ${m} (${mm('n = '+n)}) פוגעת בגבול עם האוויר בזווית ${mm(a+'°')}. מהי זווית השבירה באוויר? ${RT}`,b,.4,rnd(b)+'°',`האוויר למעלה בשבר: ${mm(`sin θ = ${n} · sin ${a}°`)} ${mm(`= ${(n*sin(a)).toFixed(3)}`)}, ולכן ${mm('θ ≈ '+rnd(b)+'°')}. גדול מ־${a}° – התרחקה מהאנך.`,{fig:figRef({m1:m,m2:'אוויר',n1:n,n2:1,a,up:1,li:a+'°',lt:'?'}),unit:'°',calc:1})},
+snN(r){const [n,a]=pick(r,[[1.4,40],[1.6,50],[1.36,45],[1.7,60],[1.45,35],[2,50]]),b=rnd(asin(sin(a)/n));const v=sin(a)/sin(b);return N(`קרן נכנסת מאוויר לחומר לא מוכר: בזווית ${mm(a+'°')} באוויר נמדדו ${mm(b+'°')} בחומר. מהו מקדם השבירה? עגלי לשתי ספרות אחרי הנקודה.`,v,.02,v.toFixed(2),`${mm(`n = sin ${a}° / sin ${b}°`)} ${mm(`= ${sin(a).toFixed(3)} / ${sin(b).toFixed(3)} ≈ ${v.toFixed(2)}`)}.`,{fig:figRef({m1:'אוויר',m2:'חומר',n1:1,n2:n,a,li:a+'°',lt:b+'°'}),calc:1})},
+snG(r){const [A,n1,B,n2,a]=pick(r,[['מים',1.33,'זכוכית',1.5,40],['מים',1.33,'זכוכית',1.5,55],['זכוכית',1.5,'מים',1.33,30],['זכוכית',1.5,'מים',1.33,50],['מים',1.33,'יהלום',2.42,60]]),b=asin(n1*sin(a)/n2);return N(`קרן עוברת מ${A} (${mm(n1)}) ל${B} (${mm(n2)}) בזווית פגיעה ${mm(a+'°')}. מהי זווית השבירה? ${RT}`,b,.4,rnd(b)+'°',`${mm(`${n1}·sin ${a}° = ${n2}·sin θ`)}. ${mm(`sin θ = ${(n1*sin(a)).toFixed(3)} / ${n2} = ${(n1*sin(a)/n2).toFixed(3)}`)}, ולכן ${mm('θ ≈ '+rnd(b)+'°')}.`,{fig:figRef({m1:A,m2:B,n1,n2,a,li:a+'°',lt:'?'}),unit:'°',calc:1})},
+crit(r){const n=pick(r,[1.33,1.36,1.5,1.6,1.7,2,2.42]),c=asin(1/n);return N(`מקדם השבירה של חומר שקוף הוא ${mm(n)}. מהי הזווית הקריטית שלו מול אוויר? ${RT}`,c,.35,rnd(c)+'°',`${mm(`sin θ<sub>c</sub> = 1/${n} = ${(1/n).toFixed(3)}`)}, ולכן ${mm('θ<sub>c</sub> ≈ '+rnd(c)+'°')}.`,{unit:'°',calc:1})},
+tirQ(r){const [m,n]=pick(r,MED),c=asin(1/n),up=r()<.5;let a=Math.round(up?c+6+r()*12:c-6-r()*10);const tir=a>c;const A='החזרה פנימית מלאה – שום אור לא יוצא לאוויר',B='חלק יוצא לאוויר ומתרחק מהאנך, וחלק מוחזר',C='חלק יוצא לאוויר ומתקרב לאנך, וחלק מוחזר',E='כל האור יוצא לאוויר בלי לשנות כיוון';return Object.assign(Q(`אור בתוך ${m} (${mm('n = '+n)}) פוגע בגבול עם האוויר בזווית ${mm(a+'°')}. מה יקרה?`,tir?A:B,[tir?B:A,C,E],`${mm(`sin θ<sub>c</sub> = 1/${n}`)}, כלומר הזווית הקריטית ${mm(rnd(c)+'°')}. ${mm(a+'°')} ${tir?'גדולה ממנה, והאור מגיע מחומר צפוף לדליל – לכן החזרה מלאה.':'קטנה ממנה – לכן יש שבירה (התרחקות מהאנך) והחזרה חלקית.'}`),{calc:1})},
+depth(r){const H=pick(r,[1,2,3,4,1.5,6]);const h=H/1.33;return N(`עומק הבריכה ${mm(H+' m')} (${mm('n = 1.33')}). מה העומק ה<b>מדומה</b> למי שמסתכל ישר מלמעלה? עגלי לשתי ספרות אחרי הנקודה.`,h,.02,h.toFixed(2)+' m',`${mm(`h ≈ H/n = ${H}/1.33 ≈ ${h.toFixed(2)} m`)}. נראית רדודה יותר – הגיוני.`,{unit:'מטר'})},
+depthR(r){const h=pick(r,[1,1.2,1.5,1.8,2,3]);const H=h*1.33;return N(`בריכה <b>נראית</b> מלמעלה בעומק ${mm(h+' m')} (${mm('n = 1.33')}). מה העומק ה<b>אמיתי</b>? עגלי לשתי ספרות אחרי הנקודה.`,H,.02,H.toFixed(2)+' m',`${mm('h ≈ H/n')}, ולכן ${mm(`H ≈ h·n = ${h} · 1.33 = ${H.toFixed(2)} m`)}. האמיתי תמיד גדול מהנראה.`,{unit:'מטר'})},
+lensV(r){const [f,u,h]=pick(r,LC),q=pick(r,[5,10,20]),v=u*f/(u-f);return N(`בסרטוט: עצם, עדשה מרכזת ושני מוקדים. כל משבצת = ${mm(q+' cm')}. באיזה מרחק <b>מהעדשה</b> (בס״מ) צריך להעמיד מסך כדי לקבל עליו דמות חדה?`,v*q,q*.26,v*q+' cm',`המסך צריך לעמוד במקום שבו הקרניים נפגשות: ${v} משבצות מהעדשה. ${mm(`${v} · ${q} = ${v*q} cm`)}.`,{fig:figLens({f,u,h,img:false}),unit:'ס״מ'})},
+lensH(r){const [f,u,h]=pick(r,LC),q=pick(r,[5,10,20]),v=u*f/(u-f),hi=h*v/u;return N(`כל משבצת בסרטוט = ${mm(q+' cm')}. מה <b>גובה</b> הדמות (בס״מ)?`,hi*q,q*.26,hi*q+' cm',`ראש הדמות במקום שבו הקרניים נפגשות, ${hi} משבצות מתחת לציר. ${mm(`${hi} · ${q} = ${hi*q} cm`)}. הדמות הפוכה.`,{fig:figLens({f,u,h,img:false}),unit:'ס״מ'})},
+lensDraw(r){const [f,u,h]=pick(r,LC),q=10,v=u*f/(u-f);return N(`על דף משבצות: עדשה מרכזת עם ${mm(`f = ${f*q} cm`)}, ועצם בגובה ${mm(h*q+' cm')} במרחק ${mm(u*q+' cm')} ממנה. ציירי שתי קרניים ומצאי: באיזה מרחק מהעדשה (בס״מ) הדמות?`,v*q,3,v*q+' cm',`זה הסרטוט (משבצת = 10 ס״מ):${figLens({f,u,h,num:true})}הקרניים נפגשות ${v} משבצות מהעדשה: ${mm(v*q+' cm')}.`,{unit:'ס״מ'})}
+};
+const LC=[[2,4,2],[2,6,2],[2,3,1],[3,6,2],[4,6,1],[2,6,4],[3,6,1],[2,4,1]];
+CH.forEach(c=>{c.steps=c.steps.map(s=>s.t==='gen'?Object.assign(G[s.gen](rng(s.seed)),{topic:'תרגול'}):s)});
+
+/* ---------- exam bank ---------- */
+const FQ=[[34,'P'],[-60,'P'],[0,'P']];
+const BANK={
+'אור, קרניים וצל':[
+Q('מה חייב לקרות כדי שנראה כיסא?','אור שיצא מהכיסא נכנס לעין',['אור שיצא מהעין פוגע בכיסא','הכיסא צריך להיות מקור אור','הכיסא צריך להיות בצבע בהיר'],'רואים גוף רק כשאור ממנו מגיע לעין. הכיסא מחזיר אור שהגיע אליו ממקור אחר.'),
+Q('איזו רשימה כוללת <b>רק</b> מקורות אור?','שמש, ברק, נורה דולקת',['ירח, שמש, נר דולק','מראה, נורה, גפרור דולק','מסך קולנוע, ברק, שמש'],'הירח, המראה ומסך הקולנוע רק מחזירים אור שהגיע ממקום אחר.'),
+Q('בלילה ערפילי רואים היטב את אלומות הפנסים של מכונית. למה?','טיפות הערפל מפזרות אור אל העין',['הערפל מגביר את עוצמת האור','האור בערפל נע לאט יותר','הטיפות הן מקורות אור קטנים'],'את האור עצמו לא רואים. רואים את הטיפות שמחזירות (מפזרות) חלק מהאור לכיוון שלנו.'),
+Q('מחממים מוט ברזל עוד ועוד. איך משתנה האור שהוא פולט?','מתחזק, ועובר מאדום לכיוון לבן',['מתחזק, ועובר מלבן לכיוון אדום','נחלש, ועובר מאדום לכיוון לבן','העוצמה גדלה, הצבע לא משתנה'],'מקור לוהט: טמפרטורה גבוהה יותר ⟵ אור חזק יותר וצבע לבן יותר.'),
+Q('מה קובע את צבע האור של נורת ניאון?','סוג הגז שבתוך הנורה',['הטמפרטורה של הגז','האורך של הנורה','הצבע של הקיר שמאחוריה'],'זה מקור שאינו לוהט: זרם חשמלי בגז, והגז קובע את הצבע.'),
+Q('שתי אלומות אור מפנסים נפגשות באוויר. מה קורה?','כל אחת ממשיכה בדרכה ללא שינוי',['הן מוחזרות זו מזו','הן מתאחדות לאלומה אחת','שתיהן נחלשות בנקודת המפגש'],'אלומות אור עוברות זו דרך זו בלי להשפיע.'),
+Q('מהי <b>קרן</b> אור בפיזיקה?','קו עם חץ שמתאר את כיוון האור',['חוט דק מאוד של אור אמיתי','אלומה שיוצאת רק מלייזר','הגבול שבין אור לצל'],'קרן היא מודל גאומטרי – ציור עזר לכיוון ההתקדמות.'),
+Q('איזו עובדה מראה שאור נע בקווים ישרים?','נוצרים צללים',['לברק ולרעם יש הפרש זמנים','לאור אדום ולאור לבן צבע שונה','נורה נשארת באותה מסה'],'אם אור היה מתעקל סביב גופים, לא היה נוצר מאחוריהם אזור חשוך.'),
+Q('מקור נקודתי, גוף ומסך. מה נראה על המסך?','צללית כהה עם קצה חד',['צללית כהה ומסביבה אזור אפור','שתי צלליות נפרדות','רק אזור אפור, בלי צל מלא'],'ממקור נקודתי יוצאת קרן אחת לכל כיוון, אז נקודה במסך או מוארת או חשוכה – בלי מצב ביניים.',figShadow({mode:'point',xo:140,s:0,id:'c1'})),
+Q('בנקודה <b>P</b> על המסך (מקור מורחב) – מה רואים כשמסתכלים לעבר המקור?','רק חלק מהמקור',['את כל המקור','שום חלק מהמקור','שני מקורות נפרדים'],'P נמצאת בצל החלקי: הגוף מסתיר חלק מהמקור, והשאר נראה.',figShadow({mode:'ext',xo:130,s:16,id:'c2',lab:false,pts:[[-44,'P']]})),
+Q('בנקודה <b>P</b> על המסך (שני מקורות) – מה רואים כשמסתכלים לעבר המקורות?','אף אחד מהמקורות',['רק את המקור העליון','רק את המקור התחתון','את שני המקורות'],'P במרכז הצל המלא: שני המקורות מוסתרים.',figShadow({mode:'two',xo:130,s:14,id:'c3',lab:false,pts:[[0,'P']]})),
+Q('מה ההבדל בין צל לצללית?','צל הוא אזור בחלל, צללית היא הכתם על המסך',['צל הוא הכתם על המסך, צללית היא אזור בחלל','צל נוצר מהשמש, צללית נוצרת מנורה','אין הבדל, אלה שתי מילים לאותו דבר'],'הצל הוא כל האזור שבין הגוף לכתם, והצללית היא מה שנראה על המשטח.'),
+Q('איזה שינוי <b>יגדיל</b> את הצללית על המסך (מקור נקודתי)?','קירוב הגוף אל המקור',['קירוב הגוף אל המסך','החלפת הנורה בחזקה יותר','הרחקת המקור מהגוף'],'קרוב למקור הגוף חוסם זווית רחבה יותר, והקרניים נפתחות יותר עד המסך.'),
+Q('למה ביום מעונן כמעט לא רואים צללים?','האור מגיע מכל השמיים – מקור מורחב ענק',['העננים בולעים את כל האור','האור בעננים נע בקווים עקומים','הקרקע מחזירה פחות אור כשמעונן'],'מקור מורחב מאוד יוצר כמעט רק צל חלקי, רך ומטושטש.'),
+Q('שחקן בלילה באצטדיון עם ארבעה עמודי תאורה. כמה צלליות יהיו לו?','ארבע, כל אחת חיוורת',['אחת, כהה במיוחד','אף אחת','שתיים, אחת מכל צד'],'כל מקור יוצר צללית משלו. היא חיוורת כי שלושת העמודים האחרים מאירים אותה.')
+],
+'מהירות האור':[
+Q('״הכוכב נמצא במרחק 4.2 שנות אור.״ מה זה אומר?','לאור ממנו לוקח 4.2 שנים להגיע',['הכוכב קיים כבר 4.2 שנים','חללית תגיע אליו אחרי 4.2 שנים','הכוכב מאיר רק 4.2 שנים'],'שנת אור היא המרחק שאור עובר בשנה.'),
+Q('למה הניסוי של גלילאו עם הפנסים על הגבעות נכשל?','הזמן שאור צריך קצר בהרבה מזמן התגובה',['האור נחלש ולא הגיע לגבעה השנייה','האור לא נע בקו ישר בין הגבעות','מהירות האור משתנה מלילה ללילה'],'אור עובר 2 ק״מ בפחות ממאית אלפית השנייה. אדם מגיב תוך כעשירית שנייה.'),
+Q('שנת אור היא יחידה של:','מרחק',['זמן','מהירות','עוצמת אור'],'הדרך שאור עובר בריק בשנה, כ־'+mm('9.46·10<sup>12</sup> km')+'.'),
+Q('למה רואים את הברק לפני ששומעים את הרעם?','אור מהיר בהרבה מקול',['הברק קורה לפני הרעם','הקול נחסם בעננים','העין קולטת מהר מהאוזן'],'שניהם נוצרים יחד. אור: 300,000 ק״מ בשנייה. קול: שליש ק״מ בשנייה.'),
+Q('מה גילה רומר מהתצפיות על הירח של צדק?','שמהירות האור גדולה אבל סופית',['שמהירות האור אינסופית','שאור נע בקווים ישרים','שצדק הוא מקור אור'],'ההפרשים בזמני ההופעה של הירח התאימו לדרך הנוספת שהאור צריך לעבור.')
+],
+'החזרת אור':[
+Q('זווית הפגיעה היא הזווית שבין הקרן הפוגעת לבין:','האנך למשטח',['המשטח עצמו','הקרן המוחזרת','הקו האופקי'],'כל הזוויות באופטיקה נמדדות מהאנך.'),
+Q('בציור, הזווית בין הקרן למראה היא 25°. מהי זווית הפגיעה?','65°',['25°','50°','155°'],mm('90° − 25° = 65°')+'.',figMir(65,{m:'25°'})),
+Q('קרן פוגעת במראה בזווית פגיעה 0°. לאן היא תלך?','תחזור על עקבותיה',['תמשיך לאורך המראה','תוחזר בזווית 45°','תיעצר במראה'],'0° פירושו לאורך האנך. גם ההחזרה ב־0°, כלומר בדיוק אחורה.'),
+Q('זווית הפגיעה 35°. מה הזווית בין הקרן הפוגעת לקרן המוחזרת?','70°',['35°','55°','110°'],mm('35° + 35° = 70°')+'.',figMir(35,{i:'35°',both:''})),
+Q('מה אומר החוק הראשון של ההחזרה?','הקרן הפוגעת, האנך והקרן המוחזרת באותו מישור',['הקרן הפוגעת והקרן המוחזרת תמיד מאונכות זו לזו','זווית ההחזרה גדולה מזווית הפגיעה','הקרן המוחזרת חזקה כמו הקרן הפוגעת'],'שלושתן ״על אותו דף״. החוק השני הוא שוויון הזוויות.'),
+Q('למה רואים קיר לבן מכל מקום בחדר?','הקיר מפזר אור לכל הכיוונים',['הקיר הוא מקור אור','הקיר מחזיר אור בצורה מסודרת','הקיר מגביר את האור שפוגע בו'],'החזרה מפוזרת – מהמשטח המחוספס יוצאות קרניים לכל כיוון.'),
+Q('בפיזור אור מקיר, האם זווית ההחזרה שווה לזווית הפגיעה?','כן, בכל נקודה פגיעה',['לא, החוק נכון רק במראות','רק אם הקיר לבן','רק בחלק מהקרניים'],'החוק תמיד נכון. האנכים בכיוונים שונים בגלל החספוס, ולכן הקרניים מתפזרות.'),
+Q('מקמטים רדיד אלומיניום חלק. מה קורה לדמות שראינו בו?','נעלמת, כי ההחזרה נעשית מפוזרת',['נשארת, כי החומר לא השתנה','גדלה, כי השטח גדל','מתהפכת, כי הזוויות התהפכו'],'דמות נוצרת רק בהחזרה מסודרת, ממשטח חלק.'),
+Q('אלומה <b>מקבילה</b> פוגעת במראה מישורית. האלומה המוחזרת:','מקבילה גם היא',['מתכנסת לנקודה','מתפזרת לכל הכיוונים','נעשית רחבה פי שניים'],'לכל הקרניים אותה זווית פגיעה ואותו אנך, ולכן אותה זווית החזרה.'),
+Q('את רואה במראה את עיניו של הנהג. מה בטוח לגבי המסלול?','אור יכול לעבור בו גם בכיוון ההפוך',['אור יכול לעבור בו רק אל הנהג','הוא תמיד באורך שני מטרים','זווית הפגיעה בו היא 45°'],'מהלך האור הפיך. לכן גם הנהג יכול לראות את עינייך, אם יש עליהן אור.'),
+Q('קרן מסתובבת בהחזרה ב־90° בדיוק. מהי זווית הפגיעה?','45°',['90°','30°','60°'],'סטייה של 90° משמע הזווית בין הקרניים 90°, והאנך חוצה אותה: 45°. כך עובד פריסקופ.',figMir(45,{both:'90°'})),
+Q('מראה נטויה ב־30° לשולחן. קרן יוצרת 20° עם המראה. מהי זווית ההחזרה?','70°',['20°','50°','60°'],'הזווית עם השולחן לא רלוונטית. '+mm('90° − 20° = 70°')+'.'),
+Q('מסובבים מראה ב־5° כשהקרן הפוגעת נשארת במקומה. הקרן המוחזרת תסתובב ב:','10°',['5°','2.5°','25°'],'האנך זז ב־5°, אז גם זווית הפגיעה וגם זווית ההחזרה משתנות ב־5° – יחד פי שניים.'),
+Q('איזה משטח מחזיר אור בצורה מסודרת?','פני אגם שקט',['דף נייר לבן','קיר מסויד','פני אגם ביום רוח'],'צריך משטח חלק. נייר וקיר מחוספסים, ורוח מקמטת את המים.'),
+Q('זווית הפגיעה גדלה מ־20° ל־30°. בכמה גדלה הזווית שבין שתי הקרניים?','ב־20°',['ב־10°','ב־5°','היא לא משתנה'],'מ־'+mm('2·20 = 40°')+' ל־'+mm('2·30 = 60°')+'.')
+],
+'דמות במראה':[
+Q('עצם ניצב 3 מטר ממראה מישורית. היכן הדמות?','3 מטר מאחורי המראה',['על פני המראה','6 מטר מאחורי המראה','1.5 מטר מאחורי המראה'],'הדמות סימטרית לעצם: אותו מרחק מהצד השני.'),
+Q('מה הדמות של O במראה?','הנקודה C',['הנקודה A','הנקודה B','הנקודה D'],'סימטרית: אותו גובה, ואותו מספר משבצות מהצד השני (3 ו־3).',figImg({m:8,m1:1,m2:8,O:[5,3],pts:[[8,3,'A'],[10,3,'B'],[11,3,'C'],[11,6,'D']]})),
+Q('המראה קצרה, ו־O לא נמצא בדיוק מולה. איפה הדמות?','ב־A, סימטרית ביחס להמשך קו המראה',['אין דמות, כי O לא מול המראה','ב־B, ממש מאחורי המראה','ב־D, מול קצה המראה'],'ממשיכים את קו המראה בקו מקווקו וסופרים משבצות. הדמות נוצרת כל עוד אור מ־O פוגע במראה.',figImg({m:8,m1:4,m2:8,O:[5,2],pts:[[11,2,'A'],[10,5,'B'],[11,4,'D']]})),
+Q('למה הדמות במראה נקראת ״מדומה״?','רק המשכי הקרניים נפגשים בה',['היא קטנה יותר מהעצם','רואים אותה רק בחושך','היא נוצרת על פני המראה'],'האור לא מגיע אל מאחורי המראה. העין ממשיכה את הקרניים אחורה בקו ישר.'),
+Q('את מתרחקת ממראה. מה קורה ל<b>גודל</b> הדמות עצמה?','לא משתנה – תמיד שווה לגודל שלך',['קטן ככל שמתרחקים','גדל ככל שמתרחקים','קטן בדיוק פי שניים'],'גודל הדמות שווה לגודל העצם. היא רק <b>נראית</b> קטנה כי היא רחוקה יותר.'),
+Q('בחדר חשוך, עם פנס, מול מראה. איך תראי את עצמך הכי טוב?','תאירי על עצמך',['תאירי על המראה','תאירי על הקיר שמאחורי המראה','תאירי על התקרה'],'אור צריך לצאת ממך אל המראה, ומשם לעין.'),
+Q('הצופה ב־O. את מי הוא רואה דרך המראה?','רק את B',['רק את A','את A ואת B','אף אחד מהם'],'מוצאים את דמות הצופה מתחת למראה ומותחים קווים דרך הקצוות. רק B בפנים.',figFov({O:[4,2],m:[5,8],pts:[[2,1,'A'],[9,2,'B']]})),
+Q('לצייר קרן מ־O לעין דרך מראה. מה עושים <b>קודם</b>?','מוצאים את הדמות של O',['מודדים את זווית הפגיעה','מסמנים את אמצע המראה','מחברים את O ישר אל העין'],'קו מהדמות לעין חותך את המראה בדיוק בנקודת הפגיעה.'),
+Q('האם העין בציור רואה את הדמות של O?','לא, הקו מהדמות לעין לא עובר דרך המראה',['לא, כי לא נוצרת דמות','כן, כי הדמות תמיד נראית מכל מקום','כן, כי העין נמצאת מול המראה'],'הדמות קיימת, אבל אף קרן שמוחזרת מהמראה לא מגיעה לעין הזאת.',figImg({m:8,m1:5,m2:8,O:[5,2],eye:[3,4]})),
+Q('מה גובה המראה המינימלי כדי לראות את עצמך במלואך?','חצי מהגובה שלך',['כל הגובה שלך','שליש מהגובה שלך','תלוי במרחק מהמראה'],'המראה באמצע הדרך בין העין לדמות, ולכן משולשים דומים ביחס 1:2.'),
+Q('ספל מונח בין שתי מראות <b>מאונכות</b>. כמה דמויות נוצרות?','שלוש',['שתיים','ארבע','אינסוף'],'אחת מכל מראה, ועוד אחת אחרי שתי החזרות.'),
+Q('בין שתי מראות <b>מקבילות</b> זו מול זו נוצרות:','אינסוף דמויות',['שתי דמויות','שלוש דמויות','דמות אחת בלבד'],'כל דמות במראה אחת משמשת כעצם למראה השנייה, וחוזר חלילה.'),
+Q('בפריסקופ של מראות, איך מוצבות המראות?','מקבילות זו לזו, ב־45°',['מאונכות זו לזו','מקבילות זו לזו, ב־90°','זו מול זו בלי הטיה'],'כל מראה מפנה את האור ב־90°. אחרי שתי הפניות האור ממשיך בכיוון המקורי, בגובה אחר.',figPeri(false)),
+Q('מה מיוחד במחזיר אור פינתי (שתי מראות מאונכות)?','הקרן חוזרת במקביל לכיוון שממנו באה',['הקרן נעצרת בין המראות','הקרן ממשיכה ישר קדימה','הקרן תמיד יוצאת ב־45°'],'לכן מחזירי אור בכביש ובאופניים מחזירים את האור אל הנהג.'),
+Q('בערב, בחדר מואר, את רואה את עצמך בחלון. ביום – כמעט לא. למה?','ביום אור חזק מבחוץ גובר על ההחזרה החלשה',['ביום הזכוכית מפסיקה להחזיר אור','בלילה הזכוכית הופכת לחלקה יותר','ביום האור לא פוגע בך'],'הזכוכית תמיד מחזירה חלק קטן מהאור. בלילה אין אור מבחוץ שמסתיר אותו.')
+],
+'שבירה וחוק סנל':[
+Q('מתי אור נשבר?','כשהוא עובר בין חומרים שקופים שונים, לא במאונך',['בכל פעם שהוא נע בתוך מים','רק כשהוא יוצא לאוויר','כשהוא פוגע במראה'],'השבירה קורית <b>בגבול</b>. בתוך חומר אחיד האור נע ישר, ובפגיעה ב־0° אין שבירה.'),
+Q('קרן עוברת מאוויר לזכוכית. איזה תיאור נכון?','מתקרבת לאנך, וחלק מוחזר',['מתרחקת מהאנך, וחלק מוחזר','מתקרבת לאנך, ושום אור לא מוחזר','ממשיכה ישר, וחלק מוחזר'],'לחומר צפוף – מתקרבת. ותמיד יש גם החזרה חלקית.'),
+Q('באותה זווית פגיעה מהאוויר, באיזה חומר זווית השבירה <b>הקטנה</b> ביותר?','יהלום (2.42)',['מים (1.33)','זכוכית (1.5)','בכולם אותה זווית'],'n גדול יותר ⟵ כיפוף חזק יותר ⟵ קרוב יותר לאנך.'),
+Q('קרן פוגעת בפני מים בזווית פגיעה 0°. מה קורה?','ממשיכה ישר, וחלק קטן חוזר אחורה',['נשברת ומתקרבת לאנך','כולה מוחזרת מהמים','נשברת ומתרחקת מהאנך'],mm('sin 0° = 0')+', ולכן גם זווית השבירה 0°. עדיין יש החזרה חלקית.'),
+Q('בציור הזווית בין הקרן <b>לפני הזכוכית</b> היא 30°. איזו זווית מציבים בחוק סנל?','60°',['30°','90°','150°'],'מציבים את הזווית מהאנך: '+mm('90° − 30° = 60°')+'.',figRef({m1:'אוויר',m2:'זכוכית',n1:1,n2:1.5,a:60,lm:'30°'})),
+Q('בגרף של '+mm('sin θ')+' באוויר (ציר y) כפונקציה של '+mm('sin θ')+' בחומר (ציר x) – מה מייצג השיפוע?','את מקדם השבירה של החומר',['את הזווית הקריטית','את מהירות האור','את זווית ההחזרה'],'חוק סנל: '+mm('y = n·x')+' – קו ישר דרך הראשית עם שיפוע n.'),
+Q('זווית הפגיעה באוויר הוכפלה. מה קורה לזווית השבירה בזכוכית?','גדלה, אבל לא בדיוק פי 2',['גדלה בדיוק פי 2','לא משתנה','קטנה פי 2'],'הקשר הישר הוא בין <b>הסינוסים</b>, לא בין הזוויות. (בזוויות קטנות מאוד זה כמעט פי 2.)'),
+Q('למה קשית בכוס מים נראית שבורה?','אור מהחלק הטבול משנה כיוון ביציאה לאוויר',['המים מכופפים מעט את הקשית','המים מגדילים את הקשית','אור לא עובר דרך המים'],'האור מהחלק הטבול מגיע לעין מכיוון אחר, אז החלק הזה נראה במקום אחר.'),
+Q('קרן נעה מחומר אחד לשני ומתרחקת מהאנך. מה אפשר להסיק?','לחומר השני מקדם שבירה קטן יותר',['לחומר השני מקדם שבירה גדול יותר','מקדמי השבירה שווים','החומר השני בהכרח אוויר'],'התרחקות מהאנך = מעבר לחומר דליל יותר אופטית. לא חייב להיות אוויר.',figRef({m1:'חומר',m2:'אוויר',n1:1.5,n2:1.1,a:35,part:false}).replace(/>חומר</,'>1<').replace(/>אוויר</,'>2<')),
+Q('קרן מגיעה לחלון ויוצאת מצדו השני. איך היא יוצאת?','מקבילה לקרן שנכנסה, מוסחת מעט',['בזווית כפולה מזו שנכנסה','באותו קו בדיוק, בלי הסחה','במאונך לזכוכית תמיד'],'הדפנות מקבילות, אז השבירה ביציאה מבטלת בדיוק את השינוי בכניסה.',figPane())
+],
+'החזרה מלאה ויישומים':[
+Q('מהם התנאים להחזרה פנימית מלאה?','מצפוף לדליל, בזווית גדולה מהקריטית',['מדליל לצפוף, בזווית גדולה מהקריטית','מצפוף לדליל, בזווית קטנה מהקריטית','מכל חומר, בזווית של 90° בדיוק'],'שני התנאים חייבים להתקיים יחד.'),
+Q('באיזה מעבר ייתכן שתהיה החזרה פנימית מלאה?','מזכוכית למים',['ממים לזכוכית','מאוויר למים','מאוויר ליהלום'],'צריך לצאת מהצפוף (1.5) אל הדליל (1.33).'),
+Q('ככל שמקדם השבירה של חומר גדול יותר, הזווית הקריטית שלו מול אוויר:','קטנה יותר',['גדולה יותר','לא משתנה','תמיד 45°'],mm('sin θ<sub>c</sub> = 1/n')+': מכנה גדול יותר ⟵ סינוס קטן יותר. לכן יהלום נוצץ.'),
+Q('חישבת זווית שבירה וקיבלת '+mm('sin θ = 1.2')+'. מה המשמעות?','אין קרן נשברת – החזרה מלאה',['זווית השבירה היא 120°','זווית השבירה היא 90°','הקרן ממשיכה ישר בלי שבירה'],'סינוס לא יכול לעבור 1, אז אין זווית כזו באוויר. כל האור חוזר פנימה.'),
+Q('איך אור עובר לאורך סיב אופטי מפותל?','בהחזרות פנימיות מלאות מהדפנות',['הוא מתעקל יחד עם הסיב','בשבירות חוזרות אל האוויר','בפיזור לכל הכיוונים'],'בין החזרה להחזרה הוא נע ישר. בכל פגיעה בדופן הזווית גדולה מהקריטית.',figFibre()),
+Q('קרן פוגעת במאונך לדופן AB (זכוכית, '+mm('n = 1.5')+'). מה יקרה כשתגיע ל־AC?','החזרה מלאה, והיא תרד אל BC',['תישבר ותצא דרך AC','תחזור על עקבותיה אל AB','תמשיך ישר דרך AC'],'זווית הפגיעה ב־AC היא 45°, והקריטית 42°. לכן החזרה מלאה ופנייה של 90°.',figPrism()),
+Q('למה מעדיפים פריסקופ עם מנסרות על פריסקופ עם מראות?','אין ציפוי שמתבלה, אז הוא עמיד יותר',['המנסרות מגדילות את התמונה','במנסרות האור נע מהר יותר','מנסרות פועלות גם בחושך גמור'],'במנסרה המשטח מחזיר בזכות החזרה פנימית מלאה, בלי ציפוי.'),
+Q('מטבע בקרקעית כוס מים, מבט מלמעלה. הוא נראה:','גבוה ממקומו האמיתי',['נמוך ממקומו האמיתי','בדיוק במקומו האמיתי','מחוץ למים'],'הקרניים מתרחקות מהאנך ביציאה, וההמשכים שלהן נפגשים גבוה יותר.'),
+Q('אפשר לקבל החזרה פנימית מלאה בדופן השנייה של חלון רגיל?','לא, הזווית בפנים תמיד קטנה מהקריטית',['כן, אם זווית הכניסה גדולה מ־42°','כן, אם הזכוכית עבה מספיק','לא, כי אין החזרה מזכוכית'],'האור נכנס מהאוויר, ולכן הזווית בזכוכית קטנה מ־42°. אותה זווית פוגעת בדופן השנייה.'),
+Q('מצפים סיב אופטי בחומר נוסף. מה צריך להיות מקדם השבירה של הציפוי?','קטן משל הסיב',['גדול משל הסיב','שווה לשל הסיב','לא משנה, העיקר שיהיה שקוף'],'כדי שתהיה החזרה מלאה, האור צריך לפגוע בגבול מהצפוף אל הדליל.')
+],
+'עדשה מרכזת':[
+Q('קרן מקבילה לציר האופטי עוברת בעדשה מרכזת. היא תמשיך:','דרך המוקד שמעבר לעדשה',['במקביל לציר','דרך מרכז העדשה','אל המוקד שלפני העדשה'],'מקביל ⟵ מוקד.'),
+Q('קרן עוברת דרך המוקד '+mm('F₁')+' ואז פוגעת בעדשה. היא תצא:','מקבילה לציר',['דרך המוקד השני','ישר, בלי לשנות כיוון','במאונך לציר'],'מוקד ⟵ מקביל. זה ההיפוך של הקרן הקודמת.'),
+Q('קרן שעוברת במרכז עדשה דקה:','ממשיכה ישר',['עוברת במוקד','יוצאת מקבילה לציר','מוחזרת אחורה'],'במרכז העדשה פועלת כמו חלון דק.'),
+Q('כמה קרניים לפחות צריך לצייר מראש העצם כדי למצוא את ראש הדמות?','שתיים',['אחת','חמש','שלוש – אחרת אי אפשר'],'שני קווים נחתכים בנקודה אחת. השלישית היא רק בדיקה.'),
+Q('איך יודעים שדמות היא <b>ממשית</b>?','הקרניים עצמן נפגשות, ואפשר לקלוט אותה על מסך',['רואים אותה בתוך העדשה, ולא על מסך','היא נוצרת מהמשכי הקרניים, מאחורי העצם','היא תמיד באותו גודל כמו העצם'],'ממשית = מפגש אמיתי של אור. מדומה (כמו במראה) = רק המשכים.'),
+Q('המסך עומד <b>לפני</b> נקודת המפגש של הקרניים. מה רואים עליו?','תמונה מטושטשת',['תמונה חדה אבל קטנה','תמונה חדה אבל ישרה','לא רואים בו שום אור'],'הקרניים מכל נקודה עוד לא הספיקו להיפגש, אז כל נקודה היא כתם.'),
+Q('איזו קרן בציור שורטטה <b>לפי הכלל ״מוקד ⟵ מקביל״</b>?','הקרן שמסומנת 2',['הקרן שמסומנת 1','הקרן שמסומנת 3','אף אחת מהן'],'קרן 2 עוברת ב־'+mm('F₁')+' ויוצאת מקבילה לציר.',figLens({f:3,u:6,h:2,num:true})),
+Q('הדמות של נר על מסך, דרך עדשה מרכזת, היא:','ממשית והפוכה',['ממשית וישרה','מדומה והפוכה','מדומה וישרה'],'הקרניים מראש הנר נפגשות מתחת לציר, ומהבסיס – למעלה. לכן התמונה הפוכה.'),
+Q('מהו רוחק המוקד '+mm('f')+' של עדשה?','המרחק מהעדשה עד המוקד',['המרחק מהעצם עד העדשה','המרחק בין שני המוקדים','הקוטר של העדשה'],'בעדשה דקה הוא שווה משני הצדדים.',figFocus()),
+Q('מניחים עצם <b>בדיוק במוקד</b> של עדשה מרכזת. איפה להציב מסך כדי לראות דמות?','אין מקום כזה – הקרניים יוצאות מקבילות',['בדיוק במוקד השני','צמוד לעדשה מהצד השני','באותו מרחק כמו העצם'],'קרניים מקבילות לא נפגשות, ולכן לא נוצרת דמות על מסך. ככה בונים פנס.',figLens({f:3,u:3,h:1.5,rays:[1,3]}))
+]};
+const MIX=[['אור, קרניים וצל',3,[['lamp','stick']]],['מהירות האור',1,[['sunT','dist'],['echo','thunder']]],['החזרת אור',3,[['refA','refB','refD']]],['דמות במראה',3,[['mirD','mirV']]],['שבירה וחוק סנל',2,[['snIn'],['snOut','snN','snG']]],['החזרה מלאה ויישומים',2,[['crit','tirQ','depth','depthR']]],['עדשה מרכזת',2,[['lensV','lensH','lensDraw']]]];
+const CHMAP={'אור, קרניים וצל':1,'מהירות האור':2,'החזרת אור':3,'דמות במראה':4,'שבירה וחוק סנל':5,'החזרה מלאה ויישומים':6,'עדשה מרכזת':8};
+const NE=5,PTS=4;
+function buildExam(n){const r=rng(n<0?Math.floor(Math.random()*1e9):7100+n*577);const out=[];
+  MIX.forEach(([t,k,gs])=>{const B=BANK[t],base=shuffleR(B.map((_,i)=>i),rng(t.length*31+7));let ids=n<0?shuffleR(base,r).slice(0,k):Array.from({length:k},(_,j)=>base[(n*k+j)%B.length]);
+    ids.forEach(i=>out.push(Object.assign({},B[i],{topic:t})));gs.forEach(g=>{const nm=n<0?pick(r,g):g[n%g.length];out.push(Object.assign(G[nm](r),{topic:t}))})});
+  out.forEach(q=>{q.pts=PTS;q.r=r});return out}
+
+/* ================= ENGINE ================= */
+const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',vol:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 10 4 4M21 10l-4 4"/></svg>'};
+let AC=null;
+function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
+const app=$('#app');let cur=null;
+function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
+function home(){
+  cur=null;$('#nav').style.display='none';
+  const E=S.ex,done=Object.keys(E).filter(k=>k!=='r');const avg=done.length?Math.round(done.reduce((a,k)=>a+E[k].last,0)/done.length):0;
+  const tot=CH.reduce((a,c)=>a+c.steps.length,0),dn=CH.reduce((a,c)=>a+Math.min(S.prog[c.id]||0,c.steps.length),0);
+  let h=`<div class="top"><span class="brand">פיזיקה<small>אופטיקה גאומטרית</small></span><button class="iconbtn" style="margin-inline-start:auto" title="צליל" onclick="S.sound=!S.sound;save();home()">${S.sound?IC.vol:IC.mute}</button></div>
+  <div class="hero"><div class="eyebrow">מתחילים מאפס</div><h1>אור, מראות, שבירה ועדשה</h1><p>כל נושא מתחיל במשהו שאת מכירה מהחיים, ואז בא החוק. מזיזים סימולציות, פותרים, ובסוף – מבחנים עם ציון והסבר לכל טעות.</p>
+  <div class="kpis"><div class="kpi"><b>${Math.round(dn/tot*100)}%</b><span>מהפרקים</span></div><div class="kpi"><b>${done.length}/${NE}</b><span>מבחנים</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div></div></div>
+  <details class="card scope"><summary><b>מה בחומר למבחן – ומה לא</b></summary><ul class="clean"><li><b>פרק א – אור וראייה:</b> בלי עמ׳ 13–16 ו־29–37.</li><li><b>פרק ב – החזרה:</b> בלי עמ׳ 65–70.</li><li><b>פרק ג – שבירה:</b> בלי עמ׳ 109–114, 125–126, 133–148.</li><li><b>פרק ד – עדשות:</b> רק מהלך קרניים בעדשה מרכזת דקה, ומציאת דמות על מסך (עמ׳ 175).</li></ul><p class="hint">הלומדה בנויה רק לפי זה. לא צריך ללמוד: עונות השנה ומופעי הירח, נפיצה וקשת בענן, עדשות מפזרות ונוסחאות עדשה.</p></details>
+  <div class="sec">שלב 1 · לומדים</div>`;
+  CH.forEach((c,k)=>{const p=Math.min(S.prog[c.id]||0,c.steps.length),pc=Math.round(p/c.steps.length*100),d=S.done[c.id];
+    h+=`<button class="mcard${d?' done':''}" onclick="openCh(${k})"><div class="ic">${c.ic}</div><div style="flex:1;min-width:0"><h3>${k+1}. ${c.title}</h3><small>${c.sub}</small><div class="pb"><i style="width:${pc}%"></i></div></div><span class="st">${d?'הושלם':pc+'%'}</span></button>`});
+  h+=`<div class="sec">שלב 2 · מבחנים (25 שאלות, 100 נק׳)</div><div class="grid">`;
+  for(let n=0;n<NE;n++){const r=E[n];const g=r?gradeOf(r.best)[1]:'';h+=`<button class="tcard" onclick="startEx(${n})"><h3>מבחן ${n+1}</h3><small>${r?`ניסיונות: ${r.count} · אחרון: ${r.last}`:'כל הנושאים'}</small><span class="badge ${g}">${r?'שיא '+r.best:'עוד לא נעשה'}</span></button>`}
+  h+=`<button class="tcard" onclick="startEx(-1)"><h3>בהגרלה</h3><small>שאלות ומספרים חדשים</small><span class="badge">${E.r?'שיא '+E.r.best:'בלי סוף'}</span></button></div>
+  <div class="sec">דף נוסחאות</div><div class="card" style="font-size:15px"><ul class="clean">
+  <li><b>מהירות האור:</b> ${mm('s = v·t')}, ${mm('c = 300,000 km/s')}. שנת אור = מרחק.</li>
+  <li><b>החזרה:</b> ${mm('β = α')}, מהאנך. סטייה: ${mm('δ = 180° − 2α')}.</li>
+  <li><b>דמות במראה:</b> מדומה, סימטרית, אותו גודל.</li>
+  <li><b>סנל:</b> ${mm('sin θ<sub>אוויר</sub> / sin θ<sub>חומר</sub> = n')}<br>ובאופן כללי: ${mm('n₁·sin θ₁ = n₂·sin θ₂')}</li>
+  <li><b>קריטית:</b> ${mm('sin θ<sub>c</sub> = 1/n')}. החזרה מלאה: מצפוף לדליל, מעל הקריטית.</li>
+  <li><b>עומק מדומה:</b> ${mm('h ≈ H/n')}.</li>
+  <li><b>עדשה:</b> מקביל ⟵ מוקד · מוקד ⟵ מקביל · מרכז ⟵ ישר.</li>
+  <li><b>n:</b> אוויר ${mm('1')} · מים ${mm('1.33')} · זכוכית ${mm('1.5')} · יהלום ${mm('2.42')}</li></ul></div><p class="foot">בהצלחה במבחן</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openCh(k){cur={mode:'ch',c:CH[k],k,i:0};const p=S.prog[cur.c.id]||0;cur.i=p<cur.c.steps.length?p:0;renderCh()}
+const FREE={info:1,solve:1,sim:1,say:1};
+function renderCh(){
+  const c=cur.c,s=c.steps[cur.i];cur.answered=false;cur.tries=0;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/c.steps.length*100}%"></i></div><span class="cnt">${cur.i+1}/${c.steps.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';const pb=$('#prevBtn'),nb=$('#nextBtn');pb.style.visibility=cur.i>0?'visible':'hidden';pb.onclick=()=>{cur.i--;renderCh()};
+  const last=cur.i===c.steps.length-1;nb.textContent=last?'סיום הפרק':'הבא';nb.onclick=()=>{sfx.tap();if(last){S.done[c.id]=true;S.prog[c.id]=c.steps.length;save();sfx.win();home()}else{cur.i++;renderCh()}};
+  const free=FREE[s.t]||(S.prog[c.id]||0)>cur.i;nb.disabled=!free;R[s.t](s,$('#box'));if(FREE[s.t])chDone();window.scrollTo(0,0);
+}
+function chDone(){$('#nextBtn').disabled=false;if(cur.mode==='ch'){S.prog[cur.c.id]=Math.max(S.prog[cur.c.id]||0,cur.i+1);save()}}
+function fb(ok,html){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html}
+function head(q){const k=cur.mode==='ex'?q.topic:(q.k||q.topic||'בדיקה קטנה');return `<div class="kicker"><span>${k}</span>${cur.mode==='ex'?`<span class="pts">${q.pts} נק׳</span>`:''}</div><div class="q">${q.q}</div>${q.fig||''}`}
+function calcBox(){return `<details class="calc"><summary>מחשבון sin</summary><div class="cg"><input inputmode="decimal" id="cx" placeholder="מספר" autocomplete="off"><button type="button" id="cs">sin</button><button type="button" id="ca">sin<sup>−1</sup></button><b id="co" class="m">–</b></div></details>`}
+function bindCalc(b){const x=b.querySelector('#cx');if(!x)return;const o=b.querySelector('#co');b.querySelector('#cs').onclick=()=>{const v=parseNum(x.value);o.textContent=isFinite(v)?sin(v).toFixed(4):'–'};b.querySelector('#ca').onclick=()=>{const v=parseNum(x.value);o.textContent=!isFinite(v)?'–':Math.abs(v)>1?'אין זווית כזו':asin(v).toFixed(2)+'°'}}
+function resolve(q,ok,chosen,correctTxt){
+  if(cur.mode==='ex'){cur.answered=true;ok?sfx.ok():sfx.bad();cur.res.push({ok,q,chosen,correct:correctTxt});$('#nextBtn').disabled=false;
+    fb(ok,`<span class="h">${ok?'נכון':'לא נכון'}</span>${ok?'':`<div style="margin-top:4px">התשובה: <b>${correctTxt}</b></div>`}<div style="margin-top:4px">${q.why}</div>`);return true}
+  if(ok){cur.answered=true;sfx.ok();fb(true,`<span class="h">נכון</span><div style="margin-top:4px">${q.why}</div>`);chDone();return true}
+  cur.tries++;sfx.bad();fb(false,`<span class="h">לא בדיוק – נסי שוב</span>${cur.tries>=2?`<div style="margin-top:4px">רמז: ${q.why}</div>`:''}`);return false}
+const R={};
+R.info=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2>${s.html}`};
+R.sim=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2>${s.html}<div id="sim" class="sim"></div>`;SIM[s.sim](b.querySelector('#sim'))};
+R.solve=(s,b)=>{let n=0;const draw=()=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2><div class="q">${s.q}</div><p class="hint">נסי לחשוב על כל שלב לפני שאת פותחת אותו.</p>${s.steps.slice(0,n).map((x,i)=>`<div class="step"><div class="sn">שלב ${i+1}</div>${x}</div>`).join('')}${n<s.steps.length?`<div class="row"><button class="btn small" id="more">${n===0?'לשלב הראשון':'לשלב הבא'} (${n}/${s.steps.length})</button>${n<s.steps.length-1?'<button class="btn ghost small" id="all">הצגת הכול</button>':''}</div>`:'<p class="kg" style="margin-top:10px">✓ זה הפתרון המלא.</p>'}`;
+  const m=b.querySelector('#more');if(m)m.onclick=()=>{n++;sfx.tap();draw();b.querySelectorAll('.step')[n-1].scrollIntoView({block:'nearest',behavior:'smooth'})};const a=b.querySelector('#all');if(a)a.onclick=()=>{n=s.steps.length;draw()}};draw()};
+R.say=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><div class="q">${s.q}</div><p class="hint">כתבי תשובה במחברת או הגידי בקול, ואז השווי.</p><div class="row"><button class="btn small" id="more">הראי תשובה מלאה</button></div><div id="ans"></div>`;
+  b.querySelector('#more').onclick=e=>{e.target.parentNode.remove();sfx.tap();b.querySelector('#ans').innerHTML=`<div class="step"><div class="sn">תשובה מלאה – סמני מה היה לך</div>${s.pts.map(p=>`<label class="ck"><input type="checkbox"><span>${p}</span></label>`).join('')}</div><p class="hint">חסר לך משהו? הוסיפי אותו במחברת במילים שלך.</p>`}};
+R.sort=(q,b)=>{const it=shuffleR(q.items);let left=it.length;b.innerHTML=head(q)+it.map((x,i)=>`<div class="srt" data-i="${i}"><span>${x[0]}</span><div>${q.cats.map((c,k)=>`<button data-k="${k}">${c}</button>`).join('')}</div></div>`).join('')+'<div class="fb" id="fb"></div>';
+  b.querySelectorAll('.srt').forEach(d=>d.querySelectorAll('button').forEach(o=>o.onclick=()=>{if(d.classList.contains('ok'))return;const ok=+o.dataset.k===it[+d.dataset.i][1];if(ok){sfx.ok();o.classList.add('g');d.classList.add('ok');if(!--left){cur.answered=true;fb(true,`<span class="h">הכול ממוין</span><div>${q.why}</div>`);chDone()}}else{sfx.bad();o.classList.add('b')}}))};
+R.mcq=(q,b)=>{const ord=q._o||(q._o=shuffleR(q.opts.map((_,i)=>i),q.r));
+  b.innerHTML=head(q)+`<div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>${q.calc?calcBox():''}<div class="fb" id="fb"></div>`;bindCalc(b);
+  const os=b.querySelectorAll('.opt');os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const ok=+o.dataset.k===q.a;
+    if(cur.mode==='ex'){os.forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('good')});if(!ok)o.classList.add('bad')}
+    else{if(ok){o.classList.add('good');os.forEach(x=>x.disabled=true)}else{o.classList.add('bad');o.disabled=true}}
+    resolve(q,ok,q.opts[+o.dataset.k],q.opts[q.a])})};
+function parseNum(s){s=String(s).replace(/[−–]/g,'-').replace(/[^\d.,\/\-]/g,'');if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');s=s.replace(/,/g,'.');if(!s)return NaN;const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return(+m[1])/(+m[2]);return Number(s)}
+R.fill=(q,b)=>{b.innerHTML=head(q)+`<div class="fw"><input class="fill" id="inp" inputmode="decimal" autocomplete="off" placeholder="התשובה">${q.unit?`<span>${q.unit}</span>`:''}</div>${q.calc?calcBox():''}<div class="row"><button class="btn" id="chk">בדיקה</button></div><div class="fb" id="fb"></div>`;bindCalc(b);
+  const inp=b.querySelector('#inp'),chk=b.querySelector('#chk');
+  const go=()=>{if(cur.answered)return;const v=parseNum(inp.value);if(!isFinite(v))return;const ok=Math.abs(q.ans-v)<=q.tol+1e-9;inp.style.borderColor=ok?'var(--ok)':'var(--bad)';
+    if(cur.mode==='ex'){inp.disabled=true;chk.disabled=true}const r=resolve(q,ok,mm(com(v)),mm(q.model));if(!r)inp.select()};
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}};
+R.order=(q,b)=>{const idx=shuffleR(q.items.map((_,k)=>k));let picked=[];
+  const draw=()=>{b.innerHTML=head(q)+`<div class="hint">געי בשורות לפי הסדר.</div><div style="margin:10px 0 6px">${q.items.map((_,n)=>`<div class="slot"><span class="n">${n+1}</span><span>${picked[n]!==undefined?q.items[picked[n]]:''}</span></div>`).join('')}</div>
+    <div class="opts">${idx.filter(k=>!picked.includes(k)).map(k=>`<button class="opt" data-k="${k}">${q.items[k]}</button>`).join('')}</div>${picked.length&&!cur.answered?'<div class="row"><button class="btn ghost small" id="undo">ביטול אחרון</button></div>':''}<div class="fb" id="fb"></div>`;
+    b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(cur.answered)return;sfx.tap();picked.push(+o.dataset.k);
+      if(picked.length===q.items.length){const ok=picked.every((v,n)=>v===n);draw();b.querySelectorAll('.slot').forEach((x,n)=>x.style.borderColor=picked[n]===n?'var(--ok)':'var(--bad)');
+        if(ok){resolve(q,true);const u=b.querySelector('#undo');if(u)u.remove()}else{resolve(q,false);setTimeout(()=>{if(!b.isConnected)return;let k=0;while(k<picked.length&&picked[k]===k)k++;picked=picked.slice(0,k);draw();fb(false,'<span class="h">השורות הנכונות נשארו – המשיכי.</span><div style="margin-top:4px">רמז: '+q.why+'</div>')},1400)}}else draw()});
+    const u=b.querySelector('#undo');if(u)u.onclick=()=>{picked.pop();draw()}};draw()};
+R.match=(q,b)=>{const right=shuffleR(q.pairs.map((_,k)=>k));let sel=null,done=0;
+  b.innerHTML=head(q)+`<div class="hint">געי בתופעה מימין, ואז בהסבר משמאל.</div><div class="cols"><div class="opts">${q.pairs.map((p,k)=>`<button class="opt L" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="opts">${right.map(k=>`<button class="opt Rr" data-k="${k}">${q.pairs[k][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`;
+  const Ls=[...b.querySelectorAll('.L')],Rs=b.querySelectorAll('.Rr');Ls.forEach(l=>l.onclick=()=>{if(l.disabled)return;sfx.tap();sel=l;Ls.forEach(x=>x.classList.toggle('sel',x===l))});
+  Rs.forEach(r=>r.onclick=()=>{if(!sel)return;if(r.dataset.k===sel.dataset.k){sfx.ok();[r,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('good');x.disabled=true});sel=null;if(++done===q.pairs.length){cur.answered=true;fb(true,'<span class="h">כל הזוגות הותאמו</span>');chDone()}}else{sfx.bad();r.classList.add('bad');setTimeout(()=>r.classList.remove('bad'),500)}})};
+/* exams */
+function startEx(n){cur={mode:'ex',n,qs:buildExam(n),i:0,res:[]};renderEx()}
+function renderEx(){const q=cur.qs[cur.i];cur.answered=false;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="tryExit()">${IC.x}</button><div class="bar"><i style="width:${cur.i/cur.qs.length*100}%"></i></div><span class="cnt">${cur.n<0?'בהגרלה':'מבחן '+(cur.n+1)} · ${cur.i+1}/${cur.qs.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';$('#prevBtn').style.visibility='hidden';const nb=$('#nextBtn');nb.disabled=true;const last=cur.i===cur.qs.length-1;nb.textContent=last?'לציון':'הבא';
+  nb.onclick=()=>{sfx.tap();if(last)results();else{cur.i++;renderEx()}};R[q.t](q,$('#box'));window.scrollTo(0,0)}
+let exitArm=0;function tryExit(){if(!cur.res.length)return home();const now=Date.now();if(now-exitArm<2500)return home();exitArm=now;const d=document.createElement('div');d.className='fb on bad';d.innerHTML='<span class="h">לחצי שוב על ✕ כדי לצאת. המבחן לא יישמר.</span>';$('#box').appendChild(d);d.scrollIntoView({block:'center'});setTimeout(()=>d.remove(),2500)}
+function results(){$('#nav').style.display='none';sfx.win();
+  const got=cur.res.reduce((a,r)=>a+(r.ok?r.q.pts:0),0),sc=got,[gw,gc]=gradeOf(sc);
+  const key=cur.n<0?'r':cur.n;const prev=S.ex[key];S.ex[key]={best:Math.max(sc,prev?prev.best:0),last:sc,count:(prev?prev.count:0)+1};save();
+  const by={};cur.res.forEach(r=>{const t=r.q.topic;by[t]=by[t]||[0,0];by[t][1]++;if(r.ok)by[t][0]++});
+  const col={g:'var(--ok)',m:'var(--acc)',l:'var(--warm)',b:'var(--bad)'};const weak=Object.entries(by).filter(([t,[a,c]])=>a/c<.75).map(([t])=>t);const mist=cur.res.filter(r=>!r.ok);
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">${cur.n<0?'מבחן בהגרלה':'מבחן '+(cur.n+1)}<small>תוצאות</small></span></div>
+  <div class="card"><div class="score" style="color:${col[gc]}">${sc}</div><div class="grade">${gw}</div><p class="center" style="color:var(--muted);margin:6px 0 0">${cur.res.length-mist.length} נכונות מתוך ${cur.res.length}${prev&&sc>prev.best?' · שיא חדש':''}</p>
+  <div class="tb">${Object.entries(by).map(([t,[a,c]])=>`<div class="r"><span>${t}</span><span class="t"><i style="width:${a/c*100}%;background:${a===c?'var(--ok)':a/c>=.6?'var(--warm)':'var(--bad)'}"></i></span><span>${a}/${c}</span></div>`).join('')}</div>
+  ${weak.length?`<p style="margin:0 0 6px"><b>כדאי לחזור על:</b> ${weak.map(t=>`<a href="#" style="color:var(--acc2)" onclick="event.preventDefault();openCh(${CHMAP[t]})">${t}</a>`).join(' · ')}</p>`:''}
+  <div class="row" style="justify-content:center">${cur.n>=0&&cur.n<NE-1?`<button class="btn small" onclick="startEx(${cur.n+1})">למבחן ${cur.n+2}</button>`:''}<button class="btn ghost small" onclick="startEx(${cur.n})">${cur.n<0?'עוד מבחן':'לנסות שוב'}</button><button class="btn ghost small" onclick="home()">לדף הבית</button></div></div>
+  ${mist.length?`<div class="card"><h2>איפה טעית – ולמה</h2>${mist.map(r=>`<div class="mist"><div class="qq">${r.q.q}</div>${r.q.fig||''}<div class="ww">ענית: ${r.chosen}</div><div class="ww"><b style="color:var(--ok)">התשובה: ${r.correct}</b></div><div class="ww">${r.q.why}</div></div>`).join('')}</div>`:`<div class="card center"><h2>בלי טעויות</h2><p style="color:var(--muted)">מבחן מושלם – את מוכנה.</p></div>`}`;
+  window.scrollTo(0,0)}
+home();
+</script>
+</body>
+</html>
