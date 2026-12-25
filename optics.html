@@ -132,7 +132,7 @@ ol.clean,ul.clean{padding-inline-start:20px;margin:8px 0}ol.clean li,ul.clean li
 .cg{display:flex;gap:8px;align-items:center;margin-top:10px;direction:ltr}.cg input{width:84px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:9px;font-size:16px;font-family:Inter;text-align:center}
 .cg button{border:1px solid var(--line2);border-radius:10px;padding:8px 12px;background:var(--s2);font-family:Inter;font-weight:600}.cg b{flex:1;text-align:center}
 .ck{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.ck input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:4px}
-.scope summary{cursor:pointer}.scope{padding:14px 18px;margin-top:16px;font-size:15px}
+.vid{width:100%;aspect-ratio:1/1;border-radius:14px;background:#0b0d12;display:block}.scope summary{cursor:pointer}.scope{padding:14px 18px;margin-top:16px;font-size:15px}
 .tb .r{grid-template-columns:150px 1fr 40px}
 </style>
 </head>
@@ -738,6 +738,12 @@ let AC=null;
 function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
 const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
 const app=$('#app');let cur=null;
+/* background videos: one per topic, shown before the chapter starts */
+const VDIR=(location.protocol==='file:'?'https://tzachire.github.io/study-room/':'')+'video/optics/';
+const VIDS=CH.filter(c=>c.id!=='exam').map(c=>c.id);
+const vtag=id=>`<video class="vid" controls playsinline preload="none" poster="${VDIR+id}.jpg" src="${VDIR+id}.mp4"></video>`;
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+function videos(){cur=null;$('#nav').style.display='none';app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">סרטוני רקע</span></div><div class="hero" style="padding-bottom:0"><p>פחות מדקה לכל נושא. בלי נוסחאות, רק הרעיון. אפשר גם בלי קול, יש כתוביות.</p></div>`+VIDS.map(id=>{const k=CH.findIndex(c=>c.id===id);return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">${k+1}. ${CH[k].title}</h3>${vtag(id)}<button class="btn ghost" style="margin-top:12px;width:100%" onclick="openCh(${k})">לפרק</button></div>`}).join('');window.scrollTo(0,0)}
 function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
 function home(){
   cur=null;$('#nav').style.display='none';
@@ -747,6 +753,7 @@ function home(){
   <div class="hero"><div class="eyebrow">מתחילים מאפס</div><h1>אור, צבע, מראות, שבירה ועדשה</h1><p>כל נושא מתחיל במשהו שאת מכירה מהחיים, ואז בא החוק. מזיזים סימולציות, פותרים, ובסוף – מבחנים עם ציון והסבר לכל טעות.</p>
   <div class="kpis"><div class="kpi"><b>${Math.round(dn/tot*100)}%</b><span>מהפרקים</span></div><div class="kpi"><b>${done.length}/${NE}</b><span>מבחנים</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div></div></div>
   <details class="card scope"><summary><b>מה בחומר למבחן</b></summary><p class="hint">לפי שתי ההודעות של המורה. הרשימה הזאת לא מחליפה את מה שנלמד בכיתה.</p><table class="t"><tr><th>הנושא</th><th>איפה כאן</th></tr><tr><td>צבעים ואור, נפיצה</td><td>פרקים 1, 10</td></tr><tr><td>אור נושא אנרגיה</td><td>פרק 2</td></tr><tr><td>גאומטריה של אור ותלס, אור וצל</td><td>פרק 3</td></tr><tr><td>מהירות האור (מהספר)</td><td>פרק 4</td></tr><tr><td>החזרה, שדה ראייה, דמות מדומה, מהלך קרניים</td><td>פרקים 5–6</td></tr><tr><td>שבירה וחוק סנל, גופים שונים כולל חצי עגולים</td><td>פרקים 7, 9, 11</td></tr><tr><td>זווית קריטית ויישומים</td><td>פרק 8</td></tr><tr><td>עדשות קמורות דקות – <b>איכותני, בלי חישובים</b></td><td>פרק 12</td></tr></table></details>
+  <div class="sec">לפני הכול · רקע</div><button class="mcard" onclick="videos()"><div class="ic">▶️</div><div style="flex:1;min-width:0"><h3>סרטון קצר לכל נושא</h3><small>${VIDS.length} סרטונים, פחות מדקה כל אחד. קודם מבינים על מה מדובר.</small></div></button>
   <div class="sec">שלב 1 · לומדים</div>`;
   CH.forEach((c,k)=>{const p=Math.min(S.prog[c.id]||0,c.steps.length),pc=Math.round(p/c.steps.length*100),d=S.done[c.id];
     h+=`<button class="mcard${d?' done':''}" onclick="openCh(${k})"><div class="ic">${c.ic}</div><div style="flex:1;min-width:0"><h3>${k+1}. ${c.title}</h3><small>${c.sub}</small><div class="pb"><i style="width:${pc}%"></i></div></div><span class="st">${d?'הושלם':pc+'%'}</span></button>`});
@@ -769,7 +776,7 @@ function openCh(k){cur={mode:'ch',c:CH[k],k,i:0};const p=S.prog[cur.c.id]||0;cur
 const FREE={info:1,solve:1,sim:1,say:1};
 function renderCh(){
   const c=cur.c,s=c.steps[cur.i];cur.answered=false;cur.tries=0;
-  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/c.steps.length*100}%"></i></div><span class="cnt">${cur.i+1}/${c.steps.length}</span></div><div class="card" id="box"></div>`;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/c.steps.length*100}%"></i></div><span class="cnt">${cur.i+1}/${c.steps.length}</span></div>${cur.i===0&&VIDS.includes(c.id)?`<div class="card" style="margin-bottom:14px"><div class="kicker"><span>סרטון רקע · פחות מדקה</span></div>${vtag(c.id)}</div>`:''}<div class="card" id="box"></div>`;
   $('#nav').style.display='flex';const pb=$('#prevBtn'),nb=$('#nextBtn');pb.style.visibility=cur.i>0?'visible':'hidden';pb.onclick=()=>{cur.i--;renderCh()};
   const last=cur.i===c.steps.length-1;nb.textContent=last?'סיום הפרק':'הבא';nb.onclick=()=>{sfx.tap();if(last){S.done[c.id]=true;S.prog[c.id]=c.steps.length;save();sfx.win();home()}else{cur.i++;renderCh()}};
   const free=FREE[s.t]||(S.prog[c.id]||0)>cur.i;nb.disabled=!free;R[s.t](s,$('#box'));if(FREE[s.t])chDone();window.scrollTo(0,0);
