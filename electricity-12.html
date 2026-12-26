@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>חשמל – פיזיקה י״ב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--s1:#12151c;--s2:#181c25;--line:#252a36;--line2:#323848;--text:#eceef3;--muted:#8a92a6;--dim:#5d6578;--acc:#a78bfa;--acc2:#c9b8ff;--ok:#3ddc97;--bad:#ff6b6b;--warm:#f5c451;--sky:#6fc3ff;--vio:#a796ff;--grid:#1a1e28;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+#app{max-width:660px;margin:0 auto;padding:0 18px 120px}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.m{direction:ltr;unicode-bidi:isolate;font-family:Inter,Heebo,sans-serif;font-weight:600;white-space:nowrap}
+.m sup{font-size:.7em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-family:Inter,sans-serif;font-weight:600;margin:0 2px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.eqline{direction:ltr;text-align:center;font-size:19px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.top{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,13,18,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0 -18px 18px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800}.brand small{color:var(--muted);font-weight:500;margin-inline-start:6px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);flex:none}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{color:var(--muted);font-size:13px;white-space:nowrap}
+.hero{padding:22px 0 8px}
+.eyebrow{color:var(--acc2);font-size:13px;font-weight:700}
+.hero h1{font-size:31px;line-height:1.15;margin:6px 0 8px;font-weight:900;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 8px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:700;font-family:Inter,Heebo,sans-serif}.kpi span{color:var(--muted);font-size:13px}
+.sec{color:var(--muted);font-size:13px;font-weight:700;margin:26px 0 10px}
+.mcard{display:flex;gap:14px;align-items:center;width:100%;text-align:right;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;transition:.15s}
+.mcard:hover{border-color:var(--line2);background:var(--s2)}
+.mcard .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--s2);border:1px solid var(--line);font-size:22px}
+.mcard h3{margin:0;font-size:16.5px;font-weight:700}
+.mcard small{color:var(--muted);display:block;line-height:1.4;font-size:14px}
+.mcard .pb{height:3px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}
+.mcard .pb i{display:block;height:100%;background:var(--acc)}
+.mcard.done .pb i{background:var(--ok)}
+.mcard .st{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mcard.done .st{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:right;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.tcard:hover{border-color:var(--line2);background:var(--s2)}
+.tcard h3{margin:0;font-size:17px;font-weight:700}.tcard small{color:var(--muted);font-size:13px}
+.tcard.wide{grid-column:1/-1}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);font-family:Inter,Heebo,sans-serif}
+.badge.g{color:var(--ok);border-color:rgba(61,220,151,.45)}.badge.m{color:var(--acc2);border-color:rgba(167,139,250,.45)}.badge.l{color:var(--warm);border-color:rgba(245,196,81,.45)}.badge.b{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 14px;animation:in .25s ease}
+@keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 12px;font-size:21px;font-weight:900;text-wrap:balance}
+.card p{margin:8px 0}
+.kicker{color:var(--acc2);font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.kicker .pts{color:var(--dim);font-family:Inter,sans-serif}
+.q{font-size:17px;font-weight:600;line-height:1.6}
+.hint{color:var(--muted);font-size:14.5px;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:right;transition:.12s;font-size:16px;line-height:1.45}
+.opts.two .opt{text-align:center}
+.opt:hover:not([disabled]){border-color:var(--line2)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(255,107,107,.1)}
+.opt.gopt{padding:6px}.opt.gopt svg{width:100%;height:auto;display:block}
+.opt.gopt .gl{display:block;text-align:center;font-weight:700;color:var(--muted);font-size:13px}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:12px;display:none;padding:12px 14px;font-size:15.5px;border:1px solid}
+.fb.on{display:block;animation:in .2s}
+.fb.good{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.4)}
+.fb.bad{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.4)}
+.fb .h{font-weight:700}.fb.good .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.nav{position:fixed;bottom:0;left:0;right:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,13,18,0),var(--bg) 35%);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:660px;width:100%;display:flex;gap:10px}
+.btn{background:var(--acc);color:#150a33;border-radius:12px;padding:14px 18px;font-weight:700;flex:1;transition:.15s}
+.btn:hover{background:var(--acc2)}
+.btn[disabled]{background:var(--s2);color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:var(--s1);color:var(--text);border:1px solid var(--line);flex:0 0 auto}
+.btn.small{padding:10px 14px;flex:0 0 auto;font-size:14.5px}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+input.fill{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--text);padding:12px 14px;font-size:18px;font-family:Inter,sans-serif;margin-top:12px;direction:ltr;text-align:center}
+input.fill:focus{outline:none;border-color:var(--acc)}
+.fig{width:100%;max-width:420px;height:auto;display:block;margin:10px auto;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.k{color:var(--warm);font-weight:700}.kc{color:var(--acc2);font-weight:700}.kg{color:var(--ok);font-weight:700}.kb{color:var(--sky);font-weight:700}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.iron{border:1px solid rgba(245,196,81,.5);background:rgba(245,196,81,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+.trap{border:1px solid rgba(255,107,107,.45);background:rgba(255,107,107,.06);border-radius:12px;padding:12px 14px;margin:10px 0}
+.trap b:first-child{color:var(--bad)}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:right}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+table.t tr:last-child td{border-bottom:0}
+ol.clean,ul.clean{padding-inline-start:20px;margin:8px 0}ol.clean li,ul.clean li{margin:7px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;background:var(--bg);animation:in .25s}
+.step .sn{color:var(--acc2);font-weight:800;font-size:13px}
+.slot{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px dashed var(--line2);border-radius:11px;padding:9px 12px;margin:6px 0;min-height:44px;font-size:15px}
+.slot .n{color:var(--dim);font-weight:700;font-size:13px;width:16px;flex:none;padding-top:2px}
+.score{font-size:64px;font-weight:800;text-align:center;line-height:1;margin:10px 0 4px;font-family:Inter,sans-serif}
+.grade{text-align:center;font-size:20px;font-weight:800}
+.tb{display:grid;gap:8px;margin:18px 0}
+.tb .r{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:14.5px}
+.tb .r .t{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.tb .r .t i{display:block;height:100%}
+.tb .r span:last-child{text-align:left;color:var(--muted);font-family:Inter,sans-serif}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist .qq{font-weight:600}.mist .ww{color:var(--muted);font-size:14.5px;margin-top:3px}
+.foot{color:var(--dim);font-size:13px;text-align:center;margin-top:28px}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.life{border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.06);border-radius:12px;padding:12px 14px;margin:10px 0}.life b:first-child{color:var(--ok)}
+.eqline{font-family:Inter,Heebo,sans-serif;font-weight:600;overflow-y:hidden;padding:2px 0}
+.sim{margin-top:12px}
+.sl{display:block;margin:12px 0 4px;font-size:15px}.sl span{color:var(--muted)}.sl b{color:var(--text);font-family:Inter,Heebo,sans-serif}
+.sl input{width:100%;height:32px;accent-color:var(--acc);direction:ltr;display:block}
+.seg{display:flex;gap:6px;margin:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:9px 4px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:600}.seg button.on{background:var(--s2);color:var(--text);box-shadow:0 0 0 1px var(--line2)}
+.sel{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.kv span{display:block;color:var(--muted);font-size:12.5px;line-height:1.3}.kv b{font-size:15.5px;line-height:1.35;display:block;margin-top:2px}
+.scr{height:150px;border-radius:12px;background:#1a1d26;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-top:10px}
+.srt{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0}.srt>span{font-weight:600}
+.srt>div{display:flex;gap:6px;flex:none}.srt button{border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:14px;background:var(--s2)}
+.srt button.g{border-color:var(--ok);color:var(--ok)}.srt button.b{border-color:var(--bad);color:var(--bad);opacity:.6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt.sel{border-color:var(--acc);background:rgba(167,139,250,.12);padding:12px 14px;font-size:16px}
+.fw{display:flex;align-items:center;gap:10px;margin-top:12px}.fw input.fill{margin:0;flex:1;min-width:0}.fw span{color:var(--muted);font-weight:600}
+.calc{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px}.calc summary{cursor:pointer;color:var(--acc2);font-weight:600}
+.cg{display:flex;gap:8px;align-items:center;margin-top:10px;direction:ltr}.cg input{width:84px;background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:9px;font-size:16px;font-family:Inter;text-align:center}
+.cg button{border:1px solid var(--line2);border-radius:10px;padding:8px 12px;background:var(--s2);font-family:Inter;font-weight:600}.cg b{flex:1;text-align:center}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.ck input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:4px}
+.vid{width:100%;aspect-ratio:1/1;border-radius:14px;background:#0b0d12;display:block}.scope summary{cursor:pointer}.scope{padding:14px 18px;margin-top:16px;font-size:15px}
+.tb .r{grid-template-columns:150px 1fr 40px}
+.tasks{margin:8px 0;padding-inline-start:20px}.tasks li{margin:4px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="in"><button class="btn ghost" id="prevBtn">→</button><button class="btn" id="nextBtn">הבא</button></div></div>
+<script>
+/* אופטיקה גאומטרית – אור וצל, החזרה, שבירה, עדשה מרכזת */
+const $=s=>document.querySelector(s);
+const KEY='elec12Lab';
+let S={sound:true,prog:{},done:{},ex:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffleR(a,r){a=a.slice();r=r||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const mm=s=>`<span class="m">${s}</span>`;
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const eq=s=>`<div class="eqline">${s}</div>`;
+const RD=Math.PI/180,sin=d=>Math.sin(d*RD),asin=x=>Math.asin(x)/RD;
+const rnd=(x,n=1)=>+x.toFixed(n);
+const com=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+/* ---------- SVG helpers ---------- */
+const K={in:'#ffd166',out:'#ff8fa3',refr:'#4fd1ff',norm:'#8a92a6',txt:'#eceef3',mut:'#8a92a6',ok:'#3ddc97',obj:'#ffb703',img:'#a796ff',mir:'#9fb3c8',bad:'#ff6b6b'};
+const f1=x=>Math.round(x*10)/10;
+const L=(x1,y1,x2,y2,c,w,d)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${c||K.norm}" stroke-width="${w||1.6}"${d?` stroke-dasharray="${d===1?'4 4':d}"`:''} stroke-linecap="round"/>`;
+const T=(x,y,s,c,z,a)=>`<text x="${f1(x)}" y="${f1(y)}" fill="${c||K.txt}" font-size="${z||12}" text-anchor="${a||'middle'}" font-family="Heebo,Inter,sans-serif" font-weight="600">${s}</text>`;
+const D=(x,y,c,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||4}" fill="${c||K.in}"/>`;
+const RC=(x,y,w,h,c,st,rx)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}" ${st?`stroke="${st}"`:''} rx="${rx||0}"/>`;
+const PG=(p,c,st)=>`<polygon points="${p.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" fill="${c}" ${st?`stroke="${st}" stroke-width="1.5"`:''}/>`;
+function head2(x,y,ux,uy,c,z){z=z||7;const px=-uy,py=ux;return PG([[x+ux*z*.6,y+uy*z*.6],[x-ux*z*.6+px*z*.5,y-uy*z*.6+py*z*.5],[x-ux*z*.6-px*z*.5,y-uy*z*.6-py*z*.5]],c)}
+function ray(x1,y1,x2,y2,c,t,w){c=c||K.in;const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;t=t===undefined?.55:t;return L(x1,y1,x2,y2,c,w||2)+(t===null?'':head2(x1+(x2-x1)*t,y1+(y2-y1)*t,ux,uy,c))}
+function arrow(x1,y1,x2,y2,c,w){const d=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/d,uy=(y2-y1)/d;const z=Math.min(13,d*.6);return L(x1,y1,x2-ux*z*.5,y2-uy*z*.5,c,w||4)+head2(x2-ux*z*.6,y2-uy*z*.6,ux,uy,c,z)}
+/* arc between math-angles (deg, 0=right, 90=up) */
+function arc(cx,cy,r,a,b,c,lab,lr,lc){let p=[];for(let i=0;i<=14;i++){const t=(a+(b-a)*i/14)*RD;p.push(f1(cx+r*Math.cos(t))+','+f1(cy-r*Math.sin(t)))}const m=(a+b)/2*RD;lr=lr||r+13;
+  return `<polyline points="${p.join(' ')}" fill="none" stroke="${c||K.txt}" stroke-width="1.5"/>`+(lab?T(cx+lr*Math.cos(m),cy-lr*Math.sin(m)+4,lab,lc||c||K.txt,12.5):'')}
+const svg=(w,h,b,cls)=>`<svg class="fig ${cls||''}" viewBox="0 0 ${w} ${f1(h)}" xmlns="http://www.w3.org/2000/svg" style="direction:ltr">${b}</svg>`;
+const eye=(x,y,flip)=>{const s=flip?-1:1;return `<g transform="translate(${f1(x)},${f1(y)}) scale(${s},1)"><path d="M-11 0Q0 -9 11 0Q0 9 -11 0Z" fill="#dfe6f0"/><circle r="4.3" cx="2" fill="#2b6cb0"/><circle r="2" cx="2" fill="#0b0d12"/></g>`};
+const bulb=(x,y,r)=>{let s='';for(let i=0;i<8;i++){const t=i*45*RD;s+=L(x+(r+3)*Math.cos(t),y+(r+3)*Math.sin(t),x+(r+8)*Math.cos(t),y+(r+8)*Math.sin(t),K.in,1.5)}return s+D(x,y,K.in,r)};
+
+const slider=(id,lab,a,b,st,v)=>`<label class="sl"><span>${lab}: <b id="${id}v"></b></span><input type="range" id="${id}" min="${a}" max="${b}" step="${st}" value="${v}"></label>`;
+const seg=(id,opts,v)=>`<div class="seg" id="${id}">${opts.map((o,i)=>`<button data-v="${i}" class="${i===v?'on':''}">${o}</button>`).join('')}</div>`;
+function bindSeg(id,cb){const e=$('#'+id);e.querySelectorAll('button').forEach(b=>b.onclick=()=>{e.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(+b.dataset.v)})}
+/* ---------- electricity figures ---------- */
+const C1='#4fd1ff',C2='#a796ff',WR='#8a92a6';
+const res=(x,y,lab,c,w)=>{w=w||54;return RC(x-w/2,y-10,w,20,'#141823',c||C1,4)+T(x,y+4.5,lab,K.txt,12)};
+const batt=(x,y,lab)=>RC(x-9,y-16,18,32,'#0b0d12')+L(x-7,y-15,x-7,y+15,K.obj,2.5)+L(x+7,y-8,x+7,y+8,K.obj,5)+T(x-18,y-8,'+',K.obj,14)+T(x,y+31,lab,K.obj,12.5);
+const wire=p=>`<polyline points="${p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${WR}" stroke-width="2"/>`;
+const iA=(x,y,dx,dy,lab,lx,ly)=>head2(x,y,dx,dy,K.ok,9)+(lab?T(lx===undefined?x:lx,ly===undefined?y-10:ly,lab,K.ok,12):'');
+/* kinds: ser, par, mix = R1+(R2||R3), mix2 = (R1+R2)||R3 */
+function figCirc(k,o){o=o||{};const R=o.R||['R₁','R₂','R₃'],I=o.I||[],V=o.V||'V',U=o.U||[];let s='';
+  if(k==='ser'){s=wire([[30,45],[310,45],[310,125],[30,125],[30,45]])+res(120,45,R[0])+res(225,45,R[1],C2)+batt(170,125,V)+iA(30,85,0,-1,I[0],14,89)+(U[0]?T(120,75,U[0],C1,12):'')+(U[1]?T(225,75,U[1],C2,12):'');return svg(340,164,s)}
+  if(k==='par'){s=wire([[50,35],[290,35],[290,145],[50,145],[50,35]])+wire([[50,90],[290,90]])+res(175,35,R[0])+res(175,90,R[1],C2)+batt(170,145,V)+iA(50,120,0,-1,I[0],30,124)+iA(100,35,1,0,I[1],100,24)+iA(100,90,1,0,I[2],100,79);return svg(340,184,s+D(50,90,WR,3.5)+D(290,90,WR,3.5))}
+  if(k==='mix'){s=wire([[25,65],[150,65]])+wire([[150,35],[290,35],[290,95],[150,95],[150,35]])+wire([[290,65],[318,65],[318,150],[25,150],[25,65]])+res(88,65,R[0],K.obj)+res(222,35,R[1])+res(222,95,R[2],C2)+batt(170,150,V)+iA(25,112,0,-1,I[0],11,116)+iA(172,35,1,0,I[1],172,24)+iA(172,95,1,0,I[2],172,84);return svg(340,188,s+D(150,65,WR,3.5)+D(290,65,WR,3.5))}
+  s=wire([[50,35],[290,35],[290,145],[50,145],[50,35]])+wire([[50,90],[290,90]])+res(130,35,R[0],K.obj)+res(220,35,R[1])+res(175,90,R[2],C2)+batt(170,145,V)+iA(50,120,0,-1,I[0],30,124)+iA(80,35,1,0,I[1],80,24)+iA(100,90,1,0,I[2],100,79);return svg(340,184,s+D(50,90,WR,3.5)+D(290,90,WR,3.5))}
+/* two spheres; r in px, dir: 1 electrons 1→2, -1 electrons 2→1 */
+function figSph(o){o=o||{};const a=o.r1||24,b=o.r2||40,x1=70,x2=262,y=62;let s='';if(o.wire!==false)s+=L(x1+a,y,x2-b,y,o.wire?K.ok:WR,2.5,o.wire?0:'5 5');
+  s+=`<circle cx="${x1}" cy="${y}" r="${a}" fill="rgba(79,209,255,.18)" stroke="${C1}" stroke-width="2"/><circle cx="${x2}" cy="${y}" r="${b}" fill="rgba(167,150,255,.18)" stroke="${C2}" stroke-width="2"/>`+T(x1,y+5,o.q1||'1',K.txt,12.5)+T(x2,y+5,o.q2||'2',K.txt,12.5)+T(x1,122,o.l1||'R₁',C1,12.5)+T(x2,122,o.l2||'R₂',C2,12.5);
+  if(o.dir){const m=(x1+a+x2-b)/2;s+=[-18,0,18].map(d=>`<circle cx="${m+d}" cy="${y}" r="6" fill="${K.in}"/>`+T(m+d,y+4,'−','#111',12)).join('')+head2(m+o.dir*36,y,o.dir,0,K.in,10)+T(m,y-16,'אלקטרונים',K.in,11.5)}return svg(340,130,s)}
+/* graph from points; mode 'V' polyline, 'E' steps */
+const fieldOf=p=>p.slice(1).map((q,i)=>-(q[1]-p[i][1])/(q[0]-p[i][0]));
+function figG(p,o){o=o||{};const E=o.E,ys=E?fieldOf(p):p.map(q=>q[1]),x0=52,x1=312,h=o.h||150,xm=p[p.length-1][0];let hi=Math.max(0,...ys),lo=Math.min(0,...ys);if(hi===lo)hi=1;const t=20,bt=h-26,X=x=>x0+(x-p[0][0])/(xm-p[0][0])*(x1-x0),Y=v=>t+(hi-v)/(hi-lo)*(bt-t);let s=L(x0,t-10,x0,bt+4,WR,1.6)+L(x0,Y(0),x1+14,Y(0),WR,1.6)+head2(x1+16,Y(0),1,0,WR,7)+head2(x0,t-11,0,-1,WR,7)+T(x0+(E?30:20),t-5,E?'E (V/m)':'V (V)',K.mut,11)+T(x1+12,Y(0)-8,'x (m)',K.mut,11);
+  const lab=new Set();p.forEach((q,i)=>{const v=E?0:q[1];s+=L(X(q[0]),Y(0),X(q[0]),E?Y(0)+3:Y(v),'#39425a',1,'3 4');if(i)s+=T(X(q[0]),(lo<0?bt+18:Y(0)+15),q[0],K.txt,11)});
+  ys.forEach((v,i)=>{if(lab.has(v)||(E&&o.hideE))return;lab.add(v);s+=T(x0-7,Y(v)+4,rnd(v,1),K.txt,11,'end')+(E?'':L(x0,Y(v),X(p[i][0]),Y(v),'#39425a',1,'3 4'))});
+  if(E)ys.forEach((v,i)=>{s+=L(X(p[i][0]),Y(v),X(p[i+1][0]),Y(v),C2,3);if(i)s+=L(X(p[i][0]),Y(ys[i-1]),X(p[i][0]),Y(v),C2,1,'3 4')});else s+=`<polyline points="${p.map(q=>f1(X(q[0]))+','+f1(Y(q[1]))).join(' ')}" fill="none" stroke="${C1}" stroke-width="3" stroke-linejoin="round"/>`;
+  (o.mark||[]).forEach(m=>{s+=D(X(m[0]),Y(m[1]),K.obj,5)+T(X(m[0]),Y(m[1])-10,m[2],K.obj,12.5)});return svg(340,h,s)}
+function figPl(o){o=o||{};let s=RC(60,16,9,118,K.bad,null,2)+RC(271,16,9,118,'#4f8dff',null,2);for(let y=30;y<130;y+=22)s+=arrow(74,y,266,y,'rgba(138,146,166,.55)',1.6);s+=T(64,152,o.a||'+',K.bad,13)+T(275,152,o.b||'−','#7fb0ff',13);
+  if(o.d)s+=T(170,152,o.d,K.mut,12);if(o.q){const x=o.q>0?110:225;s+=D(x,74,o.q>0?K.bad:'#4f8dff',11)+T(x,78.5,o.q>0?'+':'−','#fff',15)+arrow(x+(o.q>0?16:-16),74,x+(o.q>0?66:-66),74,K.ok,4)+T(x+(o.q>0?42:-42),64,'F',K.ok,13)}if(o.pts)o.pts.forEach(p=>s+=D(70+p[0]*200,p[2]||74,K.obj,4.5)+T(70+p[0]*200,(p[2]||74)-9,p[1],K.obj,13));return svg(340,160,s)}
+function figWire(o){o=o||{};const l=o.l||230,h=o.h||26,x=170-l/2,y=52;let s=RC(x,y-h/2,l,h,'rgba(79,209,255,.16)',C1,h/2)+`<ellipse cx="${x+l-4}" cy="${y}" rx="${Math.max(3,h/4)}" ry="${h/2}" fill="rgba(79,209,255,.35)" stroke="${C1}" stroke-width="1.5"/>`;if(o.e!==false)for(let i=0;i<5;i++){const X=x+l*(.14+i*.17);s+=`<circle cx="${f1(X)}" cy="${y+(i%2?3:-3)*Math.min(1,h/26)}" r="6" fill="${K.in}"/>`+T(X,y+(i%2?3:-3)*Math.min(1,h/26)+4,'−','#111',12)}
+  if(o.e!==false)s+=arrow(150,88,90,88,K.in,2.5)+T(120,104,'אלקטרונים',K.in,11.5)+arrow(190,88,250,88,K.ok,2.5)+T(220,104,'זרם',K.ok,11.5);else s+=T(170,y+h/2+22,o.lab||'',K.txt,12.5);return svg(340,o.e!==false?112:100,s)}
+function figVr(){const X=r=>40+r*70,Y=v=>120-v*90;let s=L(40,120,320,120,WR,1.6)+L(40,120,40,14,WR,1.6)+head2(322,120,1,0,WR)+head2(40,12,0,-1,WR)+T(314,137,'r',K.mut,12)+T(28,18,'V',K.mut,12)+RC(40,30,70,90,'rgba(79,209,255,.1)')+L(110,30,110,120,'#4a5468',1,'4 4')+T(110,137,'R',K.txt,12)+T(75,112,'בתוך הכדור',K.mut,11);let p=['40,30','110,30'];for(let r=1;r<=3.9;r+=.1)p.push(f1(X(r))+','+f1(Y(1/r)));return svg(340,144,s+`<polyline points="${p.join(' ')}" fill="none" stroke="${C1}" stroke-width="3"/>`+T(210,58,'V = kQ/r',C1,13)+T(75,24,'קבוע',C1,12))}
+function figIV(){let s=L(45,120,310,120,WR,1.6)+L(45,120,45,14,WR,1.6)+T(306,137,'V',K.mut,12)+T(32,22,'I',K.mut,12)+L(45,120,190,25,C1,3)+L(45,120,290,62,C2,3)+T(205,28,'A',C1,14)+T(302,60,'B',C2,14);return svg(340,144,s)}
+function figIt(){const X=t=>50+t*42,Y=i=>118-i*42;let s=PG([[X(0),Y(0)],[X(0),Y(2)],[X(3),Y(2)],[X(6),Y(0)]],'rgba(61,220,151,.18)')+L(50,118,318,118,WR,1.6)+L(50,118,50,14,WR,1.6)+T(312,108,'t (s)',K.mut,11.5)+T(72,18,'I (A)',K.mut,11.5)+L(X(0),Y(2),X(3),Y(2),C1,3)+L(X(3),Y(2),X(6),Y(0),C1,3)+L(X(3),Y(2),X(3),Y(0),'#39425a',1,'3 4')+T(38,Y(2)+4,'2',K.txt,12)+T(X(3),136,'3',K.txt,12)+T(X(6),136,'6',K.txt,12)+T(X(2),Y(1)+4,'השטח = Q',K.ok,13);return svg(340,144,s)}
+/* ---------- simulations ---------- */
+const kvb=a=>`<div class="kv">${a.map(x=>`<div><span>${x[0]}</span><b style="${x[2]?'color:'+x[2]:''}">${x[1]}</b></div>`).join('')}</div>`;
+const SIM={
+wire(el){const M=[['נחושת',.017],['ברזל',.1],['ניכרום',1.1]];let m=2;el.innerHTML=seg('sg',M.map(x=>x[0]),2)+'<div id="sv"></div>'+slider('sl','אורך L (מטר)',1,4,.5,2)+slider('sa','שטח חתך A (מ״מ²)',.5,3,.25,1)+slider('su','מתח V (וולט)',1,12,1,6)+'<div id="sr"></div>';
+  const dr=()=>{const l=+$('#sl').value,a=+$('#sa').value,u=+$('#su').value,r=M[m][1]*l/a;$('#slv').textContent=l;$('#sav').textContent=a;$('#suv').textContent=u;$('#sv').innerHTML=figWire({l:60+l*55,h:10+a*11,e:false,lab:'R = ρL/A'});$('#sr').innerHTML=kvb([['התנגדות R',mm(+r.toPrecision(3)+' Ω'),C1],['זרם I = V/R',mm(+(u/r).toPrecision(3)+' A'),K.ok]])};bindSeg('sg',v=>{m=v;dr()});['sl','sa','su'].forEach(i=>$('#'+i).oninput=dr);dr()},
+spheres(el){let on=0;el.innerHTML=seg('sg',['לפני החיבור','אחרי החיבור'],0)+'<div id="sv"></div>'+slider('q1','מטען כדור 1 (nC)',-10,10,1,8)+slider('q2','מטען כדור 2 (nC)',-10,10,1,0)+slider('r1','רדיוס כדור 1 (ס״מ)',2,10,1,3)+slider('r2','רדיוס כדור 2 (ס״מ)',2,10,1,9)+'<div id="sr"></div>';
+  const dr=()=>{const g=i=>+$('#'+i).value,q1=g('q1'),q2=g('q2'),r1=g('r1'),r2=g('r2');['q1','q2','r1','r2'].forEach(i=>$('#'+i+'v').textContent=g(i));const Q=q1+q2,a=on?Q*r1/(r1+r2):q1,b=on?Q*r2/(r1+r2):q2,v=(q,r)=>900*q/r,V1=v(q1,r1),V2=v(q2,r2),same=Math.abs(V1-V2)<1e-6,dir=same?0:V1>V2?-1:1;
+    $('#sv').innerHTML=figSph({r1:10+r1*3.6,r2:10+r2*3.6,q1:rnd(a,1)+' nC',q2:rnd(b,1)+' nC',wire:on?1:0,dir:on?dir:0});$('#sr').innerHTML=kvb([['פוטנציאל 1',mm(Math.round(v(a,r1))+' V'),C1],['פוטנציאל 2',mm(Math.round(v(b,r2))+' V'),C2],['סכום המטענים',mm(rnd(Q,1)+' nC'),K.ok]])+`<p class="hint">${on?(same?'הפוטנציאלים היו שווים מראש – לא עבר מטען.':`הפוטנציאלים השתוו. האלקטרונים עברו מכדור ${dir>0?1:2} (פוטנציאל נמוך) לכדור ${dir>0?2:1} (פוטנציאל גבוה).`):(same?'הפוטנציאלים שווים. מה יקרה בחיבור?':'הפוטנציאלים שונים. לאן יזרמו האלקטרונים? קודם מנחשים, ואז לוחצים ״אחרי החיבור״.')}</p>`};bindSeg('sg',v=>{on=v;dr()});['q1','q2','r1','r2'].forEach(i=>$('#'+i).oninput=dr);dr()},
+graph(el){const X=[0,.2,.4,.6],D0=[60,60,20,80];el.innerHTML='<div id="sv"></div><div id="se"></div>'+X.map((x,i)=>slider('v'+i,`V בנקודה x = ${x}`,-40,100,10,D0[i])).join('');const dr=()=>{const p=X.map((x,i)=>[x,+$('#v'+i).value]);p.forEach((q,i)=>$('#v'+i+'v').textContent=q[1]+' V');$('#sv').innerHTML=figG(p,{h:140});$('#se').innerHTML=figG(p,{E:1,h:130})};X.forEach((_,i)=>$('#v'+i).oninput=dr);dr()},
+accel(el){const P=[['פרוטון',1.6e-19,1.67e-27,1],['אלקטרון',1.6e-19,9.1e-31,-1],['חלקיק אלפא',3.2e-19,6.64e-27,1]];let k=0;el.innerHTML=seg('sg',P.map(x=>x[0]),0)+'<div id="sv"></div>'+slider('su','המתח בין הלוחות (וולט)',50,1000,50,200)+'<div id="sr"></div>';const sc=(v,u)=>{const e=Math.floor(Math.log10(v));return mm(`${(v/10**e).toFixed(2)}·10<sup>${e<0?'−'+-e:e}</sup> ${u}`)};const dr=()=>{const u=+$('#su').value,p=P[k],E=p[1]*u;$('#suv').textContent=u;$('#sv').innerHTML=figPl({q:p[3]});$('#sr').innerHTML=kvb([['אנרגיה קינטית',sc(E,'J'),K.ok],['מהירות בלוח השני',sc(Math.sqrt(2*E/p[2]),'m/s'),C1]])+`<p class="hint">${p[3]>0?'מטען חיובי מואץ עם השדה, אל הפוטנציאל הנמוך.':'אלקטרון מואץ נגד השדה, אל הפוטנציאל הגבוה.'} פי 4 במתח ⟵ רק פי 2 במהירות.</p>`};bindSeg('sg',v=>{k=v;dr()});$('#su').oninput=dr;dr()},
+circ(el){const M=['ser','par','mix'];let k=0;el.innerHTML=seg('sg',['טור','מקביל','משולב'],0)+'<div id="sv"></div>'+slider('su','מתח המקור (וולט)',3,24,1,12)+slider('r1','R₁ (Ω)',1,12,1,4)+slider('r2','R₂ (Ω)',1,12,1,6)+'<div id="w3">'+slider('r3','R₃ (Ω)',1,12,1,3)+'</div><div id="sr"></div>';
+  const dr=()=>{const g=i=>+$('#'+i).value,u=g('su'),a=g('r1'),b=g('r2'),c=g('r3');['su','r1','r2','r3'].forEach(i=>$('#'+i+'v').textContent=g(i));$('#w3').style.display=k===2?'':'none';const R=k===0?a+b:k===1?a*b/(a+b):a+b*c/(b+c),I=u/R,A=x=>mm(rnd(x,2)+' A'),W=x=>mm(rnd(x,2)+' V');$('#sv').innerHTML=figCirc(M[k],{R:[a+'Ω',b+'Ω',c+'Ω'],V:u+'V',I:k===1?['I','I₁','I₂']:['I','I₂','I₃']});
+    const u2=u-I*a;$('#sr').innerHTML=kvb([['התנגדות שקולה',mm(rnd(R,2)+' Ω')],['זרם במקור',A(I),K.ok],...(k===0?[['מתח על R₁',W(I*a),C1],['מתח על R₂',W(I*b),C2]]:k===1?[['זרם ב־R₁',A(u/a),C1],['זרם ב־R₂',A(u/b),C2]]:[['מתח על R₁',W(I*a),K.obj],['זרם ב־R₂',A(u2/b),C1],['זרם ב־R₃',A(u2/c),C2]])])};bindSeg('sg',v=>{k=v;dr()});['su','r1','r2','r3'].forEach(i=>$('#'+i).oninput=dr);dr()}
+};
+
+/* ---------- content helpers ---------- */
+const Q=(q,ok,wrong,why,fig)=>({t:'mcq',q:q,fig:fig||'',opts:[ok,...wrong],a:0,why});
+const N=(q,ans,tol,model,why,o)=>Object.assign({t:'fill',q,ans,tol,model,why},o||{});
+const I=(k,title,html)=>({t:'info',k,title,html});
+const life=s=>`<div class="life"><b>מהחיים.</b> ${s}</div>`;
+const iron=s=>`<div class="iron">${s}</div>`;
+const trap=s=>`<div class="trap"><b>מלכודת.</b> ${s}</div>`;
+const g=x=>({t:'gen',gen:x[0],seed:x[1]});
+const GP=[[0,20],[.1,20],[.3,80],[.5,0]];
+const CH=[
+{id:'flow',ic:'⚡',title:'זרם חשמלי',sub:'I = Q/t, ספירת אלקטרונים וכיוון הזרם',steps:[
+I('הרעיון','זרם = כמה מטען עובר בשנייה',`${figWire()}<p>עומדים בנקודה אחת לאורך התיל וסופרים כמה מטען חוצה את שטח החתך בכל שנייה. זה הכול.</p>${eq('I = '+fr('Q','t')+' &nbsp;&nbsp; Q = N·e')}<p>${mm('e = 1.6·10<sup>−19</sup> C')} הוא גודל המטען של אלקטרון אחד. אמפר אחד = קולון אחד בשנייה.</p>${life('סוללת טלפון של 4,000 מיליאמפר־שעה: 4 אמפר במשך שעה הם 4·3600 = 14,400 קולון. ״mAh״ הוא יחידת מטען, לא זרם.')}`),
+I('כיוון','האלקטרונים הולכים הפוך מהזרם',`<p>כיוון הזרם מוגדר ככיוון התנועה של מטען <b>חיובי</b>: מהפוטנציאל הגבוה לנמוך. בתיל מתכת מי שזז בפועל הם האלקטרונים, ולכן הם נעים <b>נגד</b> כיוון הזרם.</p>${iron('זרם: מגבוה לנמוך. אלקטרונים: מנמוך לגבוה.')}<p>המשפט הזה יחזור גם בכדורים המוליכים וגם בשדה האחיד.</p>`),
+{t:'solve',k:'פתרון מלא',title:'מאלקטרונים לאמפר',q:'בכל '+mm('5 μs')+' חוצים שטח חתך של תיל '+mm('4·10<sup>13</sup>')+' אלקטרונים. מה הזרם?',steps:['<p>קודם המטען הכולל:</p>'+eq('Q = N·e = 4·10<sup>13</sup> · 1.6·10<sup>−19</sup>')+eq('Q = 6.4·10<sup>−6</sup> C'),'<p>הזמן ביחידות תקניות: '+mm('5 μs = 5·10<sup>−6</sup> s')+'.</p>',eq('I = '+fr('6.4·10<sup>−6</sup>','5·10<sup>−6</sup>')+' = 1.28 A'),'<p><b class="kg">1.28 אמפר.</b> שימו לב איך '+mm('10<sup>−6</sup>')+' מצטמצם. כשהמטען במיקרו־קולון והזמן במיקרו־שניות, אפשר לחלק ישר.</p>']},
+g(['cur1',3]),
+I('גרף','זרם שמשתנה בזמן',`${figIt()}<p>כשהזרם לא קבוע, המטען הוא <b>השטח שמתחת לגרף</b> ${mm('I(t)')}. כאן: מלבן ${mm('2·3 = 6 C')} ועוד משולש ${mm('½·3·2 = 3 C')}. ביחד ${mm('9 C')}.</p><p>זה אותו רעיון כמו דרך = שטח מתחת לגרף מהירות.</p>`),
+Q('הזרם בתיל קטן בקצב אחיד מ־4A לאפס במשך 10 שניות. כמה מטען עבר?','20 C',['40 C','0.4 C','10 C'],'שטח משולש: ½·10·4 = 20 C.'),
+{t:'match',k:'קידומות',q:'התאמה של הקידומות. כאן נופלות רוב הנקודות:',pairs:[['מילי (m)','10<sup>−3</sup>'],['מיקרו (μ)','10<sup>−6</sup>'],['ננו (n)','10<sup>−9</sup>'],['קילו (k)','10<sup>3</sup>']]},
+g(['cur2',4])
+]},
+{id:'ohm',ic:'🧵',title:'חוק אוהם והתנגדות של תיל',sub:'V = IR, ומה קורה כשמשנים אורך, עובי או חומר',steps:[
+I('חוק אוהם','המתח דוחף, ההתנגדות מעכבת',`${eq('I = '+fr('V','R')+' &nbsp;&nbsp; V = I·R')}<p>במוליך אוהמי (בטמפרטורה קבועה) היחס ${mm('V/I')} קבוע. לכן הגרף ${mm('I(V)')} הוא קו ישר דרך הראשית, והשיפוע הוא ${mm('1/R')}.</p>${figIV()}<p>ל־A שיפוע גדול יותר, ולכן התנגדות <b>קטנה</b> יותר.</p>${trap('בודקים מה על הצירים. בגרף '+mm('V(I)')+' השיפוע הוא R. בגרף '+mm('I(V)')+' הוא 1/R.')}`),
+g(['ohm1',6]),
+I('התנגדות','ממה בנויה ההתנגדות',`${eq('R = ρ · '+fr('L','A'))}<ul class="clean"><li><b>ארוך יותר</b> ⟵ יותר התנגשויות בדרך ⟵ R גדלה.</li><li><b>עבה יותר</b> ⟵ יותר מסלולים במקביל ⟵ R קטנה.</li><li>${mm('ρ')}, ההתנגדות הסגולית, היא תכונה של <b>החומר</b>. היא לא משתנה כשחותכים או מותחים.</li></ul>${life('כבל מאריך דק לתנור מתחמם. לכן לתנור צריך כבל עבה: A גדול, R קטנה.')}`),
+{t:'sim',k:'סימולציה',title:'תיל לפי הזמנה',html:'<p>משימות: הכפילו את L. הכפילו את A. מה צריך לעשות כדי ש־R לא תשתנה בכלל?</p>',sim:'wire'},
+{t:'solve',k:'פתרון מלא',title:'שינוי ביחסים, בלי מספרים',q:'לתיל התנגדות R. תיל שני מאותו חומר ארוך פי 3 ושטח החתך שלו קטן פי 2. מה התנגדותו?',steps:['<p>האורך במונה: פי 3 באורך ⟵ פי 3 בהתנגדות.</p>','<p>השטח במכנה: שטח קטן פי 2 ⟵ פי 2 בהתנגדות.</p>',eq('R\' = ρ · '+fr('3L','A/2')+' = 6 · ρ'+fr('L','A')),'<p><b class="kg">6R.</b> לא מציבים מספרים. עוקבים רק אחרי ״פי כמה״.</p>']},
+I('שתי מלכודות אהובות','קוטר, ומתיחה',`<p><b>קוטר פי 2:</b> השטח תלוי ברדיוס בריבוע, ${mm('A = πr²')}. לכן השטח גדל פי 4, וההתנגדות קטנה <b>פי 4</b>.</p><p><b>מותחים תיל לפי 2 באורך:</b> הנפח נשמר! אם האורך גדל פי 2, השטח קטן פי 2. ההתנגדות גדלה <b>פי 4</b>.</p>${iron('מתיחה פי n באורך ⟵ R גדלה פי n².')}${trap('״תיל אחר ארוך פי 2״ (אותו עובי) זה פי 2. ״אותו תיל שנמתח״ זה פי 4.')}`),
+g(['res1',5]),g(['res2',2]),
+Q('חותכים תיל שהתנגדותו R לשני חצאים שווים. מה ההתנגדות של כל חצי?','R/2',['R','2R','R/4'],'האורך קטן פי 2, השטח והחומר לא השתנו.')
+]},
+{id:'sphere',ic:'🔵',title:'הפוטנציאל של מוליך',sub:'למה כל המוליך באותו פוטנציאל, ו־V = kQ/R',steps:[
+I('התמונה','פוטנציאל = ״גובה״ חשמלי',`<p>מים זורמים מגבוה לנמוך, לא ממאגר גדול לקטן. גם מטען זורם לפי <b>הפרש הפוטנציאל</b>, לא לפי כמות המטען.</p>${eq('V = '+fr('kQ','R')+' &nbsp;&nbsp; k = 9·10<sup>9</sup>')}<p>זה הפוטנציאל על פני כדור מוליך מבודד ברדיוס R (ביחס לאינסוף). לפוטנציאל יש <b>סימן</b>: כדור טעון שלילית נמצא בפוטנציאל שלילי.</p>${life('דלי צר ודלי רחב. אותה כמות מים תעמוד גבוה יותר בדלי הצר. הכדור הקטן הוא הדלי הצר: אותו מטען, פוטנציאל גבוה יותר.')}`),
+I('בתוך המוליך','שדה אפס, פוטנציאל קבוע',`${figVr()}<p>בשיווי משקל אלקטרוסטטי:</p><ul class="clean"><li>המטען העודף יושב <b>על פני השטח</b>.</li><li>השדה בתוך המוליך הוא <b>אפס</b>. אחרת אלקטרונים היו ממשיכים לזוז.</li><li>הפוטנציאל בתוך הכדור <b>שווה</b> לזה שעל פניו.</li></ul>${trap('שדה אפס לא אומר פוטנציאל אפס. הוא אומר שהפוטנציאל <b>לא משתנה</b>.')}`),
+Q('כדור מוליך טעון ברדיוס 10 ס״מ נמצא בפוטנציאל 500V. מה הפוטנציאל והשדה במרכזו?','500V, והשדה אפס',['אפס, וגם השדה אפס','500V, והשדה מקסימלי','אינסופי, והשדה אפס'],'אין שדה בתוך מוליך, ולכן אין שינוי בפוטנציאל בדרך מפני השטח אל המרכז.'),
+{t:'solve',k:'פתרון מלא',title:'מטען ופוטנציאל',q:'כדור מוליך ברדיוס 6 ס״מ טעון ב־'+mm('+4 nC')+'. מה הפוטנציאל שלו?',steps:['<p>מעבירים ליחידות תקניות: '+mm('R = 0.06 m')+', '+mm('Q = 4·10<sup>−9</sup> C')+'.</p>',eq('V = '+fr('9·10<sup>9</sup> · 4·10<sup>−9</sup>','0.06')+' = '+fr('36','0.06')),'<p><b class="kg">600V.</b> קיצור: '+mm('10<sup>9</sup>')+' ו־'+mm('10<sup>−9</sup>')+' מצטמצמים, אז עם ננו־קולון פשוט '+mm('V = 9Q/R')+'.</p>']},
+g(['sphV',3]),g(['sphQ',4]),
+Q('לשני כדורים אותו מטען חיובי. רדיוס כדור א׳ גדול פי 3 מזה של כדור ב׳. איזה כדור בפוטנציאל גבוה יותר?','כדור ב׳, פי 3',['כדור א׳, פי 3','כדור א׳, פי 9','שניהם באותו פוטנציאל'],'V = kQ/R. רדיוס קטן פי 3 ⟵ פוטנציאל גבוה פי 3.')
+]},
+{id:'transfer',ic:'🔗',title:'מעבר מטען בין מוליכים',sub:'שני כדורים, תיל אחד, שתי משוואות',steps:[
+I('מה קורה כשמחברים','הפוטנציאלים משתווים',`${figSph({q1:'Q₁',q2:'Q₂',wire:1,dir:-1})}<p>שני כדורים מוליכים רחוקים מחוברים בתיל דק. עכשיו הם <b>מוליך אחד</b>, ולמוליך אחד יש פוטנציאל אחד. מטען זורם עד ש:</p>${iron('<b>V₁ = V₂</b> – ולא Q₁ = Q₂!')}<p>המטענים שווים בסוף רק אם גם הרדיוסים שווים.</p>`),
+I('השיטה','שתי משוואות לכל שאלה',`<p><b>1. שימור מטען:</b></p>${eq('Q<sub>1</sub>\' + Q<sub>2</sub>\' = Q<sub>1</sub> + Q<sub>2</sub>')}<p><b>2. שוויון פוטנציאלים:</b></p>${eq(fr('Q<sub>1</sub>\'','R<sub>1</sub>')+' = '+fr('Q<sub>2</sub>\'','R<sub>2</sub>'))}<p>כלומר, המטען הכולל מתחלק <b>לפי יחס הרדיוסים</b>. גדול מקבל יותר.</p>${life('שני דליים מחוברים בצינור בתחתית. המים עוברים עד שהגובה שווה, ובדלי הרחב נשארים יותר מים.')}`),
+{t:'solve',k:'פתרון מלא',title:'כדור קטן וכדור גדול',q:'כדור 1: '+mm('R<sub>1</sub> = 2 cm')+', '+mm('Q<sub>1</sub> = +10 nC')+'. כדור 2: '+mm('R<sub>2</sub> = 8 cm')+', ניטרלי. מחברים בתיל. מצאו את המטענים, את הפוטנציאל המשותף ואת מספר האלקטרונים שעברו.',steps:['<p><b>שימור:</b> סך הכול '+mm('10 nC')+'.</p>','<p><b>יחס רדיוסים</b> 2:8 = 1:4. מחלקים ל־5 חלקים: כדור 1 מקבל חלק אחד, כדור 2 ארבעה.</p>'+eq('Q<sub>1</sub>\' = 2 nC, &nbsp; Q<sub>2</sub>\' = 8 nC'),'<p><b>פוטנציאל:</b></p>'+eq('V = '+fr('9·2','0.02')+' = 900 V')+'<p>בדיקה עם כדור 2: '+mm('9·8/0.08 = 900 V')+' ✓</p>','<p><b>אלקטרונים:</b> כדור 1 ירד ב־'+mm('8 nC')+'.</p>'+eq('N = '+fr('8·10<sup>−9</sup>','1.6·10<sup>−19</sup>')+' = 5·10<sup>10</sup>'),'<p><b>כיוון:</b> כדור 1 איבד מטען חיובי, כלומר <b class="kg">קיבל אלקטרונים. הם עברו מכדור 2 לכדור 1</b>.</p>']},
+I('הכיוון','מי באמת זז בתיל',`${figSph({q1:'V גבוה',q2:'V נמוך',wire:1,dir:-1})}<p>פרוטונים קבועים בגרעינים. בתיל עוברים <b>רק אלקטרונים</b>, תמיד מהפוטנציאל הנמוך לגבוה.</p>${trap('״+6nC עברו מכדור 1 לכדור 2״ הוא תיאור נוח. במציאות אלקטרונים בגודל כולל 6nC עברו <b>בכיוון ההפוך</b>. בשאלת כיוון, עונים על האלקטרונים.')}`),
+{t:'sim',k:'סימולציה',title:'מעבדת הכדורים',html:'<p>משימות:</p><ol class="tasks"><li>שני כדורים עם אותו מטען ורדיוסים שונים. האם יעבור מטען?</li><li>מצאו מצב שבו לכדורים מטענים שונים ולא עובר כלום.</li><li>כדור חיובי מול שלילי.</li></ol>',sim:'spheres'},
+{t:'solve',k:'פתרון מלא',title:'עם מטען שלילי',q:'שני כדורים <b>זהים</b>: '+mm('+6 nC')+' ו־'+mm('−2 nC')+'. מחברים ומנתקים. מה המטענים, ולאן עברו האלקטרונים?',steps:['<p>שומרים על הסימנים: '+mm('6 + (−2) = +4 nC')+'.</p>','<p>רדיוסים שווים ⟵ מתחלק שווה: '+mm('+2 nC')+' לכל אחד.</p>','<p>כדור 1 ירד מ־+6 ל־+2: קיבל אלקטרונים בגודל '+mm('4 nC')+'. כדור 2 איבד אותם. <b class="kg">האלקטרונים עברו מכדור 2 לכדור 1</b>, '+mm('2.5·10<sup>10</sup>')+' במספר.</p>']},
+g(['tr1',2]),g(['tr2',7]),
+Q('מתי נפסק מעבר האלקטרונים בתיל המחבר?','כשהפוטנציאלים של הכדורים משתווים',['כשהמטענים של הכדורים משתווים','כשהכדור הקטן מתרוקן ממטען','כשכל האלקטרונים בתיל נגמרים'],'הפרש הפוטנציאל הוא מה שדוחף. אין הפרש, אין זרם.'),
+I('מקרה מיוחד','הארקה',`<p>כדור הארץ הוא כמו כדור עצום בפוטנציאל אפס. מוליך שמחברים לאדמה מגיע ל־${mm('V = 0')}, וכמה מטען שצריך עובר בשביל זה.</p><p>כדור מבודד יחיד שמאריקים נשאר בלי מטען עודף: ${mm('kQ/R = 0')} ⟵ ${mm('Q = 0')}.</p>`),
+{t:'say',k:'להסביר במילים',q:'לשני כדורים מוליכים אותו מטען '+mm('+5 nC')+', אבל רדיוסים שונים. מחברים אותם בתיל. האם יעברו אלקטרונים? לאן ולמה?',pts:['הפוטנציאל '+mm('V = kQ/R')+', ולכן לכדור <b>הקטן</b> פוטנציאל גבוה יותר.','יש הפרש פוטנציאלים בתיל, ולכן יש שדה שמניע אלקטרונים.','האלקטרונים נעים מהפוטנציאל הנמוך לגבוה: <b>מהגדול אל הקטן</b>.','המעבר נפסק כשהפוטנציאלים שווים. אז לכדור הגדול יש יותר מטען.']}
+]},
+{id:'field',ic:'📈',title:'פוטנציאל בשדה אחיד',sub:'לקרוא את הגרף V(x) ולקבל ממנו את השדה',steps:[
+I('לוחות מקבילים','שדה אחיד = מדרון ישר',`${figPl({a:'V גבוה',b:'V נמוך',d:'המרחק d'})}<p>בין שני לוחות טעונים השדה זהה בכל נקודה. הפוטנציאל יורד בקצב קבוע, כמו מדרון ישר.</p>${eq('E = '+fr('V','d')+' &nbsp;&nbsp; [V/m = N/C]')}${iron('השדה מצביע תמיד <b>במורד</b> הפוטנציאל: מגבוה לנמוך.')}${life('ככל שהמדרון תלול יותר, הכדור מאיץ חזק יותר. לא קובע כמה גבוה ההר, אלא כמה הוא <b>תלול</b>.')}`),
+I('הגרף','השדה הוא מינוס השיפוע',`${eq('E = − '+fr('ΔV','Δx'))}${figG(GP)}<ul class="clean"><li><b>קו אופקי</b> ⟵ שיפוע 0 ⟵ השדה אפס (גם אם V גדול!).</li><li><b>קו עולה</b> ⟵ E שלילי ⟵ השדה שמאלה.</li><li><b>קו יורד</b> ⟵ E חיובי ⟵ השדה ימינה.</li></ul>${trap('קוראים <b>שיפוע</b>, לא גובה. נקודה עם V = 0 יכולה להיות עם שדה חזק מאוד.')}`),
+{t:'solve',k:'פתרון מלא',title:'מ־V(x) ל־E(x)',q:'מצאו את השדה בכל קטע של הגרף, גודל וכיוון.'+figG(GP),steps:['<p><b>0 עד 0.1:</b> קו אופקי. '+mm('E = 0')+'.</p>','<p><b>0.1 עד 0.3:</b></p>'+eq('E = −'+fr('80 − 20','0.3 − 0.1')+' = −300 V/m')+'<p>גודל 300, שמאלה.</p>','<p><b>0.3 עד 0.5:</b></p>'+eq('E = −'+fr('0 − 80','0.5 − 0.3')+' = +400 V/m')+'<p>גודל 400, ימינה.</p>','<p><b class="kg">הגרף E(x) הוא מדרגות:</b></p>'+figG(GP,{E:1})]},
+{t:'sim',k:'סימולציה',title:'V למעלה, E למטה',html:'<p>משימות:</p><ol class="tasks"><li>שדה אפס בכל מקום, בלי לאפס את V.</li><li>שדה אחיד לאורך כל הציר.</li><li>שדה שמצביע שמאלה רק בקטע האמצעי.</li></ol>',sim:'graph'},
+g(['fE',5]),
+Q('בקטע מסוים הפוטנציאל קבוע ושווה 40V. מה השדה שם?','אפס',['40 V/m','תלוי באורך הקטע','40 V/m, שמאלה'],'V לא משתנה ⟵ השיפוע אפס ⟵ E = 0.'),
+I('נקודה בין הלוחות','כמה הפוטנציאל באמצע הדרך?',`${figPl({a:'100V',b:'20V',d:'d = 0.4 m',pts:[[.25,'A'],[.75,'B']]})}<p>השדה: ${mm('E = 80/0.4 = 200 V/m')}. על כל 0.1 מטר ימינה הפוטנציאל יורד ב־20V.</p><p>A במרחק 0.1 מהלוח השמאלי: ${mm('100 − 20 = 80 V')}. B במרחק 0.3: ${mm('100 − 60 = 40 V')}.</p><p>נקודות על אותו קו אנכי (מקביל ללוחות) נמצאות <b>באותו פוטנציאל</b>. זה משטח שווה־פוטנציאל.</p>`),
+g(['fV',3]),g(['fd',4]),
+{t:'sort',k:'מיון מהיר',q:'לאן מצביע השדה? לפי צורת הגרף V(x):',cats:['ימינה','שמאלה','אפס'],items:[['V יורד עם x',0],['V עולה עם x',1],['V קבוע ושלילי',2],['V עולה מ־−30 ל־−10',1],['V יורד מ־10 ל־−20',0],['V קבוע וחיובי',2]],why:'רק השינוי קובע. הסימן של V עצמו לא משנה.'}
+]},
+{id:'energy',ic:'🚀',title:'עבודה, אנרגיה ומהירות',sub:'חלקיק טעון שמואץ בשדה',steps:[
+I('עבודת השדה','מטען כפול הפרש הפוטנציאלים',`${eq('W = q·(V<sub>1</sub> − V<sub>2</sub>)')}<p>V₁ בהתחלה, V₂ בסוף. אם רק השדה פועל, כל העבודה הופכת לאנרגיה קינטית:</p>${eq('q·(V<sub>1</sub> − V<sub>2</sub>) = ½mv² − ½mv<sub>0</sub>²')}${iron('חיובי ״נופל״ לפוטנציאל <b>נמוך</b>. שלילי ״נופל״ לפוטנציאל <b>גבוה</b>.')}<p>לא חשוב כמה מהר הפוטנציאל משתנה בדרך, רק כמה היה בהתחלה וכמה בסוף.</p>`),
+{t:'solve',k:'פתרון מלא',title:'פרוטון ממנוחה',q:'פרוטון משוחרר ממנוחה בנקודה שבה '+mm('V = 80 V')+' ומגיע לנקודה שבה '+mm('V = 0')+'. מה מהירותו? '+mm('m = 1.67·10<sup>−27</sup> kg')+'.',steps:[eq('W = 1.6·10<sup>−19</sup> · 80')+eq('W = 1.28·10<sup>−17</sup> J'),'<p>התחיל ממנוחה, אז זו כל האנרגיה הקינטית.</p>'+eq('v = √('+fr('2·E<sub>k</sub>','m')+')'),eq('v = √('+fr('2.56·10<sup>−17</sup>','1.67·10<sup>−27</sup>')+')'),'<p>'+mm('v = √(1.53·10<sup>10</sup>) ≈ 1.24·10<sup>5</sup> m/s')+'.</p><p class="hint">בדיקת שפיות: המהירות חייבת להיות קטנה ממהירות האור, 3·10⁸.</p>']},
+{t:'sim',k:'סימולציה',title:'מאיץ חלקיקים',html:'<p>השוו פרוטון לאלקטרון באותו מתח. מה זהה ומה שונה?</p>',sim:'accel'},
+Q('פרוטון ואלקטרון מואצים ממנוחה דרך אותו הפרש פוטנציאלים (בגודל). מה שווה אצל שניהם?','האנרגיה הקינטית',['המהירות הסופית','התאוצה','כיוון התנועה'],'אותו גודל מטען ואותו מתח ⟵ אותה עבודה. האלקטרון קל בהרבה, ולכן מהיר יותר.'),
+g(['eW',3]),g(['eP',5]),
+{t:'solve',k:'רמת 5 יחידות',title:'איפה האלקטרון עוצר?',q:'אלקטרון משוחרר ממנוחה מיד מימין ל־'+mm('x = 0.1')+'. לאן ינוע, ואיפה ייעצר לראשונה?'+figG(GP,{mark:[[.1,20,'e⁻']]}),steps:['<p>בקטע 0.1–0.3 הפוטנציאל <b>עולה</b>. אלקטרון נמשך לפוטנציאל גבוה, אז הוא מאיץ <b>ימינה</b>.</p>','<p>ב־'+mm('x = 0.3')+' הוא צבר:</p>'+eq('E<sub>k</sub> = 1.6·10<sup>−19</sup> · 60')+eq('E<sub>k</sub> = 9.6·10<sup>−18</sup> J'),'<p>מכאן הפוטנציאל יורד, והאלקטרון <b>מאט</b>. הוא ייעצר כשיחזור לאותו פוטנציאל שממנו יצא: '+mm('20 V')+'.</p>','<p>בקטע השני: '+mm('V = 80 − 400·(x − 0.3)')+'. נדרוש 20:</p>'+eq('x − 0.3 = '+fr('60','400')+' = 0.15'),'<p><b class="kg">x = 0.45 m.</b> ואז הוא יחזור שמאלה. בדיוק כמו כדור בקערה, רק שהקערה של האלקטרון הפוכה.</p>']},
+g(['eE',2]),
+{t:'say',k:'להסביר במילים',q:'מגדילים פי 4 את המתח בין הלוחות. פי כמה תגדל מהירות הפגיעה של פרוטון ששוחרר ממנוחה? נמקו.',pts:['העבודה '+mm('qV')+' גדלה פי 4, ולכן גם האנרגיה הקינטית.',mm('½mv²')+' – האנרגיה תלויה במהירות <b>בריבוע</b>.','לכן המהירות גדלה פי '+mm('√4 = 2')+'.','המרחק בין הלוחות לא משפיע על מהירות הפגיעה, רק על זמן התנועה.']}
+]},
+{id:'circ',ic:'🔌',title:'טור ומקביל',sub:'מה שווה, מה מתחלק, ואיך לא להתבלבל',steps:[
+I('טור','אותו זרם, המתח מתחלק',`${figCirc('ser',{I:['I'],U:['V₁','V₂']})}<p>מסלול אחד, אז אותו זרם עובר בכל הנגדים.</p>${eq('R = R<sub>1</sub> + R<sub>2</sub>')}${eq('V = V<sub>1</sub> + V<sub>2</sub>')}<p>הנגד <b>הגדול</b> מקבל יותר מתח, לפי יחס ההתנגדויות.</p>`),
+I('מקביל','אותו מתח, הזרם מתחלק',`${figCirc('par',{I:['I','I₁','I₂']})}<p>כל נגד מחובר ישירות לשני צידי המקור, אז על כולם אותו מתח.</p>${eq(fr('1','R')+' = '+fr('1','R<sub>1</sub>')+' + '+fr('1','R<sub>2</sub>')+' &nbsp;&nbsp; R = '+fr('R<sub>1</sub>R<sub>2</sub>','R<sub>1</sub>+R<sub>2</sub>'))}${eq('I = I<sub>1</sub> + I<sub>2</sub>')}<p>דרך הנגד <b>הקטן</b> עובר יותר זרם.</p>${iron('ההתנגדות השקולה במקביל <b>קטנה מהקטנה</b> שבהן. בדיקה מהירה בכל תרגיל.')}${life('שקעים בבית מחוברים במקביל: כל מכשיר מקבל 230V, וכיבוי אחד לא מכבה את השאר.')}`),
+{t:'solve',k:'פתרון מלא',title:'אותם נגדים, שני חיבורים',q:'נגדים 3Ω ו־6Ω ומקור אידיאלי 18V. מצאו זרמים ומתחים בחיבור במקביל, ואז בטור.',steps:[figCirc('par',{R:['3Ω','6Ω'],V:'18V',I:['I','I₁','I₂']})+'<p>במקביל: 18V על כל אחד.</p>'+eq('I<sub>1</sub> = 18/3 = 6 A, &nbsp; I<sub>2</sub> = 18/6 = 3 A'),'<p>במקור: '+mm('6 + 3 = 9 A')+'. בדיקה: '+mm('R = 2 Ω')+', '+mm('18/2 = 9')+' ✓</p>',figCirc('ser',{R:['3Ω','6Ω'],V:'18V',I:['I']})+'<p>בטור: '+mm('R = 9 Ω')+', '+mm('I = 2 A')+' בכל מקום.</p>','<p>'+mm('V<sub>1</sub> = 2·3 = 6 V')+', '+mm('V<sub>2</sub> = 2·6 = 12 V')+'. ביחד 18 ✓</p>']},
+{t:'sim',k:'סימולציה',title:'לוח מעגלים',html:'<p>משימות:</p><ol class="tasks"><li>במקביל, הגדילו את R₂. מה קורה לזרם ב־R₁?</li><li>בטור, אותה שאלה.</li></ol>',sim:'circ'},
+g(['cS',2]),g(['cSV',5]),g(['cP',3]),
+Q('לשני נגדים במקביל מוסיפים נגד שלישי במקביל. המקור אידיאלי. מה קורה לזרם במקור?','גדל',['קטן','לא משתנה','מתאפס'],'עוד מסלול ⟵ ההתנגדות השקולה קטנה ⟵ הזרם הכולל גדל. הזרם בנגדים הקודמים לא משתנה.'),
+{t:'sort',k:'מיון מהיר',q:'טור או מקביל?',cats:['טור','מקביל'],items:[['אותו זרם בכל הנגדים',0],['אותו מתח על כל הנגדים',1],['השקולה גדולה מכל אחד',0],['השקולה קטנה מכל אחד',1],['נגד אחד נשרף, הכול מפסיק',0],['לנגד הקטן זרם גדול יותר',1]],why:'טור: זרם משותף. מקביל: מתח משותף.'}
+]},
+{id:'mixed',ic:'🧩',title:'מעגלים משולבים',sub:'לקפל את המעגל, ואז לפתוח אותו בחזרה',steps:[
+I('השיטה','מקפלים פנימה, פותחים החוצה',`${figCirc('mix')}<ol class="clean"><li>מוצאים קבוצה שהיא <b>רק</b> טור או <b>רק</b> מקביל, ומחליפים בנגד אחד.</li><li>חוזרים עד שנשאר נגד יחיד.</li><li>מחשבים את הזרם במקור.</li><li>פותחים בחזרה: בכל שלב יודעים או את הזרם המשותף (טור) או את המתח המשותף (מקביל).</li></ol>`),
+{t:'solve',k:'פתרון מלא',title:'נגד בטור לשניים במקביל',q:'מצאו את הזרם בכל נגד.'+figCirc('mix',{R:['2Ω','6Ω','3Ω'],V:'12V',I:['I','I₂','I₃']}),steps:['<p><b>קיפול:</b> 6 ו־3 במקביל: '+mm('6·3/9 = 2 Ω')+'.</p>','<p>בטור ל־2Ω: '+mm('R = 4 Ω')+'. לכן '+mm('I = 12/4 = 3 A')+'.</p>','<p><b>פתיחה:</b> על הנגד הראשון '+mm('3·2 = 6 V')+'. נשאר לזוג המקבילי: '+mm('12 − 6 = 6 V')+'.</p>','<p>'+mm('I<sub>2</sub> = 6/6 = 1 A')+', '+mm('I<sub>3</sub> = 6/3 = 2 A')+'. <b class="kg">ביחד 3 ✓</b></p>']},
+{t:'solve',k:'פתרון מלא',title:'מה קורה כשפותחים מפסק?',q:'באותו מעגל מנתקים את הנגד 3Ω. מה קורה לזרם במקור ולמתח על הנגד 6Ω?',steps:['<p>עכשיו נשארו 2Ω ו־6Ω <b>בטור</b>: '+mm('R = 8 Ω')+'.</p>','<p>'+mm('I = 12/8 = 1.5 A')+'. הזרם במקור <b>קטן</b> (מ־3).</p>','<p>על ה־6Ω: '+mm('1.5·6 = 9 V')+'. המתח עליו <b>גדל</b> (מ־6).</p>','<p><b class="kg">העיקרון:</b> ניתוק ענף מקבילי מגדיל את ההתנגדות הכוללת. הזרם הראשי קטן, המתח על R₁ קטן, ולכן נשאר יותר לענף שנותר.</p>']},
+g(['mI',4]),g(['mB',6]),
+I('מדידה','מד זרם ומד מתח',`<ul class="clean"><li><b>מד זרם</b> (אמפרמטר) מחובר <b>בטור</b>. אידיאלי: התנגדות אפס.</li><li><b>מד מתח</b> (וולטמטר) מחובר <b>במקביל</b>. אידיאלי: התנגדות אינסופית, לא עובר בו זרם.</li></ul>${trap('תיל חסר התנגדות במקביל לנגד <b>מקצר</b> אותו: כל הזרם עובר בתיל, והמתח על הנגד אפס. מתעלמים מהנגד בחישוב.')}`),
+Q('במעגל שבציור מחברים תיל חסר התנגדות במקביל ל־R₂. איזה נגד קובע עכשיו לבדו את הזרם במקור?','R₁',['R₂','R₃','R₂ ו־R₃ יחד'],'התיל מקצר גם את R₂ וגם את R₃, כי שניהם באותו זוג נקודות. נשאר רק R₁.',figCirc('mix')),
+Q('איך מתחלק הזרם במעגל הזה?','הענף העליון מקבל 1A, התחתון 2A',['שני הענפים מקבלים 1.5A','הענף העליון מקבל 2A, התחתון 1A','שני הענפים מקבלים 3A'],'למעלה 4+8 = 12Ω: 12/12 = 1A. למטה 6Ω: 12/6 = 2A.',figCirc('mix2',{R:['4Ω','8Ω','6Ω'],V:'12V',I:['I','I₁','I₂']}))
+]},
+{id:'exam',ic:'🎯',title:'איך חושבים במבחן',sub:'טעויות נפוצות ובעיות שמחברות הכול',steps:[
+I('רשימת הטעויות','איפה מאבדים נקודות',`<table class="t"><tr><th>הטעות</th><th>הנכון</th></tr><tr><td>400mA מוצב כ־400</td><td>0.4 אמפר</td></tr><tr><td>רדיוס בס״מ בנוסחה</td><td>להמיר למטר</td></tr><tr><td>אחרי חיבור כדורים המטענים שווים</td><td>הפוטנציאלים שווים</td></tr><tr><td>מטען חיובי עבר בתיל</td><td>אלקטרונים עברו, הפוך</td></tr><tr><td>V = 0 ולכן E = 0</td><td>E נקבע מהשיפוע</td></tr><tr><td>שוכחים את המינוס ב־E</td><td>השדה במורד הפוטנציאל</td></tr><tr><td>שוכחים שורש במהירות</td><td>${mm('v = √(2E<sub>k</sub>/m)')}</td></tr><tr><td>מקביל: שוכחים להפוך את 1/R</td><td>השקולה קטנה מהקטנה</td></tr></table>`),
+{t:'solve',k:'בעיה משולבת 1',title:'תיל שנחתך',q:'תיל שהתנגדותו 16Ω נחתך לשני חצאים, ומחברים את החצאים <b>במקביל</b> זה לזה. מה הזרם כשמחברים אותם ל־12V?',steps:['<p>כל חצי: אורך חצי ⟵ '+mm('8 Ω')+'.</p>','<p>שני נגדים שווים במקביל: חצי מאחד ⟵ '+mm('4 Ω')+'. (רבע מהמקור!)</p>','<p><b class="kg">I = 12/4 = 3 A.</b></p>']},
+{t:'solve',k:'בעיה משולבת 2',title:'כדורים, אלקטרונים וזרם',q:'כדור 1 ('+mm('3 cm')+', '+mm('−8 nC')+') מחובר בתיל לכדור 2 ('+mm('5 cm')+', '+mm('+24 nC')+'). המעבר נמשך '+mm('2 μs')+'. מה המטענים הסופיים, ומה הזרם הממוצע בתיל?',steps:['<p>סך הכול: '+mm('−8 + 24 = +16 nC')+'.</p>','<p>יחס 3:5, כלומר 8 חלקים של 2nC: '+mm('Q<sub>1</sub>\' = +6 nC')+', '+mm('Q<sub>2</sub>\' = +10 nC')+'.</p>','<p>כדור 1 עלה מ־−8 ל־+6: עברו '+mm('14 nC')+'. הוא <b>איבד</b> אלקטרונים, אז הם עברו מ־1 ל־2.</p>',eq('I = '+fr('14·10<sup>−9</sup>','2·10<sup>−6</sup>')+' = 7·10<sup>−3</sup> A'),'<p><b class="kg">7 מיליאמפר</b>, וכיוון הזרם מכדור 2 לכדור 1.</p>']},
+{t:'solve',k:'בעיה משולבת 3',title:'חלקיק עם מהירות התחלתית',q:'חלקיק ('+mm('q = +2·10<sup>−6</sup> C')+', '+mm('m = 10<sup>−6</sup> kg')+') נכנס ב־'+mm('20 m/s')+' בנקודה שבה V = 0, ונע לעבר פוטנציאל גבוה. מה הפוטנציאל בנקודת העצירה?',steps:['<p>מטען חיובי שעולה בפוטנציאל <b>מאט</b>.</p>',eq('½mv<sub>0</sub>² = ½·10<sup>−6</sup>·400')+eq('= 2·10<sup>−4</sup> J'),'<p>בעצירה כל האנרגיה הקינטית הפכה לפוטנציאלית: '+mm('qV = 2·10<sup>−4</sup>')+'.</p>',eq('V = '+fr('2·10<sup>−4</sup>','2·10<sup>−6</sup>')+' = 100 V')]},
+{t:'solve',k:'בעיה משולבת 4',title:'למצוא נגד חסר',q:'במעגל נמדד זרם 2A במקור. מצאו את R₃.'+figCirc('mix',{R:['4Ω','12Ω','R₃'],V:'20V',I:['2A']}),steps:['<p>על 4Ω: '+mm('2·4 = 8 V')+'. נשאר לזוג: '+mm('12 V')+'.</p>','<p>דרך 12Ω עובר '+mm('12/12 = 1 A')+'.</p>','<p>דרך R₃ עובר השאר: '+mm('2 − 1 = 1 A')+'.</p>','<p><b class="kg">R₃ = 12/1 = 12Ω.</b> מתקדמים לפי מתחים וזרמים, בלי משוואה מסובכת.</p>']},
+{t:'order',k:'סדר',q:'סדר העבודה בשאלת חיבור כדורים:',items:['סוכמים מטענים עם הסימנים','מחלקים לפי יחס הרדיוסים','בודקים שהפוטנציאלים שווים','מחשבים כמה מטען עבר','קובעים לאן עברו האלקטרונים'],why:'שימור ⟵ יחס ⟵ בדיקה ⟵ הפרש ⟵ כיוון.'},
+I('לילה לפני','מה לעשות בשעה האחרונה',`<ul class="clean"><li>לשחזר את <b>דף הנוסחאות</b> מדף הבית על דף ריק.</li><li>לעשות מבחן אחד מכאן, ולקרוא רק את ההסברים של הטעויות.</li><li>לפתור שוב את חדר הבריחה של המורה, הפעם עם שעון ובלי רמזים.</li><li>לוודא שיודעים להקליד ${mm('10<sup>−19</sup>')} במחשבון (מקש EXP או ×10ˣ).</li></ul>`)
+]}
+];
+
+/* ---------- generators ---------- */
+const F=(q,ans,unit,why,fig,d)=>{const a=+ans.toPrecision(6);return N(q,a,Math.max(Math.abs(a)*.012,1e-6),String(+a.toFixed(d===undefined?2:d)),why,{fig:fig||'',unit})};
+const cmr=c=>mm(c+' cm');const sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+const G={
+cur1(r){const n=pick(r,[2,3,5,6,8]),t=pick(r,[1,2,4,5]);return F(`בכל ${mm(t+' μs')} חוצים את שטח החתך של תיל ${mm(n+'·10<sup>13</sup>')} אלקטרונים. מה הזרם (באמפר)?`,1.6*n/t,'A',`${mm(`Q = ${n}·10<sup>13</sup>·1.6·10<sup>−19</sup> = ${rnd(1.6*n,2)} μC`)}. מחלקים ב־${mm(t+' μs')}: ${mm(rnd(1.6*n/t,3)+' A')}.`,'',3)},
+cur2(r){const i=pick(r,[.16,.32,.8,1.6]),t=pick(r,[2,5,10]);const n=i*t/.16;return F(`זרם של ${mm(i+' A')} זורם בתיל במשך ${mm(t+' s')}. כמה אלקטרונים עברו? התשובה ביחידות של ${mm('10<sup>18</sup>')}.`,n,mm('·10<sup>18</sup>'),`${mm(`Q = I·t = ${rnd(i*t,2)} C`)}. מחלקים ב־${mm('1.6·10<sup>−19</sup>')}: ${mm(rnd(n,2)+'·10<sup>18</sup>')}.`)},
+ohm1(r){const R=pick(r,[15,20,40,50,80,120]),i=pick(r,[50,150,200,250,300]);return F(`דרך נגד של ${mm(R+' Ω')} זורם זרם של ${mm(i+' mA')}. מה המתח עליו?`,R*i/1000,'V',`${mm(`${i} mA = ${i/1000} A`)}. ${mm(`V = I·R = ${i/1000}·${R} = ${R*i/1000} V`)}.`)},
+ohm2(r){const R=pick(r,[20,40,50,60,80]),v=pick(r,[2,3,6,9,12]);return F(`על נגד של ${mm(R+' Ω')} נמדד מתח ${mm(v+' V')}. מה הזרם ב<b>מיליאמפר</b>?`,v/R*1000,'mA',`${mm(`I = ${v}/${R} = ${+(v/R).toFixed(4)} A = ${rnd(v/R*1000,1)} mA`)}.`,'',1)},
+res1(r){const a=pick(r,[2,3,4,5]),b=pick(r,[2,3,4]),dn=r()<.5;return F(`תיל ב׳ עשוי מאותו חומר כמו תיל א׳, ארוך ממנו פי ${a}, ושטח החתך שלו ${dn?'קטן':'גדול'} פי ${b}. לתיל א׳ התנגדות ${mm('12 Ω')}. מה ההתנגדות של תיל ב׳?`,12*a*(dn?b:1/b),'Ω',`האורך מכפיל פי ${a}. השטח ${dn?'קטן פי '+b+', ולכן מכפיל':'גדול פי '+b+', ולכן מחלק'} פי ${b}. ${mm(`12·${a}${dn?'·':'/'}${b} = ${rnd(12*a*(dn?b:1/b),2)} Ω`)}.`)},
+res2(r){const n=pick(r,[2,3,4]),R=pick(r,[2,3,5,6]);return F(`תיל שהתנגדותו ${mm(R+' Ω')} <b>נמתח</b> עד שאורכו גדל פי ${n} (הנפח נשמר). מה התנגדותו עכשיו?`,R*n*n,'Ω',`האורך גדל פי ${n} וגם השטח קטן פי ${n}. ההתנגדות גדלה פי ${n*n}: ${mm(R*n*n+' Ω')}.`)},
+res3(r){const l=pick(r,[5,10,20,50]),a=pick(r,[.5,1,2]);return F(`תיל נחושת (${mm('ρ = 1.7·10<sup>−8</sup> Ω·m')}) באורך ${mm(l+' m')} ושטח חתך ${mm(a+' mm²')}. מה התנגדותו?`,.017*l/a,'Ω',`${mm(`${a} mm² = ${a}·10<sup>−6</sup> m²`)}. ${mm(`R = 1.7·10<sup>−8</sup>·${l}/(${a}·10<sup>−6</sup>) = ${+(.017*l/a).toFixed(3)} Ω`)}.`,'',3)},
+sphV(r){const q=pick(r,[2,4,5,-3,-6,8]),R=pick(r,[3,5,6,9,10]);return F(`כדור מוליך ברדיוס ${cmr(R)} טעון ב־${mm(sg(q)+' nC')}. מה הפוטנציאל שלו (בוולט, כולל סימן)?`,900*q/R,'V',`${mm(`V = kQ/R = 9·(${sg(q)})/${R/100} = ${rnd(900*q/R,1)} V`)}. ${q<0?'מטען שלילי ⟵ פוטנציאל שלילי.':''}`,'',1)},
+sphQ(r){const R=pick(r,[3,6,9,12]),q=pick(r,[2,3,5]);const v=900*q/R;return F(`כדור מוליך ברדיוס ${cmr(R)} נמצא בפוטנציאל ${mm(rnd(v,1)+' V')}. מה מטענו ב<b>ננו־קולון</b>?`,q,'nC',`${mm(`Q = V·R/k = ${rnd(v,1)}·${R/100}/(9·10<sup>9</sup>) = ${q}·10<sup>−9</sup> C`)}.`)},
+tr1(r){const [a,b,u]=pick(r,[[2,8,2],[3,6,3],[4,6,2],[3,9,3],[2,3,1]]),k=pick(r,[1,2,3]),q2=pick(r,[0,0,-2]),tot=k*(a+b)/u,ans=k*b/u;
+  return F(`כדור 1 (${cmr(a)}) טעון ב־${mm(sg(tot-q2)+' nC')}. כדור 2 (${cmr(b)}) ${q2?'טעון ב־'+mm(sg(q2)+' nC'):'ניטרלי'}. מחברים אותם בתיל דק וארוך. מה המטען הסופי של <b>כדור 2</b> (ב־nC)?`,ans,'nC',`סך הכול ${mm(sg(tot)+' nC')}, ומתחלק לפי יחס הרדיוסים ${a}:${b}. ${mm(`Q₂' = ${tot}·${b}/${a+b} = ${rnd(ans,2)} nC`)}.`,figSph({r1:12+a*3.2,r2:12+b*3.2,l1:a+' cm',l2:b+' cm',q1:sg(tot-q2),q2:q2?sg(q2):'0'}))},
+tr2(r){const a=pick(r,[8,10,12]),d=pick(r,[1.6,3.2,4.8,6.4]);return F(`מטענו של כדור מוליך ירד מ־${mm('+'+a+' nC')} ל־${mm('+'+rnd(a-d,1)+' nC')} אחרי שחובר לכדור אחר. כמה אלקטרונים עברו בתיל? ביחידות של ${mm('10<sup>10</sup>')}.`,d/1.6,mm('·10<sup>10</sup>'),`השינוי: ${mm(d+' nC')}. ${mm(`N = ${d}·10<sup>−9</sup>/1.6·10<sup>−19</sup> = ${rnd(d/1.6,1)}·10<sup>10</sup>`)}. הם נכנסו לכדור הזה.`)},
+tr3(r){const [a,b]=pick(r,[[2,4],[3,7],[4,8],[5,10]]),q=pick(r,[3,6,9,12]);return F(`כדורים ברדיוסים ${cmr(a)} ו־${cmr(b)} טעונים יחד ב־${mm('+'+q+' nC')} ומחוברים בתיל. מה הפוטנציאל המשותף שלהם?`,900*q/(a+b),'V',`בשוויון פוטנציאלים ${mm(`V = kQ/(R₁+R₂) = 9·${q}/${(a+b)/100} = ${rnd(900*q/(a+b),1)} V`)}. (המטען מתחלק לפי הרדיוסים.)`,'',1)},
+fE(r){const p=pick(r,[[[0,90],[.3,30],[.5,30]],[[0,10],[.2,10],[.4,70]],[[0,50],[.25,0],[.5,60]],[[0,-20],[.2,40],[.5,40]],[[0,80],[.4,20],[.6,60]]]),i=pick(r,[0,1]),e=fieldOf(p)[i];return F(`מה השדה בקטע שבין ${mm('x = '+p[i][0])} ל־${mm('x = '+p[i+1][0])}? כולל <b>סימן</b>: חיובי = ימינה.`,e||0,'V/m',`${mm(`E = −(${p[i+1][1]} − ${p[i][1]<0?'('+p[i][1]+')':p[i][1]})/(${p[i+1][0]} − ${p[i][0]}) = ${rnd(e||0,1)} V/m`)}. ${e>0?'V יורד, השדה ימינה.':e<0?'V עולה, השדה שמאלה.':'V קבוע, אין שדה.'}`,figG(p),1)},
+fV(r){const a=pick(r,[100,120,200]),d=.4,E=pick(r,[100,150,200]),x=pick(r,[.1,.2,.3]);return F(`בין שני לוחות שדה אחיד ימינה, ${mm('E = '+E+' V/m')}. הלוח השמאלי (${mm('x = 0')}) בפוטנציאל ${mm(a+' V')}. מה הפוטנציאל בנקודה P שבה ${mm('x = '+x+' m')}?`,a-E*x,'V',`הולכים עם השדה, אז הפוטנציאל יורד: ${mm(`${a} − ${E}·${x} = ${rnd(a-E*x,1)} V`)}.`,figPl({a:a+'V',b:'?',pts:[[x/d,'P']]}))},
+fd(r){const v=pick(r,[12,24,60,120]),d=pick(r,[2,3,4,5]);return F(`בין שני לוחות מקבילים מתח ${mm(v+' V')} והמרחק ביניהם ${cmr(d)}. מה גודל השדה?`,v*100/d,'V/m',`${mm(`E = V/d = ${v}/${d/100} = ${rnd(v*100/d,1)} V/m`)}.`,'',1)},
+eW(r){const q=pick(r,[2,3,-2,-4,5]),a=pick(r,[100,80,30]),b=pick(r,[20,50,10]);return F(`מטען ${mm(`q = ${sg(q)} μC`)} עובר מנקודה בפוטנציאל ${mm(a+' V')} לנקודה בפוטנציאל ${mm(b+' V')}. מה עבודת השדה, ב<b>מיקרו־ג׳אול</b> וכולל סימן?`,q*(a-b),'μJ',`${mm(`W = q(V₁ − V₂) = ${sg(q)}·(${a} − ${b}) = ${q*(a-b)} μJ`)}.`)},
+eP(r){const u=pick(r,[50,100,200,300,500,800]);const v=Math.sqrt(2*1.6e-19*u/1.67e-27)/1e5;return F(`פרוטון (${mm('m = 1.67·10<sup>−27</sup> kg')}) מואץ ממנוחה דרך ${mm(u+' V')}. מה מהירותו? ביחידות של ${mm('10<sup>5</sup> m/s')}.`,v,mm('·10<sup>5</sup>'),`${mm(`E<sub>k</sub> = ${+(1.6*u).toFixed(1)}·10<sup>−19</sup> J`)}. ${mm(`v = √(2E<sub>k</sub>/m) = ${v.toFixed(2)}·10<sup>5</sup> m/s`)}.`)},
+eE(r){const u=pick(r,[20,50,100,250]);const e=1.6*u/10;return F(`אלקטרון מואץ ממנוחה דרך הפרש פוטנציאלים של ${mm(u+' V')}. מה האנרגיה הקינטית שלו, ביחידות של ${mm('10<sup>−18</sup> J')}?`,e,mm('·10<sup>−18</sup>'),`${mm(`E<sub>k</sub> = e·V = 1.6·10<sup>−19</sup>·${u} = ${rnd(e,1)}·10<sup>−18</sup> J`)}.`)},
+cS(r){const [v,a,b]=pick(r,[[12,2,4],[24,3,5],[9,1,2],[20,4,6],[15,3,7]]);return F(`מה הזרם במעגל?`,v/(a+b),'A',`בטור ${mm(`R = ${a} + ${b} = ${a+b} Ω`)}, ולכן ${mm(`I = ${v}/${a+b} = ${rnd(v/(a+b),2)} A`)}.`,figCirc('ser',{R:[a+'Ω',b+'Ω'],V:v+'V'}))},
+cSV(r){const [v,a,b]=pick(r,[[12,2,4],[24,3,5],[9,1,2],[20,4,6],[30,5,10]]);return F(`מה המתח על הנגד ${mm(b+' Ω')}?`,v*b/(a+b),'V',`המתח מתחלק ביחס ההתנגדויות: ${mm(`${v}·${b}/${a+b} = ${rnd(v*b/(a+b),2)} V`)}.`,figCirc('ser',{R:[a+'Ω',b+'Ω'],V:v+'V'}))},
+cP(r){const [v,a,b]=pick(r,[[12,3,6],[24,6,12],[12,2,4],[30,5,10],[18,6,9]]);return F(`מה הזרם הכולל דרך המקור?`,v/a+v/b,'A',`על כל נגד ${mm(v+' V')}: ${mm(`${v}/${a} + ${v}/${b} = ${rnd(v/a,2)} + ${rnd(v/b,2)} = ${rnd(v/a+v/b,2)} A`)}.`,figCirc('par',{R:[a+'Ω',b+'Ω'],V:v+'V'}))},
+cR(r){const [a,b]=pick(r,[[3,6],[4,12],[10,15],[6,12],[20,30],[8,8]]);return F(`מה ההתנגדות השקולה של ${mm(a+' Ω')} ו־${mm(b+' Ω')} המחוברים <b>במקביל</b>?`,a*b/(a+b),'Ω',`${mm(`${a}·${b}/(${a}+${b}) = ${rnd(a*b/(a+b),2)} Ω`)}. קטנה מהקטנה שבהן ✓`)},
+mI(r){const [v,a,b,c]=pick(r,[[12,4,3,6],[24,2,12,4],[20,8,3,6],[18,3,10,15],[30,6,8,8]]),p=b*c/(b+c);return F(`מה הזרם דרך המקור?`,v/(a+p),'A',`המקבילים: ${mm(rnd(p,2)+' Ω')}. יחד עם ${mm(a+' Ω')} בטור: ${mm(rnd(a+p,2)+' Ω')}. ${mm(`I = ${v}/${rnd(a+p,2)} = ${rnd(v/(a+p),2)} A`)}.`,figCirc('mix',{R:[a+'Ω',b+'Ω',c+'Ω'],V:v+'V'}))},
+mB(r){const [v,a,b,c]=pick(r,[[12,2,3,6],[24,5,12,4],[36,4,24,12],[27,3,10,15],[20,6,8,8]]),p=b*c/(b+c),i=v/(a+p),u=i*p;return F(`מה הזרם דרך הנגד ${b===c?'העליון ':''}${mm(b+' Ω')}?`,u/b,'A',`זרם ראשי ${mm(rnd(i,2)+' A')}. על הזוג המקבילי ${mm(`${v} − ${rnd(i,2)}·${a} = ${rnd(u,2)} V`)}. לכן ${mm(`${rnd(u,2)}/${b} = ${rnd(u/b,2)} A`)}.`,figCirc('mix',{R:[a+'Ω',b+'Ω',c+'Ω'],V:v+'V'}))}
+};
+CH.forEach(c=>{c.steps=c.steps.map(s=>s.t==='gen'?Object.assign(G[s.gen](rng(s.seed)),{topic:'תרגול'}):s)});
+/* ---------- question bank ---------- */
+const BANK={
+'זרם ומטען':[
+Q('בכל מיקרו־שנייה עוברים 5·10¹² אלקטרונים. מה הזרם?','0.8 A',['0.8 mA','8 A','3.1 A'],'Q = 5·10¹²·1.6·10⁻¹⁹ = 0.8 μC, חלקי 1 μs.'),
+Q('בתיל מתכת הזרם מוגדר ימינה. לאן נעים האלקטרונים?','שמאלה',['ימינה','לשני הכיוונים במידה שווה','הם לא נעים, רק הפרוטונים'],'כיוון הזרם הוא כיוון התנועה של מטען חיובי. האלקטרונים שליליים.'),
+Q('מה מייצג השטח שמתחת לגרף I(t)?','את המטען שעבר',['את המתח במעגל','את ההתנגדות','את קצב השינוי של הזרם'],'Q = I·t, ובזרם משתנה זה השטח.'),
+Q('הזרם בתיל קבוע, 0.5A. כמה מטען עובר בדקה?','30 C',['0.5 C','120 C','8.3 mC'],'Q = 0.5·60 = 30 C. דקה היא 60 שניות.'),
+Q('סוללה מסומנת 2000mAh. איזה גודל זה?','מטען',['זרם','מתח','הספק'],'זרם כפול זמן = מטען. 2A במשך 3600s = 7200 C.'),
+Q('שני תילים מחוברים בטור, אחד עבה ואחד דק. מה נכון לגבי הזרם?','זהה בשניהם',['גדול יותר בעבה','גדול יותר בדק','אפס בדק'],'מטען לא נעלם ולא מצטבר. מה שנכנס יוצא.')],
+'חוק אוהם והתנגדות':[
+Q('תיל מאותו חומר, ארוך פי 2 ועם שטח חתך גדול פי 2. מה התנגדותו לעומת R?','R',['2R','4R','R/4'],'האורך מכפיל פי 2, השטח מחלק פי 2.'),
+Q('קוטר התיל גדל פי 2, האורך והחומר זהים. ההתנגדות:','קטנה פי 4',['קטנה פי 2','גדלה פי 2','לא משתנה'],'שטח החתך תלוי בריבוע הקוטר.'),
+Q('מותחים תיל עד שאורכו גדל פי 3. ההתנגדות גדלה פי:','9',['3','6','1.5'],'גם האורך גדל פי 3 וגם השטח קטן פי 3.'),
+Q('לפי הגרף I(V), למי התנגדות גדולה יותר?','B',['A','שווה בשניהם','אי אפשר לדעת'],'השיפוע הוא 1/R. שיפוע קטן ⟵ התנגדות גדולה.',figIV()),
+Q('מכפילים פי 2 את המתח על נגד אוהמי. מה קורה להתנגדות?','לא משתנה',['גדלה פי 2','קטנה פי 2','גדלה פי 4'],'הזרם גדל פי 2. R היא תכונה של הנגד.'),
+Q('חותכים תיל לחצי. מה קורה להתנגדות הסגולית ρ?','לא משתנה',['קטנה פי 2','גדלה פי 2','קטנה פי 4'],'ρ היא תכונה של החומר, לא של הגודל.'),
+Q('איזה תיל מאותו חומר הכי טוב לכבל של תנור?','קצר ועבה',['ארוך ועבה','קצר ודק','ארוך ודק'],'R קטנה: L קטן ו־A גדול.')],
+'פוטנציאל של מוליך':[
+Q('מה הפוטנציאל בתוך כדור מוליך טעון?','שווה לזה שעל פני הכדור',['אפס','גדל ככל שמתקרבים למרכז','קטן ככל שמתקרבים למרכז'],'השדה בפנים אפס, ולכן V לא משתנה.',figVr()),
+Q('מכפילים פי 2 גם את מטען הכדור וגם את רדיוסו. הפוטנציאל שלו:','לא משתנה',['גדל פי 2','גדל פי 4','קטן פי 2'],'V = kQ/R. המונה והמכנה גדלו באותו יחס.'),
+Q('למה השדה בתוך מוליך בשיווי משקל הוא אפס?','אחרת האלקטרונים החופשיים היו ממשיכים לזוז',['כי אין אלקטרונים בתוך מוליך','כי הפוטנציאל בתוך המוליך הוא אפס','כי המטען מפוזר בכל נפח המוליך'],'שדה היה מפעיל עליהם כוח. שיווי משקל פירושו שאין תנועה.'),
+Q('כדור מוליך טעון שלילית. מה סימן הפוטנציאל שלו (ביחס לאינסוף)?','שלילי',['חיובי','אפס','תלוי ברדיוס'],'V = kQ/R, והסימן הוא של Q.'),
+Q('כדור ברדיוס 9 ס״מ טעון ב־+3nC. מה הפוטנציאל?','300 V',['3 V','30 V','2430 V'],'9·3/0.09 = 300.'),
+Q('איפה נמצא המטען העודף של כדור מוליך?','על פני השטח שלו',['במרכז הכדור','מפוזר אחיד בנפח','בנקודה התחתונה'],'המטענים דוחים זה את זה ומתרחקים ככל האפשר.')],
+'מעבר מטען בין מוליכים':[
+Q('שני כדורים מוליכים חוברו בתיל. מה בהכרח שווה אחרי שהמעבר נגמר?','הפוטנציאלים שלהם',['המטענים שלהם','השדות על פניהם','צפיפויות המטען שלהם'],'הם מוליך אחד, ולמוליך פוטנציאל אחד.'),
+Q('מטען כדור 1 ירד מ־+9nC ל־+3nC. כדור 2 היה ניטרלי. מה מטענו עכשיו?','+6 nC',['−6 nC','+3 nC','+12 nC'],'שימור מטען: 9 = 3 + 6.'),
+Q('מטען כדור 1 ירד מ־+9nC ל־+3nC. לאן עברו האלקטרונים?','מכדור 2 לכדור 1',['מכדור 1 לכדור 2','לא עברו אלקטרונים, רק פרוטונים','לשני הכיוונים במידה שווה'],'כדור 1 נעשה פחות חיובי, אז הוא קיבל אלקטרונים.'),
+Q('כדור 1: +4nC, רדיוס 2 ס״מ. כדור 2: +8nC, רדיוס 4 ס״מ. מחברים. מה קורה?','לא עובר מטען',['אלקטרונים עוברים אל כדור 1','אלקטרונים עוברים אל כדור 2','המטענים משתווים ל־+6nC'],'Q/R שווה בשניהם, כלומר הפוטנציאלים שווים מראש.'),
+Q('לשני כדורים אותו מטען חיובי, וכדור א׳ גדול יותר. מחברים בתיל. האלקטרונים עוברים:','מא׳ לב׳',['מב׳ לא׳','אין מעבר, כי המטענים שווים','לשני הכיוונים'],'לקטן פוטנציאל גבוה יותר, ואלקטרונים נעים לפוטנציאל הגבוה.'),
+Q('+10nC מתחלקים בין כדורים מחוברים ברדיוסים 1 ס״מ ו־4 ס״מ. המטענים:','2nC ו־8nC',['5nC ו־5nC','8nC ו־2nC','2.5nC ו־7.5nC'],'יחס 1:4, חמישה חלקים של 2nC. הגדול מקבל יותר.'),
+Q('שני כדורים זהים, +10nC ו־−4nC, נוגעים ונפרדים. מה המטען של כל אחד?','+3 nC',['+7 nC','+6 nC','−3 nC'],'(10 − 4)/2 = 3.'),
+Q('מאריקים כדור מוליך מבודד שטעון ב־−5nC. מה קורה?','אלקטרונים עוברים ממנו לאדמה',['אלקטרונים עוברים אליו מהאדמה','פרוטונים עוברים אליו מהאדמה','שום דבר, כי האדמה ניטרלית'],'הוא בפוטנציאל שלילי, והאדמה באפס. אלקטרונים נעים לפוטנציאל הגבוה.'),
+Q('שני כדורים מחוברים בתיל, R₂ = 3R₁. מה היחס Q₂/Q₁?','3',['1/3','9','1'],'Q₁/R₁ = Q₂/R₂.'),
+Q('למה דורשים שהתיל המחבר יהיה ארוך ודק?','כדי שהכדורים לא ישפיעו זה על זה ושמטען התיל יהיה זניח',['כדי שההתנגדות תהיה אפס והמעבר יהיה מיידי','כדי שהפוטנציאלים לא ישתוו לעולם','כדי שרק פרוטונים יוכלו לעבור בו'],'אז מותר להשתמש ב־V = kQ/R לכל כדור בנפרד.',figSph({}))],
+'שדה אחיד וגרף V(x)':[
+Q('מה גודל השדה בין x = 0 ל־x = 0.2?','350 V/m',['70 V/m','450 V/m','14 V/m'],'(90 − 20)/0.2 = 350.',figG([[0,90],[.2,20],[.5,20]])),
+Q('מה כיוון השדה בין x = 0.2 ל־x = 0.4?','שמאלה',['ימינה','אין שדה','מאונך לציר x'],'הפוטנציאל עולה, והשדה מצביע במורד.',figG([[0,30],[.2,30],[.4,90]])),
+Q('באיזה קטע השדה אפס?','בין 0.2 ל־0.5',['בין 0 ל־0.2','רק בנקודה x = 0.2','באף קטע, כי V שונה מאפס'],'שיפוע אפס ⟵ שדה אפס.',figG([[0,80],[.2,40],[.5,40]])),
+Q('בנקודה מסוימת V = 0. מה בטוח לגבי השדה שם?','אי אפשר לדעת בלי השיפוע',['הוא אפס','הוא מקסימלי','הוא שלילי'],'השדה תלוי בקצב השינוי של V, לא בערכו.'),
+Q('מקרבים שני לוחות לחצי מרחק, והמתח ביניהם קבוע. השדה:','גדל פי 2',['קטן פי 2','לא משתנה','גדל פי 4'],'E = V/d.'),
+Q('השדה בין הלוחות ימינה. באיזו נקודה הפוטנציאל גבוה יותר?','ב־A',['ב־B','שווה בשתיהן','תלוי בסימן המטען שנציב'],'הולכים עם השדה ⟵ הפוטנציאל יורד.',figPl({a:'',b:'',pts:[[.2,'A'],[.8,'B']]})),
+Q('A ו־B על קו מקביל ללוחות. מה הפרש הפוטנציאלים ביניהן?','אפס',['E·AB','חיובי','תלוי במרחק מהלוחות'],'תנועה במאונך לשדה לא משנה פוטנציאל.',figPl({a:'+',b:'−',pts:[[.5,'A',48],[.5,'B',112]]})),
+Q('היחידה V/m שקולה ל־','N/C',['J/C','C/m','N·m'],'שתיהן יחידות של שדה חשמלי.'),
+Q('בקטע הראשון הגרף V(x) תלול פי 2 מאשר בקטע השני. מה היחס בין גודלי השדות?','2',['1/2','4','1'],'גודל השדה שווה לגודל השיפוע.'),
+Q('השדה בקטע הוא +200 V/m לאורך 0.3m. איך משתנה הפוטנציאל בקטע?','יורד ב־60V',['עולה ב־60V','יורד ב־667V','עולה ב־200V'],'ΔV = −E·Δx = −60.')],
+'עבודה ואנרגיה':[
+Q('אלקטרון משוחרר ממנוחה בשדה אחיד. לאן ינוע?','אל הפוטנציאל הגבוה, נגד השדה',['אל הפוטנציאל הנמוך, עם השדה','אל הפוטנציאל הגבוה, עם השדה','הוא יישאר במקום'],'המטען שלילי, ולכן הכוח הפוך לשדה.',figPl({q:-1})),
+Q('פי כמה תגדל מהירות הפגיעה אם המתח המאיץ גדל פי 9?','3',['9','81','4.5'],'v תלויה בשורש המתח.'),
+Q('פרוטון וחלקיק אלפא (מטען 2e, מסה פי 4) מואצים באותו מתח ממנוחה. היחס בין האנרגיה של האלפא לזו של הפרוטון:','2',['4','1','1/2'],'E = qV, והמטען כפול. המסה לא משפיעה על האנרגיה.'),
+Q('מטען +3μC עובר מ־20V ל־80V. מה עבודת השדה?','−180 μJ',['+180 μJ','+60 μJ','−20 μJ'],'3·(20 − 80) = −180. השדה מתנגד לתנועה.'),
+Q('מרחיקים את הלוחות, המתח קבוע. מה קורה למהירות הפגיעה של פרוטון שיצא ממנוחה?','לא משתנה',['קטנה','גדלה','מתאפסת'],'העבודה qV לא תלויה במרחק. רק זמן התנועה גדל.'),
+Q('חלקיק (+2·10⁻¹⁹C) עובר ממנוחה הפרש של 50V. האנרגיה הקינטית:','10⁻¹⁷ J',['4·10⁻²¹ J','50 J','2.5·10²⁰ J'],'2·10⁻¹⁹·50 = 10⁻¹⁷.'),
+Q('חישבת מהירות של אלקטרון וקיבלת 6·10⁹ m/s. מה המסקנה?','יש טעות, כי זה מעל מהירות האור',['התוצאה סבירה לאלקטרון קל','צריך רק להוסיף סימן מינוס','האלקטרון נע נגד השדה'],'מהירות האור היא 3·10⁸. סביר ששכחת שורש או חזקה.')],
+'טור ומקביל':[
+Q('נגדים 4Ω ו־12Ω בטור. על מי המתח הגדול יותר?','על ה־12Ω, פי 3',['על ה־4Ω, פי 3','שווה על שניהם','על ה־12Ω, פי 9'],'זרם זהה, ולכן V ביחס ל־R.'),
+Q('נגדים 4Ω ו־12Ω במקביל. דרך מי הזרם הגדול יותר?','דרך ה־4Ω, פי 3',['דרך ה־12Ω, פי 3','שווה בשניהם','דרך ה־4Ω, פי 9'],'מתח זהה, ולכן I ביחס הפוך ל־R.'),
+Q('שני נגדים זהים R במקביל. ההתנגדות השקולה:','R/2',['2R','R','R/4'],'שני מסלולים זהים.'),
+Q('נגדים של 5Ω, 10Ω ו־20Ω במקביל. איזה ערך אפשרי לשקולה?','2.86Ω',['5.5Ω','11.7Ω','35Ω'],'חייבת להיות קטנה מהקטנה, 5Ω.'),
+Q('נורה אחת מתוך שתיים במקביל נשרפת. המקור אידיאלי. מה קורה לשנייה?','לא משתנה',['נכבית','מאירה חזק יותר','מאירה חלש יותר'],'המתח עליה נשאר מתח המקור.'),
+Q('בטור: מגדילים את R₂. מה קורה למתח על R₁?','קטן',['גדל','לא משתנה','מתאפס'],'הזרם קטן, ולכן I·R₁ קטן.',figCirc('ser')),
+Q('איזה חיבור של שני נגדים נותן את הזרם הגדול ביותר מאותו מקור?','מקביל',['טור','שניהם אותו זרם','תלוי מי הנגד הגדול'],'ההתנגדות השקולה הקטנה ביותר.')],
+'מעגלים משולבים':[
+Q('R₁=R₂=R₃=6Ω. מה ההתנגדות השקולה?','9Ω',['18Ω','2Ω','4Ω'],'שניים במקביל: 3Ω. ועוד 6 בטור.',figCirc('mix')),
+Q('כל הנגדים זהים. איזה נגד מקבל את המתח הגדול ביותר?','R₁',['R₂','R₃','שווה על כולם'],'דרכו עובר כל הזרם. דרך השניים האחרים רק חצי.',figCirc('mix')),
+Q('מנתקים את R₃. מה קורה לזרם במקור?','קטן',['גדל','לא משתנה','מתאפס'],'נשאר פחות מסלולים, ההתנגדות גדלה.',figCirc('mix')),
+Q('איפה מחברים מד מתח שמודד את המתח על R₂?','במקביל ל־R₂',['בטור ל־R₂','בטור למקור','במקום R₂'],'מד מתח מודד הפרש בין שני קצוות הנגד.',figCirc('mix')),
+Q('R₁=2Ω, R₂=4Ω, R₃=3Ω. מה ההתנגדות השקולה?','2Ω',['9Ω','4.5Ω','1Ω'],'למעלה 2+4 = 6. ואז 6 במקביל ל־3: 2Ω.',figCirc('mix2')),
+Q('מחברים תיל חסר התנגדות במקביל לנגד. מה הזרם דרך הנגד?','אפס',['אינסופי','לא משתנה','חצי ממה שהיה'],'המתח בין קצות התיל אפס, ולכן גם על הנגד.')]
+};
+const MIX=[['זרם ומטען',1,[['cur1','cur2']]],['חוק אוהם והתנגדות',1,[['res1','ohm1','res2','ohm2','res3']]],['פוטנציאל של מוליך',1,[['sphV','sphQ']]],['מעבר מטען בין מוליכים',2,[['tr1','tr2','tr3']]],['שדה אחיד וגרף V(x)',2,[['fE','fV','fE','fd','fE']]],['עבודה ואנרגיה',1,[['eP','eW','eE'],['eW','eP','eP']]],['טור ומקביל',1,[['cP','cR'],['cSV','cS']]],['מעגלים משולבים',1,[['mI','mB']]]];
+const CHMAP={'זרם ומטען':'flow','חוק אוהם והתנגדות':'ohm','פוטנציאל של מוליך':'sphere','מעבר מטען בין מוליכים':'transfer','שדה אחיד וגרף V(x)':'field','עבודה ואנרגיה':'energy','טור ומקביל':'circ','מעגלים משולבים':'mixed'};
+const NE=5,PTS=5,NQ=20;
+const qKey=q=>q.q+(q.fig||'');
+function makeExam(n,seen){const r=rng(n<0?Math.floor(Math.random()*1e9):9100+n*577);const out=[];
+  MIX.forEach(([t,k,gs])=>{const B=BANK[t],base=shuffleR(B.map((_,i)=>i),rng(t.length*31+7));let ids=n<0?shuffleR(base,r).slice(0,k):Array.from({length:k},(_,j)=>base[(n*k+j)%B.length]);
+    ids.forEach(i=>out.push(Object.assign({},B[i],{topic:t})));gs.forEach(x=>{const nm=n<0?pick(r,x):x[n%x.length];let q,c=0;do q=G[nm](r);while(seen.has(qKey(q))&&++c<60);seen.add(qKey(q));out.push(Object.assign(q,{topic:t}))})});
+  out.forEach(q=>{q.pts=PTS;q.r=r});return out}
+/* fixed exams never repeat a calculation question from an earlier one */
+function buildExam(n){const seen=new Set();if(n<0)return makeExam(n,seen);let e;for(let m=0;m<=n;m++)e=makeExam(m,seen);return e}
+
+/* keep formulas left-to-right inside Hebrew sentences */
+const MRUN=/[=·\/+×√]|\d\s*[A-Za-zΩμ]|^[−+-]\s*\d|^\d+\s*[-–−]\s*\d/;
+function ltrFix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode()){const n=w.currentNode;if(/[\d=]/.test(n.data)&&!n.parentElement.closest('.m,.eqline,svg,sup,sub,.fr,.cnt,.kpi,style,input'))a.push(n)}
+  a.forEach(n=>{const ps=n.data.split(/([\u0590-\u05FF⟵:?;]+|[,.]\s|[,.]$)/);let hit=false;const f=document.createDocumentFragment();ps.forEach(p=>{const m=p.match(/^([\s()]*)(.*?)([\s,.]*)$/s);let [,x,b,y]=m;if(!MRUN.test(b)){f.append(p);return}
+    const o=(b.match(/\(/g)||[]).length,c=(b.match(/\)/g)||[]).length;if(c>o&&b.endsWith(')')){b=b.slice(0,-1);y=')'+y}else if(c>o&&x.endsWith('(')){x=x.slice(0,-1);b='('+b}hit=true;const s=document.createElement('span');s.className='m';s.textContent=b;f.append(x,s,y)});if(hit)n.replaceWith(f)})}
+new MutationObserver(()=>ltrFix(document.getElementById('app'))).observe(document.getElementById('app'),{childList:true,subtree:true});
+
+/* ================= ENGINE ================= */
+const IC={x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',vol:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',mute:'<svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 10 4 4M21 10l-4 4"/></svg>'};
+let AC=null;
+function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(when||0);g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}catch(e){}}
+const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
+const app=$('#app');let cur=null;
+/* background videos: one per topic, shown before the chapter starts */
+const VDIR=(location.protocol==='file:'?'https://tzachire.github.io/study-room/':'')+'video/optics/';
+const VIDS=[];
+const vtag=id=>`<video class="vid" controls playsinline preload="none" poster="${VDIR+id}.jpg" src="${VDIR+id}.mp4"></video>`;
+document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+function videos(){cur=null;$('#nav').style.display='none';app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">סרטוני רקע</span></div><div class="hero" style="padding-bottom:0"><p>פחות מדקה לכל נושא. בלי נוסחאות, רק הרעיון. אפשר גם בלי קול, יש כתוביות.</p></div>`+VIDS.map(id=>{const k=CH.findIndex(c=>c.id===id);return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">${k+1}. ${CH[k].title}</h3>${vtag(id)}<button class="btn ghost" style="margin-top:12px;width:100%" onclick="openCh(${k})">לפרק</button></div>`}).join('');window.scrollTo(0,0)}
+function gradeOf(sc){return sc>=95?["מושלם","g"]:sc>=85?["מצוין","g"]:sc>=75?["טוב מאוד","m"]:sc>=60?["טוב – עוד קצת","l"]:["צריך עוד חזרה","b"]}
+function home(){
+  cur=null;$('#nav').style.display='none';
+  const E=S.ex,done=Object.keys(E).filter(k=>k!=='r');const avg=done.length?Math.round(done.reduce((a,k)=>a+E[k].last,0)/done.length):0;
+  const tot=CH.reduce((a,c)=>a+c.steps.length,0),dn=CH.reduce((a,c)=>a+Math.min(S.prog[c.id]||0,c.steps.length),0);
+  let h=`<div class="top"><span class="brand">פיזיקה<small>חשמל · 5 יח״ל</small></span><button class="iconbtn" style="margin-inline-start:auto" title="צליל" onclick="S.sound=!S.sound;save();home()">${S.sound?IC.vol:IC.mute}</button></div>
+  <div class="hero"><div class="eyebrow">הכנה למבחן · כיתה י״ב</div><h1>פוטנציאל, מוליכים ומעגלי זרם</h1><p>בנוי סביב הנושאים של המורה. הסבר קצר, סימולציה, פתרון מלא ותרגול, ובסוף מבחנים עם הסבר לכל טעות. ממהרים? אפשר להתחיל ממבחן, והוא יראה מה כדאי לחזור עליו.</p>
+  <div class="kpis"><div class="kpi"><b>${Math.round(dn/tot*100)}%</b><span>מהפרקים</span></div><div class="kpi"><b>${done.length}/${NE}</b><span>מבחנים</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div></div></div>
+  <details class="card scope"><summary><b>מה בחומר למבחן</b></summary><p class="hint">לפי ארבע התחנות בחדר הבריחה של המורה. אם בכיתה נמסר עוד חומר, הוא לא כאן.</p><table class="t"><tr><th>התחנה</th><th>איפה כאן</th></tr><tr><td>יסודות הזרם החשמלי</td><td>פרקים 1–2</td></tr><tr><td>אלקטרוסטטיקה ומוליכים</td><td>פרקים 3–4</td></tr><tr><td>פוטנציאל בשדה אחיד</td><td>פרקים 5–6</td></tr><tr><td>חיבור טורי ומקבילי</td><td>פרקים 7–8</td></tr></table><p class="hint">לא הופיע אצל המורה ולכן לא נכלל: כא״מ והתנגדות פנימית, הספק, חוקי קירכהוף, קבלים.</p></details>
+  <div class="sec">שלב 1 · לומדים</div>`;
+  CH.forEach((c,k)=>{const p=Math.min(S.prog[c.id]||0,c.steps.length),pc=Math.round(p/c.steps.length*100),d=S.done[c.id];
+    h+=`<button class="mcard${d?' done':''}" onclick="openCh(${k})"><div class="ic">${c.ic}</div><div style="flex:1;min-width:0"><h3>${k+1}. ${c.title}</h3><small>${c.sub}</small><div class="pb"><i style="width:${pc}%"></i></div></div><span class="st">${d?'הושלם':pc+'%'}</span></button>`});
+  h+=`<div class="sec">שלב 2 · מבחנים (${NQ} שאלות, 100 נק׳)</div><div class="grid">`;
+  for(let n=0;n<NE;n++){const r=E[n];const g=r?gradeOf(r.best)[1]:'';h+=`<button class="tcard" onclick="startEx(${n})"><h3>מבחן ${n+1}</h3><small>${r?`ניסיונות: ${r.count} · אחרון: ${r.last}`:'כל הנושאים'}</small><span class="badge ${g}">${r?'שיא '+r.best:'עוד לא נעשה'}</span></button>`}
+  h+=`<button class="tcard" onclick="startEx(-1)"><h3>בהגרלה</h3><small>שאלות ומספרים חדשים</small><span class="badge">${E.r?'שיא '+E.r.best:'בלי סוף'}</span></button></div>
+  <div class="sec">דף נוסחאות</div><div class="card" style="font-size:15px"><ul class="clean">
+  <li><b>זרם:</b> ${mm('I = Q/t')}, ${mm('Q = N·e')}, ${mm('e = 1.6·10<sup>−19</sup> C')}</li>
+  <li><b>אוהם:</b> ${mm('V = I·R')} · <b>תיל:</b> ${mm('R = ρL/A')}</li>
+  <li><b>כדור מוליך:</b> ${mm('V = kQ/R')}, ${mm('k = 9·10<sup>9</sup>')}</li>
+  <li><b>חיבור כדורים:</b> סכום המטענים נשמר, ${mm("Q<sub>1</sub>'/R<sub>1</sub> = Q<sub>2</sub>'/R<sub>2</sub>")}</li>
+  <li><b>שדה אחיד:</b> ${mm('E = −ΔV/Δx')}, בגודל ${mm('V/d')}</li>
+  <li><b>עבודה:</b> ${mm('W = q(V<sub>1</sub> − V<sub>2</sub>) = ΔE<sub>k</sub>')}</li>
+  <li><b>טור:</b> ${mm('R = R<sub>1</sub> + R<sub>2</sub>')}, זרם משותף</li>
+  <li><b>מקביל:</b> ${mm('1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub>')}, מתח משותף</li></ul></div><p class="foot">בהצלחה במבחן</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function openCh(k){cur={mode:'ch',c:CH[k],k,i:0};const p=S.prog[cur.c.id]||0;cur.i=p<cur.c.steps.length?p:0;renderCh()}
+const FREE={info:1,solve:1,sim:1,say:1};
+function renderCh(){
+  const c=cur.c,s=c.steps[cur.i];cur.answered=false;cur.tries=0;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><div class="bar"><i style="width:${cur.i/c.steps.length*100}%"></i></div><span class="cnt">${cur.i+1}/${c.steps.length}</span></div>${cur.i===0&&VIDS.includes(c.id)?`<div class="card" style="margin-bottom:14px"><div class="kicker"><span>סרטון רקע · פחות מדקה</span></div>${vtag(c.id)}</div>`:''}<div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';const pb=$('#prevBtn'),nb=$('#nextBtn');pb.style.visibility=cur.i>0?'visible':'hidden';pb.onclick=()=>{cur.i--;renderCh()};
+  const last=cur.i===c.steps.length-1;nb.textContent=last?'סיום הפרק':'הבא';nb.onclick=()=>{sfx.tap();if(last){S.done[c.id]=true;S.prog[c.id]=c.steps.length;save();sfx.win();home()}else{cur.i++;renderCh()}};
+  const free=FREE[s.t]||(S.prog[c.id]||0)>cur.i;nb.disabled=!free;R[s.t](s,$('#box'));if(FREE[s.t])chDone();window.scrollTo(0,0);
+}
+function chDone(){$('#nextBtn').disabled=false;if(cur.mode==='ch'){S.prog[cur.c.id]=Math.max(S.prog[cur.c.id]||0,cur.i+1);save()}}
+function fb(ok,html){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html}
+function head(q){const k=cur.mode==='ex'?q.topic:(q.k||q.topic||'בדיקה קטנה');return `<div class="kicker"><span>${k}</span>${cur.mode==='ex'?`<span class="pts">${q.pts} נק׳</span>`:''}</div><div class="q">${q.q}</div>${q.fig||''}`}
+function calcBox(){return `<details class="calc"><summary>מחשבון sin</summary><div class="cg"><input inputmode="decimal" id="cx" placeholder="מספר" autocomplete="off"><button type="button" id="cs">sin</button><button type="button" id="ca">sin<sup>−1</sup></button><b id="co" class="m">–</b></div></details>`}
+function bindCalc(b){const x=b.querySelector('#cx');if(!x)return;const o=b.querySelector('#co');b.querySelector('#cs').onclick=()=>{const v=parseNum(x.value);o.textContent=isFinite(v)?sin(v).toFixed(4):'–'};b.querySelector('#ca').onclick=()=>{const v=parseNum(x.value);o.textContent=!isFinite(v)?'–':Math.abs(v)>1?'אין זווית כזו':asin(v).toFixed(2)+'°'}}
+function resolve(q,ok,chosen,correctTxt){
+  if(cur.mode==='ex'){cur.answered=true;ok?sfx.ok():sfx.bad();cur.res.push({ok,q,chosen,correct:correctTxt});$('#nextBtn').disabled=false;
+    fb(ok,`<span class="h">${ok?'נכון':'לא נכון'}</span>${ok?'':`<div style="margin-top:4px">התשובה: <b>${correctTxt}</b></div>`}<div style="margin-top:4px">${q.why}</div>`);return true}
+  if(ok){cur.answered=true;sfx.ok();fb(true,`<span class="h">נכון</span><div style="margin-top:4px">${q.why}</div>`);chDone();return true}
+  cur.tries++;sfx.bad();fb(false,`<span class="h">לא בדיוק – עוד ניסיון</span>${cur.tries>=2?`<div style="margin-top:4px">רמז: ${q.why}</div>`:''}`);return false}
+const R={};
+R.info=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2>${s.html}`};
+R.sim=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2>${s.html}<div id="sim" class="sim"></div>`;SIM[s.sim](b.querySelector('#sim'))};
+R.solve=(s,b)=>{let n=0;const draw=()=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><h2>${s.title}</h2><div class="q">${s.q}</div><p class="hint">כדאי לחשוב על כל שלב לפני שפותחים אותו.</p>${s.steps.slice(0,n).map((x,i)=>`<div class="step"><div class="sn">שלב ${i+1}</div>${x}</div>`).join('')}${n<s.steps.length?`<div class="row"><button class="btn small" id="more">${n===0?'לשלב הראשון':'לשלב הבא'} (${n}/${s.steps.length})</button>${n<s.steps.length-1?'<button class="btn ghost small" id="all">הצגת הכול</button>':''}</div>`:'<p class="kg" style="margin-top:10px">✓ זה הפתרון המלא.</p>'}`;
+  const m=b.querySelector('#more');if(m)m.onclick=()=>{n++;sfx.tap();draw();b.querySelectorAll('.step')[n-1].scrollIntoView({block:'nearest',behavior:'smooth'})};const a=b.querySelector('#all');if(a)a.onclick=()=>{n=s.steps.length;draw()}};draw()};
+R.say=(s,b)=>{b.innerHTML=`<div class="kicker"><span>${s.k}</span></div><div class="q">${s.q}</div><p class="hint">כותבים תשובה במחברת, ואז משווים.</p><div class="row"><button class="btn small" id="more">הצגת תשובה מלאה</button></div><div id="ans"></div>`;
+  b.querySelector('#more').onclick=e=>{e.target.parentNode.remove();sfx.tap();b.querySelector('#ans').innerHTML=`<div class="step"><div class="sn">תשובה מלאה – לסמן מה היה לך</div>${s.pts.map(p=>`<label class="ck"><input type="checkbox"><span>${p}</span></label>`).join('')}</div><p class="hint">חסר משהו? להוסיף אותו במחברת, במילים שלך.</p>`}};
+R.sort=(q,b)=>{const it=shuffleR(q.items);let left=it.length;b.innerHTML=head(q)+it.map((x,i)=>`<div class="srt" data-i="${i}"><span>${x[0]}</span><div>${q.cats.map((c,k)=>`<button data-k="${k}">${c}</button>`).join('')}</div></div>`).join('')+'<div class="fb" id="fb"></div>';
+  b.querySelectorAll('.srt').forEach(d=>d.querySelectorAll('button').forEach(o=>o.onclick=()=>{if(d.classList.contains('ok'))return;const ok=+o.dataset.k===it[+d.dataset.i][1];if(ok){sfx.ok();o.classList.add('g');d.classList.add('ok');if(!--left){cur.answered=true;fb(true,`<span class="h">הכול ממוין</span><div>${q.why}</div>`);chDone()}}else{sfx.bad();o.classList.add('b')}}))};
+R.mcq=(q,b)=>{const ord=q._o||(q._o=shuffleR(q.opts.map((_,i)=>i),q.r));
+  b.innerHTML=head(q)+`<div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>${q.calc?calcBox():''}<div class="fb" id="fb"></div>`;bindCalc(b);
+  const os=b.querySelectorAll('.opt');os.forEach(o=>o.onclick=()=>{if(cur.answered)return;const ok=+o.dataset.k===q.a;
+    if(cur.mode==='ex'){os.forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('good')});if(!ok)o.classList.add('bad')}
+    else{if(ok){o.classList.add('good');os.forEach(x=>x.disabled=true)}else{o.classList.add('bad');o.disabled=true}}
+    resolve(q,ok,q.opts[+o.dataset.k],q.opts[q.a])})};
+function parseNum(s){s=String(s).replace(/[−–]/g,'-').replace(/[^\d.,\/\-]/g,'');if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');s=s.replace(/,/g,'.');if(!s)return NaN;const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return(+m[1])/(+m[2]);return Number(s)}
+R.fill=(q,b)=>{b.innerHTML=head(q)+`<div class="fw"><input class="fill" id="inp" inputmode="decimal" autocomplete="off" placeholder="התשובה">${q.unit?`<span>${q.unit}</span>`:''}</div>${q.calc?calcBox():''}<div class="row"><button class="btn" id="chk">בדיקה</button></div><div class="fb" id="fb"></div>`;bindCalc(b);
+  const inp=b.querySelector('#inp'),chk=b.querySelector('#chk');
+  const go=()=>{if(cur.answered)return;const v=parseNum(inp.value);if(!isFinite(v))return;const ok=Math.abs(q.ans-v)<=q.tol+1e-9;inp.style.borderColor=ok?'var(--ok)':'var(--bad)';
+    if(cur.mode==='ex'){inp.disabled=true;chk.disabled=true}const r=resolve(q,ok,mm(com(v)),mm(q.model));if(!r)inp.select()};
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}};
+R.order=(q,b)=>{const idx=shuffleR(q.items.map((_,k)=>k));let picked=[];
+  const draw=()=>{b.innerHTML=head(q)+`<div class="hint">לוחצים על השורות לפי הסדר.</div><div style="margin:10px 0 6px">${q.items.map((_,n)=>`<div class="slot"><span class="n">${n+1}</span><span>${picked[n]!==undefined?q.items[picked[n]]:''}</span></div>`).join('')}</div>
+    <div class="opts">${idx.filter(k=>!picked.includes(k)).map(k=>`<button class="opt" data-k="${k}">${q.items[k]}</button>`).join('')}</div>${picked.length&&!cur.answered?'<div class="row"><button class="btn ghost small" id="undo">ביטול אחרון</button></div>':''}<div class="fb" id="fb"></div>`;
+    b.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{if(cur.answered)return;sfx.tap();picked.push(+o.dataset.k);
+      if(picked.length===q.items.length){const ok=picked.every((v,n)=>v===n);draw();b.querySelectorAll('.slot').forEach((x,n)=>x.style.borderColor=picked[n]===n?'var(--ok)':'var(--bad)');
+        if(ok){resolve(q,true);const u=b.querySelector('#undo');if(u)u.remove()}else{resolve(q,false);setTimeout(()=>{if(!b.isConnected)return;let k=0;while(k<picked.length&&picked[k]===k)k++;picked=picked.slice(0,k);draw();fb(false,'<span class="h">השורות הנכונות נשארו – אפשר להמשיך.</span><div style="margin-top:4px">רמז: '+q.why+'</div>')},1400)}}else draw()});
+    const u=b.querySelector('#undo');if(u)u.onclick=()=>{picked.pop();draw()}};draw()};
+R.match=(q,b)=>{const right=shuffleR(q.pairs.map((_,k)=>k));let sel=null,done=0;
+  b.innerHTML=head(q)+`<div class="hint">לוחצים על פריט מימין, ואז על ההתאמה משמאל.</div><div class="cols"><div class="opts">${q.pairs.map((p,k)=>`<button class="opt L" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="opts">${right.map(k=>`<button class="opt Rr" data-k="${k}">${q.pairs[k][1]}</button>`).join('')}</div></div><div class="fb" id="fb"></div>`;
+  const Ls=[...b.querySelectorAll('.L')],Rs=b.querySelectorAll('.Rr');Ls.forEach(l=>l.onclick=()=>{if(l.disabled)return;sfx.tap();sel=l;Ls.forEach(x=>x.classList.toggle('sel',x===l))});
+  Rs.forEach(r=>r.onclick=()=>{if(!sel)return;if(r.dataset.k===sel.dataset.k){sfx.ok();[r,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('good');x.disabled=true});sel=null;if(++done===q.pairs.length){cur.answered=true;fb(true,'<span class="h">כל הזוגות הותאמו</span>');chDone()}}else{sfx.bad();r.classList.add('bad');setTimeout(()=>r.classList.remove('bad'),500)}})};
+/* exams */
+function startEx(n){cur={mode:'ex',n,qs:buildExam(n),i:0,res:[]};renderEx()}
+function renderEx(){const q=cur.qs[cur.i];cur.answered=false;
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="tryExit()">${IC.x}</button><div class="bar"><i style="width:${cur.i/cur.qs.length*100}%"></i></div><span class="cnt">${cur.n<0?'בהגרלה':'מבחן '+(cur.n+1)} · ${cur.i+1}/${cur.qs.length}</span></div><div class="card" id="box"></div>`;
+  $('#nav').style.display='flex';$('#prevBtn').style.visibility='hidden';const nb=$('#nextBtn');nb.disabled=true;const last=cur.i===cur.qs.length-1;nb.textContent=last?'לציון':'הבא';
+  nb.onclick=()=>{sfx.tap();if(last)results();else{cur.i++;renderEx()}};R[q.t](q,$('#box'));window.scrollTo(0,0)}
+let exitArm=0;function tryExit(){if(!cur.res.length)return home();const now=Date.now();if(now-exitArm<2500)return home();exitArm=now;const d=document.createElement('div');d.className='fb on bad';d.innerHTML='<span class="h">לחיצה נוספת על ✕ תוציא מהמבחן. המבחן לא יישמר.</span>';$('#box').appendChild(d);d.scrollIntoView({block:'center'});setTimeout(()=>d.remove(),2500)}
+function results(){$('#nav').style.display='none';sfx.win();
+  const got=cur.res.reduce((a,r)=>a+(r.ok?r.q.pts:0),0),sc=got,[gw,gc]=gradeOf(sc);
+  const key=cur.n<0?'r':cur.n;const prev=S.ex[key];S.ex[key]={best:Math.max(sc,prev?prev.best:0),last:sc,count:(prev?prev.count:0)+1};save();
+  const by={};cur.res.forEach(r=>{const t=r.q.topic;by[t]=by[t]||[0,0];by[t][1]++;if(r.ok)by[t][0]++});
+  const col={g:'var(--ok)',m:'var(--acc)',l:'var(--warm)',b:'var(--bad)'};const weak=Object.entries(by).filter(([t,[a,c]])=>a/c<.75).map(([t])=>t);const mist=cur.res.filter(r=>!r.ok);
+  app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">${cur.n<0?'מבחן בהגרלה':'מבחן '+(cur.n+1)}<small>תוצאות</small></span></div>
+  <div class="card"><div class="score" style="color:${col[gc]}">${sc}</div><div class="grade">${gw}</div><p class="center" style="color:var(--muted);margin:6px 0 0">${cur.res.length-mist.length} נכונות מתוך ${cur.res.length}${prev&&sc>prev.best?' · שיא חדש':''}</p>
+  <div class="tb">${Object.entries(by).map(([t,[a,c]])=>`<div class="r"><span>${t}</span><span class="t"><i style="width:${a/c*100}%;background:${a===c?'var(--ok)':a/c>=.6?'var(--warm)':'var(--bad)'}"></i></span><span>${a}/${c}</span></div>`).join('')}</div>
+  ${weak.length?`<p style="margin:0 0 6px"><b>כדאי לחזור על:</b> ${weak.map(t=>`<a href="#" style="color:var(--acc2)" onclick="event.preventDefault();openCh(CH.findIndex(c=>c.id==='${CHMAP[t]}'))">${t}</a>`).join(' · ')}</p>`:''}
+  <div class="row" style="justify-content:center">${cur.n>=0&&cur.n<NE-1?`<button class="btn small" onclick="startEx(${cur.n+1})">למבחן ${cur.n+2}</button>`:''}<button class="btn ghost small" onclick="startEx(${cur.n})">${cur.n<0?'עוד מבחן':'לנסות שוב'}</button><button class="btn ghost small" onclick="home()">לדף הבית</button></div></div>
+  ${mist.length?`<div class="card"><h2>איפה טעית – ולמה</h2>${mist.map(r=>`<div class="mist"><div class="qq">${r.q.q}</div>${r.q.fig||''}<div class="ww">ענית: ${r.chosen}</div><div class="ww"><b style="color:var(--ok)">התשובה: ${r.correct}</b></div><div class="ww">${r.q.why}</div></div>`).join('')}</div>`:`<div class="card center"><h2>בלי טעויות</h2><p style="color:var(--muted)">מבחן מושלם. אתה מוכן.</p></div>`}`;
+  window.scrollTo(0,0)}
+home();
+</script>
+</body>
+</html>

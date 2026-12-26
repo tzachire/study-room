@@ -21,6 +21,10 @@ a.c:hover,a.c:focus-visible{border-color:var(--line2);background:var(--s2);outli
 .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:24px;border:1px solid var(--line)}
 a.c b{display:block;font-size:17px}
 a.c small{color:var(--muted);font-size:14px;line-height:1.4;display:block}
+.gr{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:900;margin:40px 0 0;scroll-margin-top:14px}.gr::after{content:"";flex:1;height:1px;background:var(--line2)}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jump a{background:var(--s1);border:1px solid var(--line2);border-radius:14px;padding:14px;text-align:center;color:var(--text);text-decoration:none;font-weight:700;font-size:17px}
+.jump a:hover,.jump a:focus-visible{background:var(--s2);border-color:var(--acc);outline:none}
 .tip{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:26px;font-size:14.5px;color:var(--muted)}
 .tip b{color:var(--text)}
 </style>
@@ -30,6 +34,9 @@ a.c small{color:var(--muted);font-size:14px;line-height:1.4;display:block}
 <h1>חדר לימוד</h1>
 <p class="lead">כל הלומדות במקום אחד. כל לומדה שומרת את ההתקדמות והציונים בטלפון שלך.</p>
 
+<nav class="jump" aria-label="בחירת כיתה"><a href="#g10">כיתה י׳</a><a href="#g12">כיתה י״ב</a></nav>
+
+<h2 class="gr" id="g10">כיתה י׳</h2>
 <div class="sec">אנגלית</div>
 <a class="c" href="english.html"><span class="ic" style="background:rgba(139,124,255,.15)">🇬🇧</span><span><b>English Exam Prep</b><small>אנסין, ארבעת הזמנים, אוצר מילים, OREO, Sredni Vashtar ו-London Calling</small></span></a>
 
@@ -51,7 +58,11 @@ a.c small{color:var(--muted);font-size:14px;line-height:1.4;display:block}
 <div class="sec">ביולוגיה</div>
 <a class="c" href="bio.html"><span class="ic" style="background:rgba(63,214,160,.15)">🔬</span><span><b>התא</b><small>אברונים, קרום התא, מסלול החלבון – איורים אינטראקטיביים ומבחנים</small></span></a>
 
-<div class="tip"><b>טיפ לאייפון:</b> בספארי לחצי על כפתור השיתוף ⬆️ ואז ״הוספה למסך הבית״ – וחדר הלימוד יופיע כמו אפליקציה.</div>
+<h2 class="gr" id="g12">כיתה י״ב</h2>
+<div class="sec">פיזיקה · 5 יח״ל</div>
+<a class="c" href="electricity-12.html" style="border-color:rgba(167,139,250,.5)"><span class="ic" style="background:rgba(167,139,250,.15)">⚡</span><span><b>פוטנציאל, מוליכים ומעגלי זרם</b><small>זרם והתנגדות, מעבר מטען בין מוליכים, גרף V(x) בשדה אחיד, טור ומקביל – סימולציות, פתרונות מלאים ו-5 מבחנים</small></span></a>
+
+<div class="tip"><b>טיפ לאייפון:</b> בספארי לוחצים על כפתור השיתוף ⬆️ ואז ״הוספה למסך הבית״ – וחדר הלימוד יופיע כמו אפליקציה.</div>
 </main>
 </body>
 </html>
