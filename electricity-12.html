@@ -448,8 +448,8 @@ function tone(f,d,type,when,vol){if(!S.sound)return;try{AC=AC||new(window.AudioC
 const sfx={ok(){tone(784,.12);tone(1175,.16,'sine',.08)},bad(){tone(220,.18,'triangle',0,.06)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',i*.09))},tap(){tone(600,.03,'sine',0,.03)}};
 const app=$('#app');let cur=null;
 /* background videos: one per topic, shown before the chapter starts */
-const VDIR=(location.protocol==='file:'?'https://tzachire.github.io/study-room/':'')+'video/optics/';
-const VIDS=[];
+const VDIR=(location.protocol==='file:'?'https://tzachire.github.io/study-room/':'')+'video/electricity/';
+const VIDS=CH.filter(c=>c.id!=='exam').map(c=>c.id);
 const vtag=id=>`<video class="vid" controls playsinline preload="none" poster="${VDIR+id}.jpg" src="${VDIR+id}.mp4"></video>`;
 document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 function videos(){cur=null;$('#nav').style.display='none';app.innerHTML=`<div class="top"><button class="iconbtn" onclick="home()">${IC.x}</button><span class="brand">סרטוני רקע</span></div><div class="hero" style="padding-bottom:0"><p>פחות מדקה לכל נושא. בלי נוסחאות, רק הרעיון. אפשר גם בלי קול, יש כתוביות.</p></div>`+VIDS.map(id=>{const k=CH.findIndex(c=>c.id===id);return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 10px">${k+1}. ${CH[k].title}</h3>${vtag(id)}<button class="btn ghost" style="margin-top:12px;width:100%" onclick="openCh(${k})">לפרק</button></div>`}).join('');window.scrollTo(0,0)}
@@ -462,6 +462,7 @@ function home(){
   <div class="hero"><div class="eyebrow">הכנה למבחן · כיתה י״ב</div><h1>פוטנציאל, מוליכים ומעגלי זרם</h1><p>בנוי סביב הנושאים של המורה. הסבר קצר, סימולציה, פתרון מלא ותרגול, ובסוף מבחנים עם הסבר לכל טעות. ממהרים? אפשר להתחיל ממבחן, והוא יראה מה כדאי לחזור עליו.</p>
   <div class="kpis"><div class="kpi"><b>${Math.round(dn/tot*100)}%</b><span>מהפרקים</span></div><div class="kpi"><b>${done.length}/${NE}</b><span>מבחנים</span></div><div class="kpi"><b>${done.length?avg:'–'}</b><span>ממוצע</span></div></div></div>
   <details class="card scope"><summary><b>מה בחומר למבחן</b></summary><p class="hint">לפי ארבע התחנות בחדר הבריחה של המורה. אם בכיתה נמסר עוד חומר, הוא לא כאן.</p><table class="t"><tr><th>התחנה</th><th>איפה כאן</th></tr><tr><td>יסודות הזרם החשמלי</td><td>פרקים 1–2</td></tr><tr><td>אלקטרוסטטיקה ומוליכים</td><td>פרקים 3–4</td></tr><tr><td>פוטנציאל בשדה אחיד</td><td>פרקים 5–6</td></tr><tr><td>חיבור טורי ומקבילי</td><td>פרקים 7–8</td></tr></table><p class="hint">לא הופיע אצל המורה ולכן לא נכלל: כא״מ והתנגדות פנימית, הספק, חוקי קירכהוף, קבלים.</p></details>
+  <div class="sec">לפני הכול · רקע</div><button class="mcard" onclick="videos()"><div class="ic">▶️</div><div style="flex:1;min-width:0"><h3>סרטון קצר לכל נושא</h3><small>${VIDS.length} סרטונים, פחות מדקה כל אחד. הרעיון לפני הנוסחאות. מופיעים גם בתחילת כל פרק.</small></div></button>
   <div class="sec">שלב 1 · לומדים</div>`;
   CH.forEach((c,k)=>{const p=Math.min(S.prog[c.id]||0,c.steps.length),pc=Math.round(p/c.steps.length*100),d=S.done[c.id];
     h+=`<button class="mcard${d?' done':''}" onclick="openCh(${k})"><div class="ic">${c.ic}</div><div style="flex:1;min-width:0"><h3>${k+1}. ${c.title}</h3><small>${c.sub}</small><div class="pb"><i style="width:${pc}%"></i></div></div><span class="st">${d?'הושלם':pc+'%'}</span></button>`});
